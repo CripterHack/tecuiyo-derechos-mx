@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import crypto from 'crypto';
 import { NewsItemSchema } from '../src/data/news-schema.js';
+import { appendToArchive, createNewsIndex, hasMexicanLaborContext, isRecentPublication } from './news-research-policy.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -16,7 +17,6 @@ const REPORT_FILE = 'updates-report.md';
 
 // Configuration
 const RSS_FEED_URL = 'https://news.google.com/rss/search?q=Reforma+Laboral+Mexico+OR+Ley+Federal+del+Trabajo+when:7d&hl=es-419&gl=MX&ceid=MX:es-419';
-const KEYWORDS = ['reforma', 'ley', 'trabajo', 'vacaciones', 'aguinaldo', 'jornada', 'senado', 'diputados', 'stps'];
 
 const MAX_ACTIVE_NEWS = 50;
 
@@ -25,23 +25,25 @@ function generateId(text) {
   return crypto.createHash('sha256').update(text).digest('base64url').substring(0, 12);
 }
 
+function readNews(file) {
+  const records = JSON.parse(fs.readFileSync(file, 'utf8'));
+  NewsItemSchema.array().parse(records);
+  // Validate without normalizing previously stored records.
+  return records;
+}
+
 async function searchUpdates() {
   try {
     console.log('🔍 Buscando actualizaciones en Google News RSS...');
     const feed = await parser.parseURL(RSS_FEED_URL);
-    
+
     console.log(`✅ Se encontraron ${feed.items.length} entradas en el feed.`);
 
-    // Load existing data
-    let existingNews = [];
-    if (fs.existsSync(DATA_FILE)) {
-      try {
-        existingNews = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8'));
-      } catch (e) {
-        console.warn('⚠️ Error leyendo news.json, iniciando vacío.');
-      }
-    }
-
+    // Read both stores before considering any write. On corruption, fail closed.
+    const existingNews = readNews(DATA_FILE);
+    const currentArchive = readNews(ARCHIVE_FILE);
+    const known = createNewsIndex([...existingNews, ...currentArchive]);
+    const now = new Date();
     const newEntries = [];
 
     for (const item of feed.items) {
@@ -49,24 +51,16 @@ async function searchUpdates() {
       const link = item.link?.trim() || '';
       const content = item.contentSnippet?.trim() || '';
       const publishedAt = new Date(item.pubDate ?? '');
-      if (!Number.isFinite(publishedAt.getTime())) {
-        console.warn(`⚠️ Noticia ignorada por fecha inválida: ${title}`);
+      if (!isRecentPublication(publishedAt, now)) {
+        console.warn(`⚠️ Noticia ignorada por fecha inválida o fuera de la ventana semanal: ${title}`);
         continue;
       }
       const date = publishedAt.toISOString().split('T')[0];
 
-      // Keyword Filter
-      const hasKeyword = KEYWORDS.some(k => 
-        title.toLowerCase().includes(k) || content.toLowerCase().includes(k)
-      );
+      if (!hasMexicanLaborContext(title, content)) continue;
 
-      if (!hasKeyword) continue;
-
-      // Duplicate Check (Logic + ID)
-      const deterministicId = generateId(link + title); // ID based on content
-      const isDuplicate = existingNews.some(n => n.id === deterministicId || n.link === link);
-
-      if (isDuplicate) continue;
+      const deterministicId = generateId(link + title);
+      if (known.has({ id: deterministicId, title, link })) continue;
 
       const newEntry = {
         id: deterministicId,
@@ -74,13 +68,14 @@ async function searchUpdates() {
         date,
         summary: content || 'Sin descripción disponible.',
         link,
-        source: item.source || 'Google News'
+        source: typeof item.source === 'string' ? item.source : 'Google News'
       };
 
       // Zod Validation
       const validation = NewsItemSchema.safeParse(newEntry);
       if (validation.success) {
         newEntries.push(validation.data);
+        known.add(validation.data);
       } else {
         console.warn(`⚠️ Noticia ignorada por fallo de validación: ${title}`, validation.error.format());
       }
@@ -90,35 +85,24 @@ async function searchUpdates() {
 
     if (newEntries.length === 0) {
       console.log('No hay actualizaciones nuevas para integrar.');
-      return; 
+      return;
     }
 
     // Merge and Rotate
     const allNews = [...newEntries, ...existingNews];
-    
+
     // Split Active vs Archive
     const activeNews = allNews.slice(0, MAX_ACTIVE_NEWS);
     const archivedNews = allNews.slice(MAX_ACTIVE_NEWS);
 
-    // Save Active
+    // Preserve the original archive record for each ID.
+    const nextArchive = appendToArchive(currentArchive, archivedNews);
+    // Write files only after both candidate datasets pass validation.
+    NewsItemSchema.array().parse(activeNews);
+    NewsItemSchema.array().parse(nextArchive);
+    fs.writeFileSync(ARCHIVE_FILE, JSON.stringify(nextArchive, null, 2));
     fs.writeFileSync(DATA_FILE, JSON.stringify(activeNews, null, 2));
-    console.log(`💾 Base de datos actualizada: ${DATA_FILE} (${activeNews.length} items)`);
-
-    // Save Archive (Append if complex, here just overwrite/concept)
-    // In a real scenario, we might want to append, but for simplicity we'll just log it or save simple archive.
-    if (archivedNews.length > 0) {
-        // Simple Archive Logic: Load existing archive, append, save.
-        let currentArchive = [];
-        if (fs.existsSync(ARCHIVE_FILE)) {
-            try { currentArchive = JSON.parse(fs.readFileSync(ARCHIVE_FILE, 'utf8')); } catch(e) {}
-        }
-        // Deduplicate archive just in case
-        const archiveMap = new Map();
-        [...currentArchive, ...archivedNews].forEach(item => archiveMap.set(item.id, item));
-        
-        fs.writeFileSync(ARCHIVE_FILE, JSON.stringify(Array.from(archiveMap.values()), null, 2));
-        console.log(`📦 Archivo histórico actualizado: ${ARCHIVE_FILE} (${archivedNews.length} items movidos)`);
-    }
+    console.log(`💾 Propuesta preparada: ${activeNews.length} activas, ${nextArchive.length} históricas`);
 
     // Generate Report
     generateReport(newEntries);
@@ -132,8 +116,8 @@ async function searchUpdates() {
 function generateReport(entries) {
   const date = new Date().toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' });
   let content = `# 📰 Propuesta de Actualización - ${date}\n\n`;
-  content += `Se han agregado **${entries.length}** nuevas noticias.\n\n`;
-  
+  content += `Se proponen **${entries.length}** noticias obtenidas por RSS, todavía sin verificar.\n\n`;
+  content += 'Antes de fusionar, comprueba el artículo original, su fecha y su relación con México. No presentes propuestas legislativas como normas vigentes.\n\n';
   entries.forEach(item => {
     content += `### ${item.title}\n`;
     content += `- **Fecha**: ${item.date}\n`;
