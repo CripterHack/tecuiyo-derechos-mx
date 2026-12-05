@@ -60,6 +60,21 @@ describe("Lectura completa de las guías", () => {
     expect(save).not.toHaveBeenCalled();
   });
 
+  it("presenta la transición anual de jornada y tiempo extraordinario con fuente oficial", () => {
+    renderGuide("2");
+    for (const text of [
+      "2026: 48 ordinarias y 9 extraordinarias.",
+      "2027: 46 ordinarias y 9 extraordinarias.",
+      "2028: 44 ordinarias y 10 extraordinarias.",
+      "2029: 42 ordinarias y 11 extraordinarias.",
+      "2030: 40 ordinarias y 12 extraordinarias.",
+    ]) expect(screen.getByText(text)).toBeInTheDocument();
+    expect(screen.getByText(/El artículo 68 limita el exceso a cuatro horas semanales/)).toBeInTheDocument();
+    expect(screen.getByText("Verifica el umbral semanal según el año trabajado")).toBeInTheDocument();
+    expect(screen.queryByText(/No puedes trabajar más de 3 horas extra/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "decreto publicado en el DOF el 1 de mayo de 2026" })).toHaveAttribute("href", "https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537");
+  });
+
   it("ofrece volver a las guías cuando el enlace no existe", () => {
     renderGuide("no-existe");
     expect(screen.getByRole("heading", { name: "Guía no encontrada" })).toBeInTheDocument();

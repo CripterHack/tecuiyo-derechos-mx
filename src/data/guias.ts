@@ -146,7 +146,7 @@ export const guiasPrincipales: Guia[] = [
     pasos: 6,
     dificultad: "Básico",
     categoria: "Salario",
-    articulosLFT: ["Art. 66", "Art. 67", "Art. 68"],
+    articulosLFT: ["Art. 59", "Art. 61", "Art. 66", "Art. 68"],
     completado: false,
     contenido: [
       "Documenta tus horas de trabajo",
@@ -158,7 +158,7 @@ export const guiasPrincipales: Guia[] = [
     ],
     contenidoCompleto: `
       <h2>Introducción</h2>
-      <p>Las horas extraordinarias son aquellas que exceden la jornada legal de trabajo (8 horas diarias o 48 semanales). La ley establece reglas específicas para su pago y límites.</p>
+      <p>El tiempo extraordinario prolonga la jornada ordinaria aplicable. La reforma del 1 de mayo de 2026 reduce gradualmente el máximo semanal de jornada ordinaria; consulta el año y las circunstancias de tu relación laboral.</p>
       
       <h2>¿Qué son las horas extraordinarias?</h2>
       <p>Se consideran horas extraordinarias:</p>
@@ -169,10 +169,19 @@ export const guiasPrincipales: Guia[] = [
       </ul>
       
       <h2>Pago de horas extraordinarias</h2>
-      <p>Las primeras 9 horas extra por semana se pagan al 100% adicional del salario ordinario. Las siguientes se pagan al 200% adicional.</p>
+      <p>Dentro del umbral semanal aplicable del artículo 66, corresponde una remuneración equivalente al doble de la hora ordinaria. El exceso previsto en el artículo 68 corresponde a una remuneración triple.</p>
       
       <h2>Límites legales</h2>
-      <p>No puedes trabajar más de 3 horas extra por día ni más de 3 veces por semana.</p>
+      <p>La reducción del máximo ordinario y el cambio del umbral extraordinario siguen este calendario (horas semanales):</p>
+      <ul>
+        <li>2026: 48 ordinarias y 9 extraordinarias.</li>
+        <li>2027: 46 ordinarias y 9 extraordinarias.</li>
+        <li>2028: 44 ordinarias y 10 extraordinarias.</li>
+        <li>2029: 42 ordinarias y 11 extraordinarias.</li>
+        <li>2030: 40 ordinarias y 12 extraordinarias.</li>
+      </ul>
+      <p>El artículo 66 establece una distribución de hasta cuatro horas extra por día, en un máximo de cuatro días por semana, respetando el umbral anual. El artículo 68 limita el exceso a cuatro horas semanales y el total diario a doce horas de jornada ordinaria más extraordinaria. No existe obligación de trabajar más allá de los límites permitidos.</p>
+      <p>Fuente: <a href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537">decreto publicado en el DOF el 1 de mayo de 2026</a>, artículos 59, 61, 66, 68 y transitorios segundo y cuarto. Información educativa; solicita asesoría para determinar las reglas aplicables a tu caso.</p>
     `,
     pasoDetallado: [
       {
@@ -188,7 +197,7 @@ export const guiasPrincipales: Guia[] = [
         titulo: "Calcula el pago correcto",
         descripcion: "Determina cuánto te deben por las horas extra trabajadas",
         tiempo: "30 min",
-        tips: ["Primeras 9 horas semanales: 100% extra", "Siguientes horas: 200% extra"]
+        tips: ["Verifica el umbral semanal según el año trabajado", "Dentro del umbral: pago doble; exceso regulado: pago triple. Confirma los límites y tu cálculo con asesoría"]
       },
       {
         numero: 3,
