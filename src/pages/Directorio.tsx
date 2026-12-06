@@ -41,7 +41,7 @@ const Directorio = () => {
             <Building className="h-8 w-8" />
             <div>
               <h1 className="text-3xl font-bold">Directorio de Autoridades Laborales</h1>
-              <p className="text-primary-foreground/80">Encuentra juntas, procuradurías y autoridades laborales cercanas</p>
+              <p className="text-primary-foreground/80">Selección de autoridades laborales y acceso a portales oficiales nacionales</p>
             </div>
           </div>
         </div>
@@ -90,7 +90,7 @@ const Directorio = () => {
               {autoridadesFiltradas.length} autoridades encontradas
             </h2>
             <p className="text-muted-foreground">
-              Consulta los sitios oficiales para confirmar sedes, horarios y el tipo de atención.
+              Esta selección no cubre todas las entidades. Consulta las fuentes oficiales para confirmar sedes, horarios y el tipo de atención.
             </p>
           </div>
 
@@ -235,13 +235,15 @@ const Directorio = () => {
                   <li>• Accidentes de trabajo</li>
                   <li>• Violaciones a la seguridad e higiene</li>
                 </ul>
-                <p className="mt-3 text-sm">No todas las instituciones atienden los mismos asuntos. Si tienes dudas sobre competencia local o federal, consulta los canales oficiales de orientación.</p>
+                <p className="mt-3 text-sm">La competencia federal o local no depende sólo del estado: también importa la actividad del empleador, conforme a los artículos 527 y siguientes de la LFT. El artículo 685 Ter contempla excepciones a la conciliación prejudicial. Las juntas se destinan al sistema anterior, no a iniciar casos nuevos del sistema vigente.</p>
+                <p className="mt-3 text-sm">Si no encuentras tu estado o no conoces la competencia, consulta el <a href="https://conciliacion.centrolaboral.gob.mx/" target="_blank" rel="noopener noreferrer" className="text-primary underline">Sistema Nacional de Conciliación Laboral</a> o PROFEDET. El trámite en el portal externo tiene sus propios requisitos.</p>
+                <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf" target="_blank" rel="noopener noreferrer" className="text-sm text-primary underline">Consultar LFT oficial</a>
               </CardContent>
             </Card>
 
             <Card className="legal-card">
               <CardHeader>
-                <CardTitle className="text-lg">Documentos a llevar</CardTitle>
+                <CardTitle className="text-lg">Documentos que podrían ser útiles</CardTitle>
               </CardHeader>
               <CardContent>
                 <ul className="space-y-2 text-sm">
@@ -251,6 +253,7 @@ const Directorio = () => {
                   <li>• Comprobantes de prestaciones</li>
                   <li>• Documentos relacionados al caso</li>
                 </ul>
+                <p className="mt-3 text-sm">Ejemplos de documentos para preparar una consulta, no una lista universal de requisitos. Confirma con la institución y evita compartir información personal innecesaria.</p>
               </CardContent>
             </Card>
           </div>

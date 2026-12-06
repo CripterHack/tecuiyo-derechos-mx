@@ -65,7 +65,7 @@ const Index = () => {
           <div className="bg-destructive/15 border border-destructive/40 text-foreground p-4 rounded-xl relative overflow-hidden backdrop-blur-sm before:absolute before:left-0 before:top-0 before:h-full before:w-1 before:bg-destructive shadow-sm text-center max-w-3xl mx-auto">
             <p className="text-sm leading-relaxed text-foreground">
               <strong className="text-destructive font-bold">⚖️ Aviso importante:</strong> La información proporcionada en esta plataforma es de carácter educativo 
-              y no constituye asesoría jurídica personalizada. Para casos específicos, consulte con un abogado laboral certificado.
+              y no constituye asesoría jurídica personalizada. Para casos específicos, consulte con un profesional del derecho laboral con cédula profesional o una institución competente.
             </p>
           </div>
         </div>
@@ -147,12 +147,12 @@ const Index = () => {
                 </div>
                 <CardTitle className="text-xl group-hover:text-secondary transition-colors duration-300">Formularios y documentos</CardTitle>
                 <CardDescription className="text-base leading-relaxed">
-                  Plantillas de cartas laborales y formatos para trámites ante autoridades
+                  Plantillas educativas y recursos de orientación; no son formatos oficiales
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                  Descarga formatos de renuncia, demanda laboral, solicitudes y más documentos
+                  Descarga ejemplos de solicitud de constancia y desglose de finiquito; otros recursos aún están en preparación
                 </p>
                 <Button variant="outline" className="w-full group-hover:border-secondary/50 group-hover:text-secondary transition-all duration-300 relative overflow-hidden" asChild>
                   <Link to="/formularios">
@@ -171,12 +171,12 @@ const Index = () => {
                 </div>
                 <CardTitle className="text-xl group-hover:text-primary transition-colors duration-300">Directorio de autoridades</CardTitle>
                 <CardDescription className="text-base leading-relaxed">
-                  Encuentra Juntas de Conciliación, STPS y autoridades laborales cercanas
+                  Consulta una selección de centros de conciliación, autoridades y recursos de orientación
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
-                  Ubicaciones, horarios de atención y datos de contacto actualizados
+                  Enlaces oficiales para confirmar competencia, sedes y horarios
                 </p>
                 <Button variant="outline" className="w-full group-hover:border-primary/50 group-hover:text-primary transition-all duration-300 relative overflow-hidden" asChild>
                   <Link to="/directorio">
@@ -275,11 +275,9 @@ const Index = () => {
                 Busca orientación en las autoridades laborales antes de tomar una decisión.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link to="/biblioteca/art48">
-                  <Button variant="outline" size="sm" className="float-effect hover:border-primary/50">
-                    📖 Leer explicación
-                  </Button>
-                </Link>
+                <Button asChild variant="outline" size="sm" className="float-effect hover:border-primary/50">
+                  <Link to="/biblioteca/art48">📖 Leer explicación</Link>
+                </Button>
                 <Button variant="ghost" size="sm" asChild className="float-effect">
                   <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf" target="_blank" rel="noopener noreferrer" className="link-underline">
                     🏛️ Consultar LFT oficial
