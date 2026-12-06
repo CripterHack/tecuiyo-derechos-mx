@@ -160,3 +160,20 @@ describe("Revisión ampliada de indemnizaciones del 6 de diciembre", () => {
     expect(text).toMatch(/prima de antigüedad tiene reglas distintas/);
   });
 });
+
+describe("Nuevos resúmenes contrastados el 6 de diciembre", () => {
+  it.each([["art33", "33"], ["art49", "49"], ["art78", "78"], ["art89", "89"], ["art685-ter", "685 Ter"]])("identifica %s con número, alcance, fecha y fuente", (id, numero) => {
+    const article = findArticleDetail(id)!;
+    expect(article.numero).toBe(numero);
+    expect(article.fechaRevision).toBe("2026-12-06");
+    expect(article.sourceUrl).toBe(OFFICIAL_LFT_URL);
+    expect(article.textKind).toBe("educational-summary");
+  });
+  it("distingue reglas y sus excepciones", () => {
+    expect(articleDocument("art33").body.textContent).toMatch(/nulidad sólo de las cláusulas/);
+    expect(articleDocument("art49").body.textContent).toMatch(/plataformas digitales.*derechos colectivos/);
+    expect(articleDocument("art78").body.textContent).toMatch(/doce días continuos/);
+    expect(articleDocument("art89").body.textContent).toMatch(/treinta días efectivamente trabajados/);
+    expect(articleDocument("art685-ter").body.textContent).toMatch(/no garantiza el éxito/);
+  });
+});

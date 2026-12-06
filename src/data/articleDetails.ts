@@ -5,6 +5,7 @@ const ARTICLE_GROUP_TITLES = {
   "vacaciones": "Vacaciones",
   "aguinaldo": "Aguinaldo",
   "terminacion": "Terminación de la Relación Laboral",
+  "procesal": "Orientación procesal",
 } as const;
 
 export interface ArticleDetail {
@@ -694,6 +695,128 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
     contenido: `<p>En el ámbito de riesgos de trabajo el máximo de la base es el doble del salario mínimo del área aplicable, con una regla para distintas áreas. El artículo 162 remite a esta disposición.</p>`,
     explicacion: `<p>Distinguir la base de la prima de antigüedad del cálculo de otros conceptos.</p>`,
     relacionados: ["Art. 162","Art. 485"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art33",
+    numero: "33",
+    titulo: "Convenios, liquidaciones y derechos irrenunciables",
+    categoria: "Relaciones Individuales",
+    listing: {
+      groupId: "terminacion",
+      preview: "La renuncia a prestaciones devengadas es nula; los convenios y liquidaciones se rigen por requisitos de documentación y ratificación.",
+      keywords: [
+        "Convenios, liquidaciones y derechos irrenunciables"
+      ]
+    },
+    contenido: "<p>Los salarios ya devengados, indemnizaciones y demás prestaciones originadas por el trabajo no pueden renunciarse válidamente. El convenio o liquidación debe documentarse por escrito, identificar los hechos y los derechos involucrados y someterse a ratificación ante la autoridad correspondiente, que comprueba que no exista renuncia de derechos.</p>",
+    explicacion: "<p>Si se celebra sin intervención de la autoridad, puede reclamarse ante el Tribunal la nulidad sólo de las cláusulas que impliquen renuncia de derechos; las demás conservan validez. Consulta asesoría antes de firmar o decidir una reclamación.</p>",
+    relacionados: [
+      "Art. 48",
+      "Art. 50",
+      "Art. 987"
+    ],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art49",
+    numero: "49",
+    titulo: "Excepciones a la obligación de reinstalar",
+    categoria: "Despido",
+    listing: {
+      groupId: "terminacion",
+      preview: "El artículo 49 establece excepciones específicas a la reinstalación, con indemnizaciones del artículo 50.",
+      keywords: [
+        "Excepciones a la obligación de reinstalar"
+      ]
+    },
+    contenido: "<p>La persona empleadora puede quedar eximida de reinstalar, mediante indemnizaciones del artículo 50, en los supuestos previstos por la ley: antigüedad menor de un año, determinadas circunstancias de contacto directo y permanente valoradas por el Tribunal, trabajo de confianza, del hogar, eventual y en plataformas digitales.</p>",
+    explicacion: "<p>En plataformas digitales la reinstalación obligatoria se limita a violaciones de derechos colectivos, conforme a la fracción VI. El artículo también regula el depósito y la impugnación de la indemnización; la procedencia requiere examinar el supuesto concreto.</p>",
+    relacionados: [
+      "Art. 48",
+      "Art. 50",
+      "Art. 291-D"
+    ],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art78",
+    numero: "78",
+    titulo: "Disfrute y distribución de vacaciones",
+    categoria: "Vacaciones",
+    listing: {
+      groupId: "vacaciones",
+      preview: "El período vacacional contempla al menos doce días continuos, con facultad de distribuirlo por la persona trabajadora.",
+      keywords: [
+        "Disfrute y distribución de vacaciones"
+      ]
+    },
+    contenido: "<p>Del período vacacional que corresponda conforme al artículo 76, la ley prevé al menos doce días continuos de descanso. La persona trabajadora puede optar por distribuir ese período de acuerdo con sus necesidades.</p>",
+    explicacion: "<p>Consulta los días mínimos por antigüedad del artículo 76, la prohibición de sustituir el descanso por dinero del artículo 79 y el plazo de concesión del artículo 81.</p>",
+    relacionados: [
+      "Art. 76",
+      "Art. 79",
+      "Art. 81"
+    ],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art89",
+    numero: "89",
+    titulo: "Base salarial para indemnizaciones",
+    categoria: "Salarios",
+    listing: {
+      groupId: "salarios",
+      preview: "La base de indemnización integra cuota diaria y prestaciones conforme al artículo 84; existen reglas para salarios variables.",
+      keywords: [
+        "Base salarial para indemnizaciones"
+      ]
+    },
+    contenido: "<p>Para indemnizaciones, el artículo 89 toma como referencia el salario cuando surge el derecho, incluyendo cuota diaria y la proporción de las prestaciones del artículo 84. Para pagos variables o por unidad de obra, utiliza el promedio de los treinta días efectivamente trabajados previos y establece una regla específica si hubo un aumento.</p>",
+    explicacion: "<p>Si la remuneración se fija semanal o mensualmente, la ley establece divisores de siete o treinta, respectivamente. Otras disposiciones pueden fijar una base o fecha específica para determinados conceptos: por ejemplo, el artículo 48 y la prima de antigüedad de los artículos 162, 485 y 486. No es una fórmula universal de finiquito.</p>",
+    relacionados: [
+      "Art. 84",
+      "Art. 48",
+      "Art. 50",
+      "Art. 162"
+    ],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art685-ter",
+    numero: "685 Ter",
+    titulo: "Excepciones a la conciliación prejudicial",
+    categoria: "Procedimiento laboral",
+    listing: {
+      groupId: "procesal",
+      preview: "La ley prevé supuestos en los que no se exige agotar conciliación previa; deben revisarse sus condiciones.",
+      keywords: [
+        "Excepciones a la conciliación prejudicial"
+      ]
+    },
+    contenido: "<p>El artículo incluye, entre otras categorías, discriminación laboral por motivos expresamente enumerados (como embarazo) y acoso u hostigamiento sexual; designación de beneficiarios por muerte; determinadas prestaciones de seguridad social; tutela de derechos laborales fundamentales; disputas de titularidad colectiva e impugnación o modificación de estatutos sindicales.</p>",
+    explicacion: "<p>El texto precisa condiciones e indicios exigidos para los supuestos de tutela de derechos fundamentales. La exclusión de conciliación no garantiza el éxito de una reclamación ni elimina otros requisitos o plazos. Confirma con orientación competente si el supuesto y la vía aplican a tu caso.</p>",
+    relacionados: [
+      "Art. 33",
+      "Art. 48",
+      "Art. 684-B",
+      "Art. 685 Bis"
+    ],
     vigencia: "Vigente",
     fechaRevision: "2026-12-06",
     sourceUrl: OFFICIAL_LFT_URL,

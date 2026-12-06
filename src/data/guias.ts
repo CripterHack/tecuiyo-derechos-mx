@@ -1,3 +1,5 @@
+import { GUIDE_REVIEWS, type EditorialReview } from "./editorialReviews";
+
 export interface PasoDetallado {
   numero: number;
   titulo: string;
@@ -17,6 +19,7 @@ export interface Guia {
   dificultad: "Básico" | "Intermedio" | "Avanzado";
   categoria: string;
   articulosLFT: string[];
+  editorialReview: EditorialReview;
   completado: boolean;
   contenido: string[];
   contenidoCompleto: string;
@@ -27,6 +30,7 @@ export interface Guia {
 export const guiasPrincipales: Guia[] = [
   {
     id: "1",
+    editorialReview: GUIDE_REVIEWS["1"],
     titulo: "Guía del despido injustificado",
     descripcion: "Pasos básicos para orientarte si te despidieron sin causa justificada",
     duracion: "15 min",
@@ -140,6 +144,7 @@ export const guiasPrincipales: Guia[] = [
   },
   {
     id: "2",
+    editorialReview: GUIDE_REVIEWS["2"],
     titulo: "Cómo reclamar horas extra no pagadas",
     descripcion: "Pasos para exigir el pago correcto de tiempo extraordinario",
     duracion: "10 min",
@@ -233,6 +238,7 @@ export const guiasPrincipales: Guia[] = [
   },
   {
     id: "3",
+    editorialReview: GUIDE_REVIEWS["3"],
     titulo: "Trámites para obtener tu finiquito completo",
     descripcion: "Asegúrate de recibir todas las prestaciones al terminar tu trabajo",
     duracion: "12 min",
@@ -326,6 +332,7 @@ export const guiasPrincipales: Guia[] = [
   },
   {
     id: "4",
+    editorialReview: GUIDE_REVIEWS["4"],
     titulo: "Cómo denunciar acoso laboral",
     descripcion: "Protege tus derechos ante hostigamiento en el trabajo",
     duracion: "20 min",
@@ -445,6 +452,7 @@ export const guiasPrincipales: Guia[] = [
   },
   {
     id: "5",
+    editorialReview: GUIDE_REVIEWS["5"],
     titulo: "Trabajar sin contrato: tus derechos",
     descripcion: "Qué hacer cuando trabajas sin contrato por escrito",
     duracion: "8 min",
@@ -521,6 +529,7 @@ export const guiasPrincipales: Guia[] = [
   },
   {
     id: "6",
+    editorialReview: GUIDE_REVIEWS["6"],
     titulo: "Vacaciones: cálculo y derechos",
     descripcion: "Orientación sobre tus vacaciones y prima vacacional",
     duracion: "10 min",

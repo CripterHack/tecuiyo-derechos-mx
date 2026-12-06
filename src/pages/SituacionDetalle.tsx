@@ -6,6 +6,8 @@ import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { SafeHtml } from "@/utils/sanitizer";
 import { findArticleDetail, findArticleByReference, OFFICIAL_LFT_URL } from "@/data/articleDetails";
+import { EditorialSources } from "@/components/EditorialSources";
+import { SITUATION_REVIEWS } from "@/data/editorialReviews";
 import { hasProportionalEstimate } from "@/data/situationActions";
 
 const SituacionDetalle = () => {
@@ -14,6 +16,7 @@ const SituacionDetalle = () => {
   const situacionesLaborales = [
     {
       id: "1",
+      editorialReview: SITUATION_REVIEWS["1"],
       titulo: "Me despidieron sin justificación",
       descripcion: "Terminación de la relación laboral sin causa justificada por parte del empleador.",
       contenidoCompleto: `
@@ -48,6 +51,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "2",
+      editorialReview: SITUATION_REVIEWS["2"],
       titulo: "No me pagan horas extra",
       descripcion: "Tiempo de trabajo que excede la jornada ordinaria sin compensación económica.",
       contenidoCompleto: `
@@ -59,6 +63,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "3",
+      editorialReview: SITUATION_REVIEWS["3"],
       titulo: "No me dieron aguinaldo completo",
       descripcion: "Falta de pago o pago incompleto del aguinaldo anual.",
       contenidoCompleto: `
@@ -79,6 +84,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "4",
+      editorialReview: SITUATION_REVIEWS["4"],
       titulo: "Problemas con mis vacaciones",
       descripcion: "Negativa o incorrecta aplicación de los derechos vacacionales y prima vacacional.",
       contenidoCompleto: `
@@ -133,6 +139,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "5",
+      editorialReview: SITUATION_REVIEWS["5"],
       titulo: "Acoso laboral o mobbing",
       descripcion: "Hostigamiento, acoso sexual o violencia laboral en el centro de trabajo.",
       contenidoCompleto: `
@@ -182,6 +189,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "6",
+      editorialReview: SITUATION_REVIEWS["6"],
       titulo: "No me dieron finiquito al renunciar",
       descripcion: "Falta de pago de prestaciones al terminar voluntariamente la relación laboral.",
       contenidoCompleto: `
@@ -236,6 +244,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "7",
+      editorialReview: SITUATION_REVIEWS["7"],
       titulo: "Trabajo sin contrato escrito",
       descripcion: "Prestación de servicios sin formalización por escrito de la relación laboral.",
       contenidoCompleto: `
@@ -268,6 +277,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "8",
+      editorialReview: SITUATION_REVIEWS["8"],
       titulo: "Me redujo el salario unilateralmente",
       descripcion: "Reducción del salario y posible rescisión de la relación laboral según los artículos 51 y 52 de la LFT.",
       contenidoCompleto: `
@@ -292,6 +302,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "9",
+      editorialReview: SITUATION_REVIEWS["9"],
       titulo: "No me dan prima dominical",
       descripcion: "Prima por trabajar en domingo: al menos 25% adicional sobre el salario ordinario.",
       contenidoCompleto: `
@@ -317,6 +328,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "10",
+      editorialReview: SITUATION_REVIEWS["10"],
       titulo: "Despido por embarazo",
       descripcion: "Terminación de la relación laboral por motivo de embarazo o maternidad.",
       contenidoCompleto: `
@@ -338,6 +350,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "11",
+      editorialReview: SITUATION_REVIEWS["11"],
       titulo: "No me dieron incapacidad por enfermedad",
       descripcion: "Información sobre el certificado y el subsidio por incapacidad por enfermedad general.",
       contenidoCompleto: `
@@ -364,6 +377,7 @@ const SituacionDetalle = () => {
     },
     {
       id: "12",
+      editorialReview: SITUATION_REVIEWS["12"],
       titulo: "Trabajador subcontratado (outsourcing)",
       descripcion: "Problemas relacionados con la subcontratación laboral y derechos del trabajador.",
       contenidoCompleto: `
@@ -513,6 +527,7 @@ const SituacionDetalle = () => {
                 )}
                 <p className="text-xs text-muted-foreground">Los enlaces sin resumen local abren el PDF completo de la LFT.</p>
                 <a href={OFFICIAL_LFT_URL} target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-primary underline">Consultar LFT oficial (texto completo)</a>
+                <EditorialSources review={situacion.editorialReview} />
               </CardContent>
             </Card>
 

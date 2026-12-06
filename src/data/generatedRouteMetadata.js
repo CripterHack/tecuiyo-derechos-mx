@@ -247,6 +247,31 @@ export const ROUTE_METADATA = [
     "description": "Resumen educativo del artículo 486: Límite superior de base salarial. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
   },
   {
+    "path": "/biblioteca/art33",
+    "title": "Artículo 33: Convenios, liquidaciones y derechos irrenunciables | Tecuiyo",
+    "description": "Resumen educativo del artículo 33: Convenios, liquidaciones y derechos irrenunciables. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art49",
+    "title": "Artículo 49: Excepciones a la obligación de reinstalar | Tecuiyo",
+    "description": "Resumen educativo del artículo 49: Excepciones a la obligación de reinstalar. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art78",
+    "title": "Artículo 78: Disfrute y distribución de vacaciones | Tecuiyo",
+    "description": "Resumen educativo del artículo 78: Disfrute y distribución de vacaciones. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art89",
+    "title": "Artículo 89: Base salarial para indemnizaciones | Tecuiyo",
+    "description": "Resumen educativo del artículo 89: Base salarial para indemnizaciones. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art685-ter",
+    "title": "Artículo 685 Ter: Excepciones a la conciliación prejudicial | Tecuiyo",
+    "description": "Resumen educativo del artículo 685 Ter: Excepciones a la conciliación prejudicial. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
     "path": "/guias/1",
     "title": "Guía del despido injustificado | Tecuiyo",
     "description": "Pasos básicos para orientarte si te despidieron sin causa justificada. Guía educativa; consulta fuentes oficiales y orientación para tu caso."
