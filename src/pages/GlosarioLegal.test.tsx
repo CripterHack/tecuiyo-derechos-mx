@@ -11,3 +11,12 @@ it("distingue umbrales de horas extra y subsidio del IMSS", () => {
   expect(screen.queryByText(/cubierta íntegramente por el patrón/)).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "LSS" })).toHaveAttribute("href", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf");
 });
+
+it("distingue mínimos y ejemplos de importes individuales, y explica el límite del reparto de utilidades", () => {
+  render(<MemoryRouter><GlosarioLegal /></MemoryRouter>);
+  expect(screen.getByText(/Prestación anual de al menos 15 días/)).toBeInTheDocument();
+  expect(screen.getByText(/10% de la renta gravable entre las personas.*no a cada individuo/i)).toBeInTheDocument();
+  expect(screen.getByText(/tres meses de salario y el promedio de los últimos tres años de PTU/i)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "reparto de utilidades 2026 (SAT)" })).toHaveAttribute("href", "https://www.sat.gob.mx/minisitio/RepartodeUtilidades/personas.html");
+  expect(screen.queryByText(/mutuo consentimiento no genera indemnización/i)).not.toBeInTheDocument();
+});
