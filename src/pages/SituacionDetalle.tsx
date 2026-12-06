@@ -1,11 +1,11 @@
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Scale, FileText, Clock, Users } from "lucide-react";
+import { ArrowLeft, Scale, FileText, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { SafeHtml } from "@/utils/sanitizer";
-import { findArticleDetail } from "@/data/articleDetails";
+import { findArticleDetail, findArticleByReference, OFFICIAL_LFT_URL } from "@/data/articleDetails";
 import { hasProportionalEstimate } from "@/data/situationActions";
 
 const SituacionDetalle = () => {
@@ -23,7 +23,7 @@ const SituacionDetalle = () => {
         <h3>Derechos del trabajador según Art. 48 LFT</h3>
         <p>El trabajador despedido injustificadamente tiene derecho a elegir entre:</p>
         <ul>
-          <li><strong>Reinstalación:</strong> Volver a su puesto con pago de salarios vencidos</li>
+          <li><strong>Reinstalación:</strong> Solicitar volver a su puesto; el artículo 49 regula los supuestos de excepción a la reinstalación.</li>
           <li><strong>Indemnización:</strong> 3 meses de salario; otras indemnizaciones y salarios vencidos dependen del supuesto legal y la resolución</li>
         </ul>
         
@@ -37,13 +37,12 @@ const SituacionDetalle = () => {
         <h3>Procedimiento recomendado</h3>
         <ol>
           <li>Conservar todos los documentos laborales (contrato, recibos de pago, credencial)</li>
-          <li>Solicitar por escrito la causa del despido</li>
+          <li>Conservar el aviso de despido si lo recibiste y consultar los efectos de su ausencia.</li>
           <li>Solicitar asesoría sobre la autoridad competente y la conciliación prejudicial, cuando corresponda</li>
-          <li>Acudir con abogado laboralista especializado</li>
+          <li>Consultar sin demora prescripción y sus efectos (artículos 518 y 521).</li>
         </ol>
       `,
-      articulosLFT: ["Art. 47", "Art. 48", "Art. 50"],
-      tiempoResolucion: "6-12 meses",
+      articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 518", "Art. 521"],
       complejidad: "Media",
       tags: ["despido", "indemnización", "salarios", "demanda"]
     },
@@ -99,7 +98,7 @@ const SituacionDetalle = () => {
         
         <h3>Prima vacacional (Art. 80)</h3>
         <ul>
-          <li>25% adicional sobre el salario de los días de vacaciones</li>
+          <li>Al menos 25% adicional sobre el salario de los días de vacaciones</li>
           <li>Se paga junto con las vacaciones</li>
           <li>El mínimo del 25% está previsto en el artículo 80 de la LFT</li>
         </ul>
@@ -116,8 +115,8 @@ const SituacionDetalle = () => {
         <p>Al terminar la relación laboral:</p>
         <ul>
           <li>Se pagan días proporcionales al tiempo trabajado</li>
-          <li>Prima vacacional proporcional del 25%</li>
-          <li>Fórmula: (Días trabajados × días de vacaciones correspondientes) ÷ 365</li>
+          <li>Prima vacacional proporcional, al menos del 25%</li>
+          <li>La calculadora estima el período proporcional de servicio; comprueba también vacaciones devengadas pendientes.</li>
         </ul>
         
         <h3>¿Cómo reclamar?</h3>
@@ -125,11 +124,10 @@ const SituacionDetalle = () => {
           <li>Solicitar por escrito las vacaciones pendientes</li>
           <li>Documentar los años de servicio</li>
           <li>Calcular días y prima adeudados</li>
-          <li>Demandar si hay negativa del patrón</li>
+          <li>Consultar la vía y los plazos aplicables; una solicitud interna no reemplaza esa consulta.</li>
         </ol>
       `,
       articulosLFT: ["Art. 76", "Art. 78", "Art. 79", "Art. 80", "Art. 81"],
-      tiempoResolucion: "3-5 meses",
       complejidad: "Baja",
       tags: ["vacaciones", "prima vacacional", "descanso", "proporcional"]
     },
@@ -153,24 +151,20 @@ const SituacionDetalle = () => {
         <ul>
           <li>Mantener un ambiente libre de violencia laboral</li>
           <li>Implementar protocolos de prevención</li>
-          <li>Investigar denuncias de acoso</li>
-          <li>Aplicar medidas disciplinarias a responsables</li>
-          <li>Capacitar al personal sobre prevención</li>
+          <li>El artículo 132, fracción XXXI, exige un protocolo acordado con las personas trabajadoras para prevenir discriminación por género y atender violencia, acoso y hostigamiento sexual, así como erradicar trabajo forzoso e infantil.</li>
         </ul>
         
         <h3>Derechos del trabajador</h3>
         <ul>
           <li>Ambiente laboral libre de violencia</li>
-          <li>Denunciar sin represalias</li>
-          <li>Recibir atención médica y psicológica</li>
-          <li>Rescindir relación laboral con responsabilidad patronal</li>
+          <li>El artículo 51 contempla causas de rescisión imputables al empleador; su procedencia y plazos requieren revisión individual.</li>
         </ul>
         
         <h3>¿Cómo actuar ante acoso?</h3>
         <ol>
           <li>Documentar todos los incidentes (fechas, testigos, evidencias)</li>
-          <li>Reportar formalmente ante recursos humanos</li>
-          <li>Presentar denuncia ante autoridades laborales</li>
+          <li>Valorar un reporte interno únicamente si es seguro; no es requisito general previo a buscar apoyo externo.</li>
+          <li>Solicitar orientación sobre la vía, competencia y plazos.</li>
           <li>Buscar atención médica/psicológica</li>
           <li>Considerar denuncia penal si aplica</li>
         </ol>
@@ -179,12 +173,10 @@ const SituacionDetalle = () => {
         <ul>
           <li>Procuraduría Federal de la Defensa del Trabajo (PROFEDET)</li>
           <li>Consejo Nacional para Prevenir la Discriminación (CONAPRED)</li>
-          <li>Comisión Nacional de Derechos Humanos (CNDH)</li>
-          <li>Centro de Conciliación Laboral</li>
+          <li>Consultar qué autoridad es competente. En los supuestos del artículo 685 Ter (por ejemplo, acoso u hostigamiento sexual) hay excepciones a la conciliación previa.</li>
         </ul>
       `,
-      articulosLFT: ["Art. 2", "Art. 3bis", "Art. 51", "Art. 132"],
-      tiempoResolucion: "4-8 meses",
+      articulosLFT: ["Art. 2", "Art. 3 Bis", "Art. 51", "Art. 132", "Art. 685 Ter"],
       complejidad: "Alta",
       tags: ["acoso", "hostigamiento", "ambiente laboral", "discriminación"]
     },
@@ -200,7 +192,7 @@ const SituacionDetalle = () => {
         <ul>
           <li><strong>Salarios devengados:</strong> Días trabajados no pagados</li>
           <li><strong>Vacaciones proporcionales:</strong> Días de vacaciones no disfrutados</li>
-          <li><strong>Prima vacacional:</strong> 25% sobre vacaciones proporcionales</li>
+          <li><strong>Prima vacacional:</strong> al menos 25% sobre el salario de vacaciones proporcionales</li>
           <li><strong>Aguinaldo proporcional:</strong> Parte proporcional del año</li>
           <li><strong>Prima de antigüedad:</strong> 12 días por año trabajado (si aplica)</li>
         </ul>
@@ -216,9 +208,9 @@ const SituacionDetalle = () => {
         
         <h3>Cálculo de prestaciones proporcionales</h3>
         <ul>
-          <li><strong>Vacaciones:</strong> (Días trabajados en el año × días que corresponden) ÷ 365</li>
-          <li><strong>Aguinaldo:</strong> (Días trabajados en el año × 15) ÷ 365</li>
-          <li><strong>Prima vacacional:</strong> Vacaciones proporcionales × 0.25</li>
+          <li><strong>Vacaciones:</strong> se considera el período de servicio y la antigüedad; distingue lo proporcional de vacaciones devengadas pendientes.</li>
+          <li><strong>Aguinaldo:</strong> se considera la parte trabajada del año calendario y la prestación anual aplicable.</li>
+          <li><strong>Prima vacacional:</strong> al menos el 25% del salario correspondiente a vacaciones.</li>
         </ul>
         
         <h3>¿Renuncia o despido encubierto?</h3>
@@ -235,11 +227,10 @@ const SituacionDetalle = () => {
           <li>Solicitar por escrito las prestaciones pendientes</li>
           <li>Revisar las bases de cálculo y solicitar orientación sobre los montos adeudados</li>
           <li>Conservar copia de la renuncia y documentos</li>
-          <li>Demandar ante autoridades laborales</li>
+          <li>Consultar las vías y plazos aplicables; la renuncia a derechos devengados es nula conforme al artículo 33.</li>
         </ol>
       `,
-      articulosLFT: ["Art. 76", "Art. 80", "Art. 87", "Art. 162"],
-      tiempoResolucion: "2-5 meses",
+      articulosLFT: ["Art. 33", "Art. 76", "Art. 79", "Art. 80", "Art. 87", "Art. 162", "Art. 485", "Art. 486"],
       complejidad: "Media",
       tags: ["finiquito", "renuncia", "liquidación", "prestaciones"]
     },
@@ -248,26 +239,12 @@ const SituacionDetalle = () => {
       titulo: "Trabajo sin contrato escrito",
       descripcion: "Prestación de servicios sin formalización por escrito de la relación laboral.",
       contenidoCompleto: `
-        <h3>¿Es válido trabajar sin contrato escrito?</h3>
-        <p>Sí. Según el artículo 21 de la LFT, la relación laboral puede ser verbal o escrita. La falta de contrato escrito no invalida la relación de trabajo.</p>
-        
-        <h3>Presunción de condiciones (Art. 28)</h3>
-        <p>Si no hay contrato escrito, se presume:</p>
-        <ul>
-          <li>Relación por tiempo indeterminado</li>
-          <li>Prestación de servicios en el lugar donde se ejecute el trabajo</li>
-          <li>Jornada de 8 horas diarias</li>
-          <li>Salario el que se demuestre o el del puesto similar</li>
-        </ul>
-        
-        <h3>Responsabilidad del patrón (Art. 25)</h3>
-        <ul>
-          <li><strong>Obligación:</strong> Entregar contrato escrito dentro de los primeros 30 días</li>
-          <li><strong>Contenido mínimo:</strong> Nombre, nacionalidad, edad, sexo, estado civil y domicilio</li>
-          <li><strong>Condiciones:</strong> Salario, jornada, lugar de trabajo, duración</li>
-          <li><strong>Sanción:</strong> Multa de 250 a 5000 veces la UMA</li>
-        </ul>
-        
+        <h3>¿Qué pasa si no hay contrato escrito?</h3>
+        <p>Los artículos 20 y 21 definen la relación laboral y su presunción a partir del trabajo personal. Según el artículo 26, la falta del escrito no priva a la persona trabajadora de los derechos derivados de la prestación de servicios.</p>
+        <h3>Condiciones y duración</h3>
+        <p>Si no hay contrato colectivo aplicable, el artículo 24 exige documentar las condiciones por escrito y entregar un ejemplar a cada parte. El artículo 25 enumera su contenido; a falta de estipulación expresa de duración, el artículo 35 establece una relación por tiempo indeterminado.</p>
+        <p>El artículo 784 distribuye la carga probatoria en controversias específicas; no supone que todas las afirmaciones del trabajador se tengan por demostradas automáticamente.</p>
+
         <h3>¿Cómo probar la relación laboral?</h3>
         <ul>
           <li><strong>Testigos:</strong> Compañeros de trabajo</li>
@@ -275,14 +252,6 @@ const SituacionDetalle = () => {
           <li><strong>Comunicaciones:</strong> Correos, mensajes, órdenes de trabajo</li>
           <li><strong>Uniformes:</strong> Ropa de trabajo con logo de empresa</li>
           <li><strong>Horarios:</strong> Registros de entrada y salida</li>
-        </ul>
-        
-        <h3>Ventajas del trabajador</h3>
-        <ul>
-          <li>Se presumen las condiciones más favorables</li>
-          <li>Carga de prueba al patrón para demostrar lo contrario</li>
-          <li>Derecho a todas las prestaciones de ley</li>
-          <li>Protección contra despido injustificado</li>
         </ul>
         
         <h3>¿Qué hacer?</h3>
@@ -293,8 +262,7 @@ const SituacionDetalle = () => {
           <li>Conocer sus derechos y prestaciones</li>
         </ol>
       `,
-      articulosLFT: ["Art. 21", "Art. 24", "Art. 25", "Art. 26", "Art. 28"],
-      tiempoResolucion: "1-3 meses",
+      articulosLFT: ["Art. 20", "Art. 21", "Art. 24", "Art. 25", "Art. 26", "Art. 35", "Art. 784"],
       complejidad: "Baja",
       tags: ["contrato", "verbal", "escrito", "derechos"]
     },
@@ -352,63 +320,19 @@ const SituacionDetalle = () => {
       titulo: "Despido por embarazo",
       descripcion: "Terminación de la relación laboral por motivo de embarazo o maternidad.",
       contenidoCompleto: `
-        <h3>Protección constitucional y legal</h3>
-        <p>El despido por embarazo está prohibido por la Constitución (Art. 123), la LFT y tratados internacionales. Es una forma de discriminación grave.</p>
-        
-        <h3>Derechos de la trabajadora embarazada (Art. 170)</h3>
+        <h3>Protección legal</h3>
+        <p>El artículo 133 de la LFT prohíbe exigir certificados de no embarazo para el ingreso, permanencia o ascenso y despedir o presionar a renunciar por embarazo, cambio de estado civil o cuidado de hijos menores. La procedencia de una reclamación depende de los hechos y pruebas; no toda terminación durante el embarazo demuestra por sí sola discriminación.</p>
+        <h3>Derechos de maternidad (artículo 170)</h3>
         <ul>
-          <li>No ser despedida por razón de embarazo</li>
-          <li>Descanso pre y post natal (6 semanas antes y 6 después)</li>
-          <li>Lactancia: 2 reposos de 30 minutos por 6 meses</li>
-          <li>Regreso al mismo puesto</li>
-          <li>Atención médica durante embarazo y parto</li>
+          <li>Descanso habitual de seis semanas antes y seis después del parto, con posibilidades de ajuste en los casos que establece la ley.</li>
+          <li>Hasta seis meses de lactancia: dos reposos diarios de media hora o, si no es posible, reducción de una hora previa acuerdo.</li>
+          <li>Regreso al puesto si no ha pasado más de un año del parto y cómputo de períodos pre y posnatales en la antigüedad.</li>
         </ul>
-        
-        <h3>Presunción de despido discriminatorio</h3>
-        <p>Se presume discriminatorio el despido cuando:</p>
-        <ul>
-          <li>Ocurre durante el embarazo</li>
-          <li>En el período de incapacidad pre/post natal</li>
-          <li>En período de lactancia</li>
-          <li>Por solicitar permisos médicos</li>
-        </ul>
-        
-        <h3>Consecuencias para el patrón</h3>
-        <ul>
-          <li><strong>Indemnizaciones y salarios vencidos:</strong> Cuando procedan, con los límites y requisitos del supuesto legal aplicable</li>
-          <li><strong>Prestaciones:</strong> Vacaciones, aguinaldo, prima de antigüedad</li>
-          <li><strong>Reinstalación:</strong> Si se solicita</li>
-          <li><strong>Otras reparaciones:</strong> Su procedencia depende de las pruebas y la resolución; solicita asesoría especializada</li>
-        </ul>
-        
-        <h3>Prueba del embarazo</h3>
-        <ul>
-          <li>Certificado médico oficial</li>
-          <li>Análisis clínicos</li>
-          <li>Expediente del IMSS/ISSSTE</li>
-          <li>Constancia de gravidez</li>
-        </ul>
-        
-        <h3>¿Estoy obligada a informar el embarazo?</h3>
-        <p>No hay obligación legal de informar, pero es recomendable para:</p>
-        <ul>
-          <li>Gozar de protecciones especiales</li>
-          <li>Evitar trabajos peligrosos</li>
-          <li>Solicitar permisos médicos</li>
-          <li>Planear incapacidades</li>
-        </ul>
-        
-        <h3>Acciones inmediatas</h3>
-        <ol>
-          <li>Documentar el embarazo médicamente</li>
-          <li>Notificar formalmente al patrón</li>
-          <li>Conservar evidencias del despido</li>
-          <li>Demandar de inmediato</li>
-          <li>Buscar asesoría legal especializada</li>
-        </ol>
+        <p>La ley también establece medidas de protección para trabajos que impliquen riesgo durante el embarazo.</p>
+        <h3>Orientación y vías disponibles</h3>
+        <p>La discriminación por embarazo se encuentra entre las excepciones a la conciliación previa del artículo 685 Ter. Busca orientación especializada cuanto antes para revisar plazos, posibles remedios y documentación. No compartas información médica sensible más allá de lo necesario.</p>
       `,
-      articulosLFT: ["Art. 51", "Art. 170", "Art. 171", "Art. 172"],
-      tiempoResolucion: "6-12 meses",
+      articulosLFT: ["Art. 133", "Art. 170", "Art. 685 Ter"],
       complejidad: "Alta",
       tags: ["embarazo", "discriminación", "maternidad", "despido"]
     },
@@ -461,48 +385,13 @@ const SituacionDetalle = () => {
         </ul>
         <p>Los artículos 15-A a 15-D fueron derogados en 2021; no son el fundamento vigente de estos requisitos.</p>
         
-        <h3>Derechos del trabajador subcontratado</h3>
-        <ul>
-          <li>Mismos derechos que trabajadores directos</li>
-          <li>Igual salario por trabajo igual</li>
-          <li>Prestaciones equivalentes</li>
-          <li>Estabilidad en el empleo</li>
-        </ul>
-        
-        <h3>Responsabilidad solidaria</h3>
-        <ul>
-          <li><strong>Empresa beneficiaria:</strong> Responsable solidaria de obligaciones</li>
-          <li><strong>Contratista:</strong> Responsable principal</li>
-          <li><strong>Trabajador puede demandar:</strong> A cualquiera de las dos o ambas</li>
-        </ul>
-        
-        <h3>¿Cómo identificar outsourcing ilegal?</h3>
-        <ul>
-          <li>Trabajas para empresa A pero te paga empresa B</li>
-          <li>La contratista no tiene registro STPS</li>
-          <li>Realizas actividades principales del negocio</li>
-          <li>Menores prestaciones que trabajadores directos</li>
-        </ul>
-        
-        <h3>¿Qué hacer?</h3>
-        <ol>
-          <li>Verificar registro de la contratista ante STPS</li>
-          <li>Documentar actividades realizadas</li>
-          <li>Comparar prestaciones con trabajadores directos</li>
-          <li>Demandar a empresa beneficiaria si hay violaciones</li>
-          <li>Solicitar conversión a empleado directo</li>
-        </ol>
-        
-        <h3>Consecuencias del outsourcing ilegal</h3>
-        <ul>
-          <li>Sanciones conforme a las disposiciones aplicables</li>
-          <li>Responsabilidad solidaria</li>
-          <li>Revisión de la relación laboral y de las responsabilidades de cada empresa por la autoridad competente</li>
-          <li>Pago de diferencias en prestaciones</li>
-        </ul>
+        <h3>Responsabilidad y condiciones</h3>
+        <p>Una empresa que contrata servicios especializados responde solidariamente en relación con las personas utilizadas en esa contratación si el contratista incumple obligaciones laborales (artículo 14). Las reglas de igualdad salarial del artículo 86 exigen condiciones comparables. Ni la contratación directa ni las diferencias salariales se declaran procedentes automáticamente.</p>
+        <h3>Qué conviene revisar</h3>
+        <p>Consulta el registro oficial de prestadoras de servicios especializados, conserva las comunicaciones y documentación laboral que tengas y consulta a la autoridad competente sobre la naturaleza de la relación, el cumplimiento del artículo 13 y la responsabilidad de las empresas. El registro no garantiza por sí solo que todos los requisitos se cumplan.</p>
+        <p>Fuente: <a href="https://repse.stps.gob.mx/">Registro de Prestadoras de Servicios Especializados u Obras Especializadas (STPS)</a>.</p>
       `,
-      articulosLFT: ["Art. 12", "Art. 13", "Art. 14", "Art. 15"],
-      tiempoResolucion: "4-8 meses",
+      articulosLFT: ["Art. 12", "Art. 13", "Art. 14", "Art. 15", "Art. 86"],
       complejidad: "Alta",
       tags: ["outsourcing", "subcontratación", "solidaria", "registro"]
     }
@@ -602,23 +491,17 @@ const SituacionDetalle = () => {
                   <div>
                     <p className="text-sm font-medium">Artículos LFT</p>
                     <div className="flex flex-wrap gap-1 mt-1">
-                      {situacion.articulosLFT.map((articulo, index) => (
-                        <Badge key={index} variant="outline" className="text-xs">
-                          {articulo}
-                        </Badge>
-                      ))}
+                      {situacion.articulosLFT.map(articulo => {
+                        const detail = findArticleByReference(articulo);
+                        return detail ? (
+                          <Link key={articulo} to={`/biblioteca/${detail.id}`} className="text-xs underline">{articulo}</Link>
+                        ) : (
+                          <a key={articulo} href={OFFICIAL_LFT_URL} target="_blank" rel="noopener noreferrer" className="text-xs underline">{articulo} (fuente oficial)</a>
+                        );
+                      })}
                     </div>
                   </div>
                 </div>
-                {situacion.tiempoResolucion && (
-                  <div className="flex items-center gap-3">
-                    <Clock className="h-4 w-4 text-muted-foreground" />
-                    <div>
-                      <p className="text-sm font-medium">Tiempo de resolución</p>
-                      <p className="text-xs text-muted-foreground">{situacion.tiempoResolucion}</p>
-                    </div>
-                  </div>
-                )}
                 {situacion.complejidad && (
                   <div className="flex items-center gap-3">
                     <FileText className="h-4 w-4 text-muted-foreground" />
@@ -628,6 +511,8 @@ const SituacionDetalle = () => {
                     </div>
                   </div>
                 )}
+                <p className="text-xs text-muted-foreground">Los enlaces sin resumen local abren el PDF completo de la LFT.</p>
+                <a href={OFFICIAL_LFT_URL} target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-primary underline">Consultar LFT oficial (texto completo)</a>
               </CardContent>
             </Card>
 

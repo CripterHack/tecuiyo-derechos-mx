@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { SafeHtml } from "@/utils/sanitizer";
 import { guiasPrincipales } from "@/data/guias";
+import { findArticleByReference, OFFICIAL_LFT_URL } from "@/data/articleDetails";
 
 const GuiaDetalle = () => {
   const { id } = useParams();
@@ -134,8 +135,17 @@ const GuiaDetalle = () => {
               <CardHeader><CardTitle className="text-lg">Artículos relacionados</CardTitle></CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-2">
-                  {guide.articulosLFT.map(article => <Badge key={article} variant="outline">{article}</Badge>)}
+                  {guide.articulosLFT.map(article => {
+                    const detail = findArticleByReference(article);
+                    return detail ? (
+                      <Link key={article} to={`/biblioteca/${detail.id}`} className="underline text-sm">{article}</Link>
+                    ) : (
+                      <a key={article} href={OFFICIAL_LFT_URL} target="_blank" rel="noopener noreferrer" className="underline text-sm">{article} (fuente oficial)</a>
+                    );
+                  })}
                 </div>
+                <p className="text-xs text-muted-foreground mt-3">Resumen educativo, no dictamen jurídico. Los enlaces sin resumen local llevan al PDF completo para buscar el artículo indicado.</p>
+                <a href={OFFICIAL_LFT_URL} target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-primary underline mt-2">Consultar LFT oficial (texto completo)</a>
               </CardContent>
             </Card>
           </aside>

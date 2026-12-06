@@ -18,9 +18,9 @@ const Buscador = () => {
       titulo: "Me despidieron sin justificación",
       categoria: "despido",
       descripcion: "Información sobre despido injustificado y tus derechos según el Art. 47 y 48 de la LFT",
-      articulosLFT: ["Art. 47", "Art. 48", "Art. 50"],
+      articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 518", "Art. 521"],
       tags: ["despido", "indemnización", "reinstalación"],
-      contenido: "Si te despidieron sin causa justificada, tienes derecho a elegir entre reinstalación o indemnización..."
+      contenido: "Conoce las opciones de reinstalación e indemnización y sus límites; consulta los plazos aplicables."
     },
     {
       id: 2,
@@ -54,7 +54,7 @@ const Buscador = () => {
       titulo: "Acoso laboral o mobbing",
       categoria: "condiciones",
       descripcion: "Protección contra hostigamiento y acoso en el trabajo según reformas a la LFT",
-      articulosLFT: ["Art. 2", "Art. 3bis", "Art. 51", "Art. 132"],
+      articulosLFT: ["Art. 2", "Art. 3 Bis", "Art. 51", "Art. 132", "Art. 685 Ter"],
       tags: ["acoso", "hostigamiento", "ambiente laboral"],
       contenido: "El patrón debe mantener un ambiente laboral libre de acoso y hostigamiento..."
     },
@@ -63,7 +63,7 @@ const Buscador = () => {
       titulo: "No me dieron finiquito al renunciar",
       categoria: "finiquito",
       descripcion: "Qué debe incluir tu finiquito al terminar la relación laboral",
-      articulosLFT: ["Art. 76", "Art. 80", "Art. 87", "Art. 162"],
+      articulosLFT: ["Art. 33", "Art. 76", "Art. 79", "Art. 80", "Art. 87", "Art. 162", "Art. 485", "Art. 486"],
       tags: ["finiquito", "renuncia", "liquidación"],
       contenido: "Al renunciar revisa vacaciones y aguinaldo proporcionales; la prima de antigüedad para trabajadores de planta requiere al menos 15 años en renuncia voluntaria..."
     },
@@ -72,7 +72,7 @@ const Buscador = () => {
       titulo: "Trabajo sin contrato escrito",
       categoria: "contrato",
       descripcion: "Derechos cuando trabajas sin contrato por escrito según Art. 24-25 LFT",
-      articulosLFT: ["Art. 21", "Art. 24", "Art. 25", "Art. 26", "Art. 28"],
+      articulosLFT: ["Art. 20", "Art. 21", "Art. 24", "Art. 25", "Art. 26", "Art. 35", "Art. 784"],
       tags: ["contrato", "por escrito", "derechos"],
       contenido: "La falta de contrato escrito no te priva de tus derechos laborales..."
     },
@@ -99,7 +99,7 @@ const Buscador = () => {
       titulo: "Despido por embarazo",
       categoria: "discriminacion",
       descripcion: "Protección especial contra despido por embarazo o maternidad",
-      articulosLFT: ["Art. 51", "Art. 170", "Art. 171", "Art. 172"],
+      articulosLFT: ["Art. 133", "Art. 170", "Art. 685 Ter"],
       tags: ["embarazo", "discriminación", "maternidad", "despido"],
       contenido: "El despido por embarazo está prohibido y constituye discriminación grave..."
     },
@@ -117,9 +117,9 @@ const Buscador = () => {
       titulo: "Trabajador subcontratado (outsourcing)",
       categoria: "contrato",
       descripcion: "Derechos en subcontratación y nueva regulación del outsourcing",
-      articulosLFT: ["Art. 12", "Art. 13", "Art. 14", "Art. 15"],
+      articulosLFT: ["Art. 12", "Art. 13", "Art. 14", "Art. 15", "Art. 86"],
       tags: ["outsourcing", "subcontratación", "solidaria", "registro"],
-      contenido: "La nueva regulación prohíbe la subcontratación abusiva y protege derechos laborales..."
+      contenido: "La subcontratación de personal está prohibida; los servicios especializados tienen requisitos y reglas de responsabilidad."
     }
   ];
 

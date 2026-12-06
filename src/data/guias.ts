@@ -33,7 +33,7 @@ export const guiasPrincipales: Guia[] = [
     pasos: 8,
     dificultad: "Básico",
     categoria: "Despido",
-    articulosLFT: ["Art. 47", "Art. 48", "Art. 50"],
+    articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 89", "Art. 518", "Art. 521"],
     completado: false,
     contenido: [
       "Identifica si tu despido fue justificado",
@@ -43,7 +43,7 @@ export const guiasPrincipales: Guia[] = [
       "Solicita asesoría y revisa los plazos",
       "Proceso de conciliación",
       "Juicio laboral si es necesario",
-      "Ejecución del laudo"
+      "Ejecución de la sentencia o convenio"
     ],
     contenidoCompleto: `
       <h2>Introducción</h2>
@@ -61,15 +61,15 @@ export const guiasPrincipales: Guia[] = [
       <h2>Tus derechos en caso de despido injustificado</h2>
       <p>La ley te otorga dos opciones principales:</p>
       <ol>
-        <li><strong>Reinstalación:</strong> Regresar a tu trabajo con el pago de salarios caídos</li>
+        <li><strong>Reinstalación:</strong> Solicitar regresar a tu trabajo; el artículo 49 establece supuestos en que el patrón puede quedar eximido de reinstalar. Los salarios vencidos dependen de los supuestos del artículo 48</li>
         <li><strong>Indemnización:</strong> Recibir una compensación económica</li>
       </ol>
       
       <h2>Cálculo de la indemnización</h2>
-      <p>Si optas por la indemnización, tienes derecho a:</p>
+      <p>Entre los conceptos que pueden corresponder según los hechos y el supuesto legal se distinguen:</p>
       <ul>
         <li>3 meses de salario (indemnización constitucional)</li>
-        <li>Otras indemnizaciones y salarios vencidos, cuando procedan: dependen del supuesto legal y de la resolución; solicita asesoría para tu caso</li>
+        <li>Otras indemnizaciones (por ejemplo, las del artículo 50 cuando corresponde), salarios vencidos hasta 12 meses y, cuando procedan, intereses del 2% mensual sobre 15 meses de salario conforme al artículo 48. Los veinte días por año no son automáticos en todo despido.</li>
         <li>Prima de antigüedad para trabajadores de planta separados, sin exigir 15 años en caso de despido</li>
         <li>Prestaciones pendientes (vacaciones, aguinaldo, etc.)</li>
       </ul>
@@ -81,14 +81,14 @@ export const guiasPrincipales: Guia[] = [
         descripcion: "Verifica si el motivo del despido está contemplado en el artículo 47 de la LFT",
         tiempo: "5 min",
         documentos: ["Carta de despido", "Reglamento interno"],
-        tips: ["La falta de aviso requiere revisar las circunstancias y las pruebas", "Revisa si siguieron el procedimiento correcto"]
+        tips: ["La falta de aviso genera presunción de separación injustificada, salvo prueba en contrario", "Revisa si siguieron el procedimiento correcto"]
       },
       {
         numero: 2,
         titulo: "Decide entre reinstalación e indemnización",
         descripcion: "Evalúa cuál opción te conviene más según tu situación personal",
         tiempo: "10 min",
-        tips: ["La reinstalación incluye salarios caídos", "La indemnización te permite buscar nuevo empleo"]
+        tips: ["La reinstalación tiene excepciones conforme al artículo 49", "La base indemnizatoria requiere revisar las reglas de integración salarial del artículo 89"]
       },
       {
         numero: 3,
@@ -113,7 +113,7 @@ export const guiasPrincipales: Guia[] = [
         tiempo: "1-2 horas",
         documentos: ["Documentos que solicite la autoridad o asesoría", "Documentos de soporte", "Identificación"],
         // Arts. 518 y 521 LFT: plazo de separación y efecto de la solicitud de conciliación.
-        tips: ["La acción por separación prescribe en 2 meses desde el día siguiente al despido", "La solicitud de conciliación suspende el plazo; su reanudación se rige por el artículo 521. Busca asesoría gratuita cuanto antes"]
+        tips: ["El artículo 518 establece un plazo general de 2 meses desde el día siguiente a la separación; el artículo 47 regula el inicio del plazo en relación con el aviso de rescisión. Busca orientación inmediata, sin esperar una notificación.", "La solicitud de conciliación suspende el plazo; su reanudación se rige por el artículo 521. Busca asesoría gratuita cuanto antes"]
       },
       {
         numero: 6,
@@ -131,8 +131,8 @@ export const guiasPrincipales: Guia[] = [
       },
       {
         numero: 8,
-        titulo: "Ejecuta el laudo o acuerdo",
-        descripcion: "Una vez que tengas resolución favorable, procede a cobrar",
+        titulo: "Consulta la ejecución de la sentencia o convenio",
+        descripcion: "Consulta los mecanismos de cumplimiento de la resolución o convenio aplicables a tu caso",
         tiempo: "Variable",
         tips: ["Revisa que el cálculo sea correcto", "Exige el cumplimiento en tiempo"]
       }
@@ -146,7 +146,7 @@ export const guiasPrincipales: Guia[] = [
     pasos: 6,
     dificultad: "Básico",
     categoria: "Salario",
-    articulosLFT: ["Art. 59", "Art. 61", "Art. 66", "Art. 68"],
+    articulosLFT: ["Art. 59", "Art. 60", "Art. 61", "Art. 66", "Art. 68"],
     completado: false,
     contenido: [
       "Documenta tus horas de trabajo",
@@ -161,11 +161,11 @@ export const guiasPrincipales: Guia[] = [
       <p>El tiempo extraordinario prolonga la jornada ordinaria aplicable. La reforma del 1 de mayo de 2026 reduce gradualmente el máximo semanal de jornada ordinaria; consulta el año y las circunstancias de tu relación laboral.</p>
       
       <h2>¿Qué son las horas extraordinarias?</h2>
-      <p>Se consideran horas extraordinarias:</p>
+      <p>Además de considerar la jornada ordinaria aplicable (no siempre igual al máximo diario), revisa estos límites:</p>
       <ul>
-        <li>Las que exceden de 8 horas en jornada diurna</li>
-        <li>Las que exceden de 7 horas en jornada nocturna</li>
-        <li>Las que exceden de 7.5 horas en jornada mixta</li>
+        <li>La jornada ordinaria diurna tiene un máximo diario de 8 horas</li>
+        <li>La nocturna tiene un máximo diario de 7 horas</li>
+        <li>La mixta tiene un máximo diario de 7.5 horas</li>
       </ul>
       
       <h2>Pago de horas extraordinarias</h2>
@@ -239,7 +239,7 @@ export const guiasPrincipales: Guia[] = [
     pasos: 7,
     dificultad: "Intermedio",
     categoria: "Finiquito",
-    articulosLFT: ["Art. 76", "Art. 80", "Art. 87", "Art. 162"],
+    articulosLFT: ["Art. 33", "Art. 76", "Art. 79", "Art. 80", "Art. 87", "Art. 162", "Art. 485", "Art. 486"],
     completado: false,
     contenido: [
       "Conoce qué debe incluir tu finiquito",
@@ -266,7 +266,7 @@ export const guiasPrincipales: Guia[] = [
       </ul>
       
       <h2>Importancia de revisar antes de firmar</h2>
-      <p>Una vez firmado el finiquito, será muy difícil reclamar conceptos omitidos. Revisa cuidadosamente cada cálculo.</p>
+      <p>El artículo 33 declara nula la renuncia a derechos devengados. Regula los convenios y liquidaciones por escrito, su ratificación y la posible reclamación de nulidad parcial si no intervino la autoridad. Revisa el desglose y busca orientación antes de firmar.</p>
     `,
     pasoDetallado: [
       {
@@ -320,7 +320,7 @@ export const guiasPrincipales: Guia[] = [
         titulo: "Firma correctamente",
         descripcion: "Asegúrate de que todo esté correcto antes de firmar",
         tiempo: "10 min",
-        tips: ["Lee todo antes de firmar", "Si hay dudas, no firmes", "Pide copia sellada"]
+        tips: ["Lee todo antes de firmar", "Si hay dudas, no firmes", "Conserva una copia del documento y verifica con asesoría si corresponde su ratificación"]
       }
     ]
   },
@@ -332,7 +332,7 @@ export const guiasPrincipales: Guia[] = [
     pasos: 10,
     dificultad: "Avanzado",
     categoria: "Condiciones laborales",
-    articulosLFT: ["Art. 2", "Art. 3bis", "Art. 47"],
+    articulosLFT: ["Art. 2", "Art. 3 Bis", "Art. 51", "Art. 132", "Art. 685 Ter"],
     completado: false,
     contenido: [
       "Identifica tipos de acoso laboral",
@@ -343,7 +343,7 @@ export const guiasPrincipales: Guia[] = [
       "Consulta opciones de protección",
       "Valora las vías de reclamación",
       "Busca apoyo psicológico",
-      "Protege tu empleo",
+      "Busca apoyo ante posibles represalias",
       "Seguimiento del caso"
     ],
     contenidoCompleto: `
@@ -352,7 +352,7 @@ export const guiasPrincipales: Guia[] = [
       
       <h2>Tipos de acoso laboral</h2>
       <ul>
-        <li><strong>Mobbing:</strong> Acoso grupal sistemático</li>
+        <li><strong>Mobbing:</strong> término descriptivo de conductas reiteradas de acoso psicológico, que no necesariamente provienen de un grupo</li>
         <li><strong>Bossing:</strong> Acoso por parte de superiores</li>
         <li><strong>Acoso sexual:</strong> Conductas de naturaleza sexual no deseadas</li>
         <li><strong>Discriminación:</strong> Por género, edad, religión, etc.</li>
@@ -388,7 +388,7 @@ export const guiasPrincipales: Guia[] = [
         titulo: "Busca testigos y evidencias",
         descripcion: "Identifica compañeros que hayan presenciado los actos de acoso",
         tiempo: "Variable",
-        tips: ["Habla con compañeros de confianza", "Solicita testimonios por escrito"]
+        tips: ["Valora si es seguro contactar a compañeros", "Respeta su privacidad y no los presiones para testificar"]
       },
       {
         numero: 4,
@@ -429,10 +429,10 @@ export const guiasPrincipales: Guia[] = [
       },
       {
         numero: 9,
-        titulo: "Protege tu empleo",
-        descripcion: "Evita que el acoso derive en despido injustificado",
+        titulo: "Busca apoyo ante posibles represalias",
+        descripcion: "Consulta opciones de protección ante posibles represalias; no es tu responsabilidad evitar un despido discriminatorio",
         tiempo: "Continuo",
-        tips: ["Cumple con tus obligaciones", "Documenta tu buen desempeño"]
+        tips: ["Conserva la documentación disponible sin exponerte", "Busca asesoría especializada cuanto antes"]
       },
       {
         numero: 10,
@@ -451,7 +451,7 @@ export const guiasPrincipales: Guia[] = [
     pasos: 5,
     dificultad: "Básico",
     categoria: "Contratos",
-    articulosLFT: ["Art. 24", "Art. 25", "Art. 26"],
+    articulosLFT: ["Art. 20", "Art. 21", "Art. 24", "Art. 25", "Art. 26", "Art. 35", "Art. 784"],
     completado: false,
     contenido: [
       "Comprende que tienes derechos sin contrato",
@@ -468,7 +468,7 @@ export const guiasPrincipales: Guia[] = [
       <p>Aunque no tengas contrato escrito, tienes derecho a:</p>
       <ul>
         <li>Salario mínimo o el acordado verbalmente</li>
-        <li>Jornada de trabajo de máximo 8 horas</li>
+        <li>Jornada ordinaria sujeta a los límites aplicables según tipo de jornada, año y condiciones</li>
         <li>Vacaciones y prima vacacional</li>
         <li>Aguinaldo</li>
         <li>Seguridad social</li>
@@ -476,7 +476,7 @@ export const guiasPrincipales: Guia[] = [
       </ul>
       
       <h2>Obligación del patrón</h2>
-      <p>La ley obliga al patrón a tener contrato escrito. Si no lo hay, se presumen ciertas condiciones favorables al trabajador.</p>
+      <p>Si no existe contrato colectivo aplicable, el artículo 24 exige condiciones escritas y un ejemplar para cada parte. El artículo 26 conserva los derechos aun sin escrito; el artículo 35 prevé duración indeterminada cuando no hay estipulación expresa. El artículo 784 establece reglas de prueba para controversias específicas, no una presunción automática de todas las afirmaciones.</p>
     `,
     pasoDetallado: [
       {
@@ -500,15 +500,15 @@ export const guiasPrincipales: Guia[] = [
         descripcion: "Solicita formalmente a tu empleador que elabore tu contrato",
         tiempo: "10 min",
         documentos: ["Solicitud por escrito"],
-        tips: ["Es su obligación legal", "Entrega con acuse de recibo"]
+        tips: ["El artículo 24 establece la obligación cuando no existe contrato colectivo aplicable", "Conserva constancia de la solicitud si decides hacerla"]
       },
       {
         numero: 4,
         titulo: "Presenta queja si es necesario",
         descripcion: "Si se niega a darte contrato, acude a la autoridad laboral",
         tiempo: "1 hora",
-        documentos: ["Queja ante STPS", "Evidencias de relación laboral"],
-        tips: ["Es una violación a la ley", "Pueden multarlo"]
+        documentos: ["Documentos disponibles", "Evidencias de relación laboral"],
+        tips: ["Consulta qué autoridad y vía corresponden", "No supongas que una queja de inspección sustituye una reclamación laboral"]
       },
       {
         numero: 5,
@@ -578,7 +578,7 @@ export const guiasPrincipales: Guia[] = [
       {
         numero: 3,
         titulo: "Calcula tu prima vacacional",
-        descripcion: "Determina el 25% adicional que te corresponde durante vacaciones",
+        descripcion: "Identifica la prima mínima del 25% o la superior prevista en tus condiciones laborales",
         tiempo: "10 min",
         tips: ["Mínimo 25% del salario", "Se paga junto con las vacaciones"]
       },
@@ -594,8 +594,8 @@ export const guiasPrincipales: Guia[] = [
         titulo: "Qué hacer si no te las dan",
         descripcion: "Acciones a tomar si tu empleador no respeta tu derecho",
         tiempo: "Variable",
-        documentos: ["Solicitud por escrito", "Queja ante STPS"],
-        tips: ["Primero solicita por escrito", "Luego presenta queja oficial"]
+        documentos: ["Solicitud por escrito", "Documentos disponibles para consulta"],
+        tips: ["Una solicitud escrita puede ayudar a conservar constancia", "Consulta la vía y los plazos aplicables sin esperar necesariamente una respuesta interna"]
       },
       {
         numero: 6,

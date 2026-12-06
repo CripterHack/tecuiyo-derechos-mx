@@ -22,7 +22,7 @@ afterEach(() => {
 describe("Lectura completa de las guías", () => {
   it("hace visible la advertencia urgente sobre el plazo y la conciliación", () => {
     renderGuide();
-    expect(screen.getByText("La acción por separación prescribe en 2 meses desde el día siguiente al despido")).toBeInTheDocument();
+    expect(screen.getByText(/El artículo 518 establece un plazo general de 2 meses/)).toBeInTheDocument();
     expect(screen.getByText("La solicitud de conciliación suspende el plazo; su reanudación se rige por el artículo 521. Busca asesoría gratuita cuanto antes")).toBeInTheDocument();
   });
 
@@ -53,7 +53,7 @@ describe("Lectura completa de las guías", () => {
     expect(link).toHaveAttribute("href", "#steps-real");
     expect(steps).toHaveAttribute("id", "steps-real");
     fireEvent.click(link);
-    expect(within(steps).getByText("La acción por separación prescribe en 2 meses desde el día siguiente al despido")).toBeInTheDocument();
+    expect(within(steps).getByText(/El artículo 518 establece un plazo general de 2 meses/)).toBeInTheDocument();
     expect(screen.getByText("No se guarda el progreso de lectura.")).toBeInTheDocument();
     expect(screen.queryByRole("progressbar")).not.toBeInTheDocument();
     expect(screen.queryByText(/se ha iniciado correctamente|Iniciando guía|Progreso guardado/)).not.toBeInTheDocument();
@@ -81,4 +81,14 @@ describe("Lectura completa de las guías", () => {
     expect(screen.getByRole("link", { name: "Volver a Guías" })).toHaveAttribute("href", "/guias");
     expect(screen.queryByRole("link", { name: "Leer los pasos" })).not.toBeInTheDocument();
   });
+});
+
+it.each(guiasPrincipales)("enlaza fuentes oficiales para $titulo y no ofrece artículos sin destino", guide => {
+  renderGuide(guide.id);
+  expect(screen.getByRole("link", { name: "Consultar LFT oficial (texto completo)" })).toHaveAttribute("href", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf");
+  for (const reference of guide.articulosLFT) {
+    const name = new RegExp(`^${reference.replace(".", "\\.")}(?: \\(fuente oficial\\))?$`);
+    const link = screen.getByRole("link", { name });
+    expect(link.getAttribute("href")).toMatch(/^(\/biblioteca\/art[0-9]+|https:\/\/www\.diputados\.gob\.mx\/LeyesBiblio\/pdf\/LFT\.pdf)$/);
+  }
 });
