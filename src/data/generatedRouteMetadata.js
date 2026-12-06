@@ -172,6 +172,81 @@ export const ROUTE_METADATA = [
     "description": "Resumen educativo del artículo 81: Fijación de período de vacaciones. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
   },
   {
+    "path": "/biblioteca/art12",
+    "title": "Artículo 12: Prohibición de subcontratar personal | Tecuiyo",
+    "description": "Resumen educativo del artículo 12: Prohibición de subcontratar personal. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art13",
+    "title": "Artículo 13: Servicios y obras especializados | Tecuiyo",
+    "description": "Resumen educativo del artículo 13: Servicios y obras especializados. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art14",
+    "title": "Artículo 14: Contrato de servicios especializados | Tecuiyo",
+    "description": "Resumen educativo del artículo 14: Contrato de servicios especializados. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art15",
+    "title": "Artículo 15: Registro de servicios especializados | Tecuiyo",
+    "description": "Resumen educativo del artículo 15: Registro de servicios especializados. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art26",
+    "title": "Artículo 26: Derechos sin contrato escrito | Tecuiyo",
+    "description": "Resumen educativo del artículo 26: Derechos sin contrato escrito. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art59",
+    "title": "Artículo 59: Reducción gradual de jornada ordinaria | Tecuiyo",
+    "description": "Resumen educativo del artículo 59: Reducción gradual de jornada ordinaria. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art60",
+    "title": "Artículo 60: Clasificación de la jornada | Tecuiyo",
+    "description": "Resumen educativo del artículo 60: Clasificación de la jornada. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art70",
+    "title": "Artículo 70: Descanso semanal en labores continuas | Tecuiyo",
+    "description": "Resumen educativo del artículo 70: Descanso semanal en labores continuas. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art71",
+    "title": "Artículo 71: Descanso dominical y prima | Tecuiyo",
+    "description": "Resumen educativo del artículo 71: Descanso dominical y prima. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art83",
+    "title": "Artículo 83: Formas de fijar el salario | Tecuiyo",
+    "description": "Resumen educativo del artículo 83: Formas de fijar el salario. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art84",
+    "title": "Artículo 84: Integración del salario | Tecuiyo",
+    "description": "Resumen educativo del artículo 84: Integración del salario. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art86",
+    "title": "Artículo 86: Igualdad salarial | Tecuiyo",
+    "description": "Resumen educativo del artículo 86: Igualdad salarial. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art162",
+    "title": "Artículo 162: Prima de antigüedad | Tecuiyo",
+    "description": "Resumen educativo del artículo 162: Prima de antigüedad. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art485",
+    "title": "Artículo 485: Límite inferior de base salarial | Tecuiyo",
+    "description": "Resumen educativo del artículo 485: Límite inferior de base salarial. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
+    "path": "/biblioteca/art486",
+    "title": "Artículo 486: Límite superior de base salarial | Tecuiyo",
+    "description": "Resumen educativo del artículo 486: Límite superior de base salarial. Consulta el texto oficial de la LFT y orientación para tu caso; no sustituye asesoría jurídica."
+  },
+  {
     "path": "/guias/1",
     "title": "Guía del despido injustificado | Tecuiyo",
     "description": "Pasos básicos para orientarte si te despidieron sin causa justificada. Guía educativa; consulta fuentes oficiales y orientación para tu caso."
