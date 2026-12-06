@@ -51,7 +51,7 @@ const Apoyar = () => (
         <Card>
           <CardHeader><CardTitle>Apoyar en GitHub Sponsors</CardTitle></CardHeader>
           <CardContent className="space-y-4">
-            <p className="text-muted-foreground">Consulta las opciones de patrocinio del perfil CripterHack en GitHub.</p>
+            <p className="text-muted-foreground">Consulta las opciones de patrocinio mensual o puntual que estén disponibles en el perfil CripterHack en GitHub. Confirma importe y frecuencia en la plataforma.</p>
             <Button asChild variant="outline" className="w-full">
               <a href="https://github.com/sponsors/CripterHack" target="_blank" rel="noopener noreferrer">
                 Abrir GitHub Sponsors <ExternalLink className="ml-2 h-4 w-4" aria-hidden="true" />
