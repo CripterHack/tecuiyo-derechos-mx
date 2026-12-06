@@ -58,3 +58,11 @@ it("distingue los centros locales de Jalisco y Nuevo León de las juntas anterio
   expect(screen.getByRole("link", { name: "Consultar Centro de Conciliación Laboral del Estado de Nuevo León" })).toHaveAttribute("href", "https://www.nl.gob.mx/es/centrodeconciliacionlaboral");
   expect(screen.queryByText("Junta Local de Conciliación y Arbitraje de Jalisco")).not.toBeInTheDocument();
 });
+
+it("explicita cobertura parcial y enlaza orientación nacional sin inventar sedes", () => {
+  renderDirectory();
+  expect(screen.getByText(/Esta selección no cubre todas las entidades/i)).toBeInTheDocument();
+  expect(screen.getByText(/actividad del empleador.*527.*685 Ter/i)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Sistema Nacional de Conciliación Laboral" })).toHaveAttribute("href", "https://conciliacion.centrolaboral.gob.mx/");
+  expect(screen.getByText(/no una lista universal de requisitos/i)).toBeInTheDocument();
+});
