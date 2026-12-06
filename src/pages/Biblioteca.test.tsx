@@ -35,7 +35,7 @@ describe("Enlaces de la biblioteca legal", () => {
     const firstArticleLink = screen.getAllByRole("link")
       .find(link => link.getAttribute("href") === pendingRoutes[0])!;
     fireEvent.click(firstArticleLink);
-    expect(screen.getByRole("heading", { name: /^Artículo \d+ -/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /^Artículo \d+(?: Ter)? -/ })).toBeInTheDocument();
 
     while (pendingRoutes.length > 0) {
       const path = pendingRoutes.shift()!;
@@ -45,23 +45,23 @@ describe("Enlaces de la biblioteca legal", () => {
       renderPage(path);
 
       expect(screen.queryByRole("heading", { name: /Artículo no encontrado|Resumen no disponible/ }), path).not.toBeInTheDocument();
-      expect(screen.getByRole("heading", { name: /^Artículo \d+ -/ }), path).toBeInTheDocument();
+      expect(screen.getByRole("heading", { name: /^Artículo \d+(?: Ter)? -/ }), path).toBeInTheDocument();
       pendingRoutes.push(...articleLinks());
     }
   });
 
   it("envía un artículo relacionado sin resumen local al texto oficial", () => {
-    renderPage("/biblioteca/art79");
-    const sourceLink = screen.getByRole("link", { name: "Consultar art. 78 en LFT oficial" });
+    renderPage("/biblioteca/art48");
+    const sourceLink = screen.getByRole("link", { name: "Consultar art. 870 en LFT oficial" });
     expect(sourceLink).toHaveAttribute("href", OFFICIAL_LFT_URL);
     expect(sourceLink).toHaveAttribute("target", "_blank");
     expect(sourceLink).toHaveAttribute("rel", "noopener noreferrer");
     expect(screen.getByText(/No hay resumen local de algunos artículos relacionados/)).toBeInTheDocument();
-    expect(articleLinks()).not.toContain("/biblioteca/art78");
+    expect(articleLinks()).not.toContain("/biblioteca/art870");
   });
 
   it("explica el alcance y ofrece la fuente oficial para un enlace antiguo sin resumen", () => {
-    renderPage("/biblioteca/art78");
+    renderPage("/biblioteca/art870");
     expect(screen.getByRole("heading", { name: "Resumen no disponible" })).toBeInTheDocument();
     expect(screen.getByText(/no tiene un resumen local/)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Consultar LFT oficial" })).toHaveAttribute("href", OFFICIAL_LFT_URL);
@@ -69,11 +69,11 @@ describe("Enlaces de la biblioteca legal", () => {
   });
 });
 
-it("mantiene el título de cada tarjeta coherente con el detalle y conserva las 32 rutas del catálogo", () => {
+it("mantiene el título de cada tarjeta coherente con el detalle y conserva las 37 rutas del catálogo", () => {
   renderPage();
   const links = screen.getAllByRole("link", { name: "Leer resumen" });
-  expect(links).toHaveLength(32);
-  expect(new Set(links.map(link => link.getAttribute("href"))).size).toBe(32);
+  expect(links).toHaveLength(37);
+  expect(new Set(links.map(link => link.getAttribute("href"))).size).toBe(37);
   for (const link of links) {
     const id = link.getAttribute("href")!.split("/").at(-1);
     const article = findArticleDetail(id)!;
@@ -92,5 +92,12 @@ it("conserva el filtro por palabras clave y abre la fuente de un resumen revisad
   fireEvent.click(links[0]);
   expect(screen.getByText("2026-11-27")).toBeInTheDocument();
   expect(screen.getByText(/Paráfrasis educativa/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Fuente oficial consultada para este resumen" })).toHaveAttribute("href", OFFICIAL_LFT_URL);
+});
+
+it.each(["art33", "art49", "art78", "art89", "art685-ter"])("publica el resumen %s con fuente oficial", id => {
+  renderPage(`/biblioteca/${id}`);
+  expect(screen.getByRole("heading", { name: /^Artículo \d+(?: Ter)? -/ })).toBeInTheDocument();
+  expect(screen.getByText("2026-12-06")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Fuente oficial consultada para este resumen" })).toHaveAttribute("href", OFFICIAL_LFT_URL);
 });

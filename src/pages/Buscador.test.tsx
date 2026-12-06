@@ -3,6 +3,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { afterEach, expect, it } from "vitest";
 import Buscador from "./Buscador";
 import SituacionDetalle from "./SituacionDetalle";
+import { SITUATION_REVIEWS } from "@/data/editorialReviews";
 
 function renderPage(path = "/buscador") {
   return render(
@@ -115,4 +116,15 @@ it("limita la responsabilidad solidaria al supuesto legal y enlaza el padrón of
   renderPage("/buscador/12");
   expect(screen.getByText(/si el contratista incumple obligaciones laborales/i)).toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Registro de Prestadoras/i })).toHaveAttribute("href", "https://repse.stps.gob.mx/");
+});
+
+it.each(Object.entries(SITUATION_REVIEWS))("muestra trazabilidad de las fuentes de la situación %s", (id, evidence) => {
+  renderPage(`/buscador/${id}`);
+  const review = within(screen.getByRole("region", { name: "Trazabilidad editorial" }));
+  expect(review.getByText(evidence.reviewedAt)).toBeInTheDocument();
+  expect(review.getByText(evidence.scope)).toBeInTheDocument();
+  for (const source of evidence.sources) {
+    expect(review.getByRole("link", { name: source.label })).toHaveAttribute("href", source.url);
+  }
+  expect(review.getByText(/no acredita una revisión jurídica profesional/i)).toBeInTheDocument();
 });

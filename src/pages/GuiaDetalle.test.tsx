@@ -89,6 +89,17 @@ it.each(guiasPrincipales)("enlaza fuentes oficiales para $titulo y no ofrece art
   for (const reference of guide.articulosLFT) {
     const name = new RegExp(`^${reference.replace(".", "\\.")}(?: \\(fuente oficial\\))?$`);
     const link = screen.getByRole("link", { name });
-    expect(link.getAttribute("href")).toMatch(/^(\/biblioteca\/art[0-9]+|https:\/\/www\.diputados\.gob\.mx\/LeyesBiblio\/pdf\/LFT\.pdf)$/);
+    expect(link.getAttribute("href")).toMatch(/^(\/biblioteca\/art[0-9]+(?:-ter)?|https:\/\/www\.diputados\.gob\.mx\/LeyesBiblio\/pdf\/LFT\.pdf)$/);
   }
+});
+
+it.each(guiasPrincipales)("muestra fecha, alcance y fuentes de la revisión editorial de $titulo", guide => {
+  renderGuide(guide.id);
+  const review = within(screen.getByRole("region", { name: "Trazabilidad editorial" }));
+  expect(review.getByText(guide.editorialReview.reviewedAt)).toBeInTheDocument();
+  expect(review.getByText(guide.editorialReview.scope)).toBeInTheDocument();
+  for (const source of guide.editorialReview.sources) {
+    expect(review.getByRole("link", { name: source.label })).toHaveAttribute("href", source.url);
+  }
+  expect(review.getByText(/no acredita una revisión jurídica profesional/i)).toBeInTheDocument();
 });

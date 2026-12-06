@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SafeHtml } from "@/utils/sanitizer";
+import { EditorialSources } from "@/components/EditorialSources";
 import { guiasPrincipales } from "@/data/guias";
 import { findArticleByReference, OFFICIAL_LFT_URL } from "@/data/articleDetails";
 
@@ -146,6 +147,7 @@ const GuiaDetalle = () => {
                 </div>
                 <p className="text-xs text-muted-foreground mt-3">Resumen educativo, no dictamen jurídico. Los enlaces sin resumen local llevan al PDF completo para buscar el artículo indicado.</p>
                 <a href={OFFICIAL_LFT_URL} target="_blank" rel="noopener noreferrer" className="inline-block text-sm text-primary underline mt-2">Consultar LFT oficial (texto completo)</a>
+                <EditorialSources review={guide.editorialReview} />
               </CardContent>
             </Card>
           </aside>

@@ -20,7 +20,7 @@ describe("páginas y metadatos estáticos", () => {
   it("keeps the client manifest aligned with every real article, guide, resource and situation", async () => {
     const collected = await collectRouteMetadata(projectRoot);
     expect(ROUTE_METADATA).toEqual(collected);
-    expect(collected.filter(route => route.path.startsWith("/biblioteca/"))).toHaveLength(35);
+    expect(collected.filter(route => route.path.startsWith("/biblioteca/"))).toHaveLength(40);
     expect(collected.filter(route => route.path.startsWith("/guias/"))).toHaveLength(6);
     expect(collected.filter(route => route.path.startsWith("/formularios/"))).toHaveLength(8);
     expect(collected.filter(route => route.path.startsWith("/buscador/"))).toHaveLength(12);
