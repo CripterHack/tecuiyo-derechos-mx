@@ -55,16 +55,16 @@ const GlosarioLegal = () => {
     {
       termino: "Horas Extras",
       categoria: "Jornada",
-      definicion: "Tiempo trabajado que excede la jornada máxima legal, pagado al doble (primeras 9 horas) o triple (siguientes).",
-      articulo: "Artículo 67 LFT",
-      ejemplo: "Un trabajador que labora 10 horas diarias tiene 2 horas extras pagadas al doble."
+      definicion: "Tiempo extraordinario sujeto a umbrales semanales según el año: 9 horas en 2026 y 2027, 10 en 2028, 11 en 2029 y 12 en 2030. El pago dentro del umbral es doble y el exceso regulado es triple.",
+      articulo: "Artículos 66 y 68 LFT y transitorios del decreto de 2026",
+      ejemplo: "La remuneración depende del total semanal y los límites aplicables; consulta la guía de horas extra."
     },
     {
       termino: "Incapacidad",
       categoria: "Seguridad Social",
       definicion: "Imposibilidad temporal o permanente para trabajar debido a enfermedad o accidente.",
-      articulo: "Artículo 478 LFT",
-      ejemplo: "La incapacidad por riesgo de trabajo debe ser cubierta íntegramente por el patrón."
+      articulo: "Artículos 58 y 96 a 98 LSS",
+      ejemplo: "Para una incapacidad temporal por riesgo de trabajo reconocido, el subsidio del IMSS equivale al 100% del salario de cotización al ocurrir el riesgo. Por enfermedad general, el subsidio es del 60% desde el cuarto día si se cumplen los requisitos."
     },
     {
       termino: "Indemnización",
@@ -127,7 +127,7 @@ const GlosarioLegal = () => {
       categoria: "Seguridad Social",
       definicion: "Accidentes y enfermedades a que están expuestos los trabajadores en ejercicio o con motivo del trabajo.",
       articulo: "Artículo 473 LFT",
-      ejemplo: "Una lesión en el trabajo debe ser reportada inmediatamente al IMSS y al patrón."
+      ejemplo: "Ante un probable accidente laboral, busca atención médica y consulta el trámite de calificación del IMSS (ST-7); no presupongas un plazo universal ni una calificación automática."
     },
     {
       termino: "Salario",
@@ -202,6 +202,8 @@ const GlosarioLegal = () => {
             del derecho laboral mexicano con ejemplos prácticos.
           </p>
         </div>
+
+        <p className="mb-6 text-sm text-center text-muted-foreground">Fuentes oficiales para contrastar los términos: <a className="underline" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">LFT</a>, <a className="underline" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf">LSS</a>, <a className="underline" href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537">decreto de jornada 2026</a> y <a className="underline" href="https://www.imss.gob.mx/tramites/imss03008">calificación de riesgo de trabajo</a>. Información educativa, no asesoría individual.</p>
 
         {/* Search and Stats */}
         <div className="mb-8">

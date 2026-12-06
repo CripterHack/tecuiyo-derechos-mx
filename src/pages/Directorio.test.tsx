@@ -49,3 +49,12 @@ it("muestra a la Junta de CDMX como seguimiento de expedientes, no como un ingre
     "href", expect.stringContaining("https://dof.gob.mx/"),
   );
 });
+
+
+it("distingue los centros locales de Jalisco y Nuevo León de las juntas anteriores", () => {
+  renderDirectory();
+  fireEvent.click(screen.getByRole("button", { name: "Conciliación local" }));
+  expect(screen.getByRole("link", { name: "Consultar Centro de Conciliación Laboral del Estado de Jalisco" })).toHaveAttribute("href", "https://ccl.jalisco.gob.mx/");
+  expect(screen.getByRole("link", { name: "Consultar Centro de Conciliación Laboral del Estado de Nuevo León" })).toHaveAttribute("href", "https://www.nl.gob.mx/es/centrodeconciliacionlaboral");
+  expect(screen.queryByText("Junta Local de Conciliación y Arbitraje de Jalisco")).not.toBeInTheDocument();
+});

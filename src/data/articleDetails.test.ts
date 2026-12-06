@@ -121,3 +121,20 @@ describe("Revisión editorial del 27 de noviembre de 2026", () => {
     expect(text).toMatch(/no es una lista exhaustiva|lista completa/i);
   });
 });
+
+
+describe("Resúmenes prioritarios de diciembre", () => {
+  it.each([12, 13, 14, 15, 26, 59, 60, 70, 71, 83, 84, 86, 162, 485, 486])("atribuye el artículo %s y su fecha de revisión", numero => {
+    const article = findArticleDetail(`art${numero}`)!;
+    expect(article.numero).toBe(String(numero));
+    expect(article.sourceUrl).toBe(numero === 59 ? WORKING_HOURS_DECREE_URL : OFFICIAL_LFT_URL);
+    expect(article.fechaRevision).toBe("2026-12-06");
+    expect(article.textKind).toBe("educational-summary");
+  });
+  it.each([48, 50, 76, 79, 80, 81])("conserva la revisión anterior y explicita la fuente del artículo %s", numero => {
+    const article = findArticleDetail(`art${numero}`)!;
+    expect(article.fechaRevision).toBe("2026-10-13");
+    expect(article.sourceUrl).toBe(OFFICIAL_LFT_URL);
+    expect(article.textKind).toBe("educational-summary");
+  });
+});

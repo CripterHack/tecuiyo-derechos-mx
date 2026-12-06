@@ -69,11 +69,11 @@ describe("Enlaces de la biblioteca legal", () => {
   });
 });
 
-it("mantiene el título de cada tarjeta coherente con el detalle y conserva las 17 rutas del catálogo", () => {
+it("mantiene el título de cada tarjeta coherente con el detalle y conserva las 32 rutas del catálogo", () => {
   renderPage();
   const links = screen.getAllByRole("link", { name: "Leer resumen" });
-  expect(links).toHaveLength(17);
-  expect(new Set(links.map(link => link.getAttribute("href"))).size).toBe(17);
+  expect(links).toHaveLength(32);
+  expect(new Set(links.map(link => link.getAttribute("href"))).size).toBe(32);
   for (const link of links) {
     const id = link.getAttribute("href")!.split("/").at(-1);
     const article = findArticleDetail(id)!;
