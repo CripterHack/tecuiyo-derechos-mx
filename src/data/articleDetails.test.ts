@@ -131,10 +131,32 @@ describe("Resúmenes prioritarios de diciembre", () => {
     expect(article.fechaRevision).toBe("2026-12-06");
     expect(article.textKind).toBe("educational-summary");
   });
-  it.each([48, 50, 76, 79, 80, 81])("conserva la revisión anterior y explicita la fuente del artículo %s", numero => {
+  it.each([76, 79, 80, 81])("conserva la revisión anterior y explicita la fuente del artículo %s", numero => {
     const article = findArticleDetail(`art${numero}`)!;
     expect(article.fechaRevision).toBe("2026-10-13");
     expect(article.sourceUrl).toBe(OFFICIAL_LFT_URL);
     expect(article.textKind).toBe("educational-summary");
+  });
+});
+
+describe("Revisión ampliada de indemnizaciones del 6 de diciembre", () => {
+  it.each([48, 50])("atribuye el artículo %s", numero => {
+    const article = findArticleDetail(`art${numero}`)!;
+    expect(article.fechaRevision).toBe("2026-12-06");
+    expect(article.sourceUrl).toBe(OFFICIAL_LFT_URL);
+    expect(article.textKind).toBe("educational-summary");
+  });
+  it("distingue salarios vencidos de los intereses del artículo 48", () => {
+    const text = articleDocument("art48").body.textContent ?? "";
+    expect(text).toMatch(/12 meses/);
+    expect(text).toMatch(/2% sobre el importe de 15 meses/);
+    expect(text).toMatch(/excepciones del artículo 49/);
+  });
+  it("no universaliza el artículo 50 y distingue integración y prima", () => {
+    const text = articleDocument("art50").body.textContent ?? "";
+    expect(text).toMatch(/20 días por año no se suman automáticamente/);
+    expect(text).toMatch(/plataformas digitales/);
+    expect(text).toMatch(/30 días efectivamente trabajados/);
+    expect(text).toMatch(/prima de antigüedad tiene reglas distintas/);
   });
 });

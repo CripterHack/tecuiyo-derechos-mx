@@ -374,7 +374,7 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
       <h3>Artículo 48</h3>
       <p>Resumen educativo: ante un despido injustificado, la persona trabajadora puede solicitar reinstalación o una indemnización de tres meses de salario, conforme a los requisitos aplicables.</p>
 
-      <p>Los salarios vencidos y otras cantidades se determinan según el supuesto legal, sus límites y la resolución. Consulta el artículo oficial y solicita asesoría para tu caso.</p>
+      <p>Si en juicio no se prueba la causa de rescisión, los salarios vencidos se computan desde el despido hasta por 12 meses. Si después de ese período el procedimiento no concluye o la sentencia sigue sin cumplirse, el artículo 48 establece intereses mensuales del 2% sobre el importe de 15 meses de salario, capitalizables al pago. No se aplica esa regla de intereses a todas las demás prestaciones.</p>
     `,
     explicacion: `
       <h3>Explicación práctica</h3>
@@ -382,8 +382,8 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
 
       <h3>Opciones del trabajador</h3>
       <ul>
-        <li><strong>Reinstalación:</strong> Volver al mismo puesto de trabajo</li>
-        <li><strong>Indemnización:</strong> Recibir 3 meses de salario como compensación</li>
+        <li><strong>Reinstalación:</strong> Solicitar el retorno al puesto, sujeto a las excepciones del artículo 49</li>
+        <li><strong>Indemnización:</strong> Solicitar tres meses de salario conforme a las reglas aplicables</li>
       </ul>
 
       <h3>Derechos adicionales</h3>
@@ -396,9 +396,9 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
       <h3>Consulta individual</h3>
       <p>La autoridad, vía, plazos, prestaciones y pruebas dependen del caso. Busca orientación competente antes de decidir una reclamación.</p>
     `,
-    relacionados: ["Art. 47", "Art. 50", "Art. 870"],
+    relacionados: ["Art. 47", "Art. 49", "Art. 50", "Art. 89", "Art. 870"],
     vigencia: "Vigente",
-    fechaRevision: "2026-10-13",
+    fechaRevision: "2026-12-06",
     sourceUrl: OFFICIAL_LFT_URL,
     textKind: "educational-summary"
   },
@@ -411,15 +411,15 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
     contenido: `
       <h3>Artículo 50</h3>
       <p>Resumen educativo: este artículo regula las indemnizaciones a las que remite el artículo 49. El cálculo depende de la duración y del tipo de relación laboral, además de los requisitos del supuesto aplicable.</p>
-      <p>Los 20 días por año no se suman automáticamente en cualquier despido. Las indemnizaciones y salarios vencidos que procedan deben determinarse conforme a la ley y la resolución.</p>
+      <p>Los 20 días por año no se suman automáticamente en cualquier despido. Cuando procede el artículo 50, distingue las relaciones por tiempo determinado, las indeterminadas y el régimen especial de plataformas digitales. Las fracciones I y II distinguen la duración y base del componente indemnizatorio; la fracción III contempla además tres meses de salario y salarios vencidos e intereses en los términos del artículo 48. La fracción IV establece reglas específicas de plataformas digitales, con tiempo efectivamente laborado conforme al artículo 291-D.</p>
     `,
     explicacion: `
       <h3>Explicación práctica</h3>
-      <p>Primero se identifica el supuesto jurídico y después la fórmula que corresponda. Solicita asesoría para revisar el contrato, la forma de terminación, la antigüedad y la base salarial antes de calcular un monto.</p>
+      <p>Primero se identifica el supuesto jurídico y después el cálculo que corresponda. Para relaciones sujetas al régimen general, el artículo 89 integra la cuota diaria y la parte proporcional de las percepciones del artículo 84. Contempla el promedio de los 30 días efectivamente trabajados para remuneraciones variables, con una regla para aumentos recientes, y divide las remuneraciones semanales o mensuales entre 7 o 30. La base de prima de antigüedad tiene reglas distintas (arts. 162, 485 y 486); el reparto de utilidades queda excluido de la integración para indemnización (art. 129). Consulta asesoría para determinar qué reglas aplican.</p>
     `,
-    relacionados: ["Art. 48", "Art. 47", "Art. 162"],
+    relacionados: ["Art. 48", "Art. 49", "Art. 84", "Art. 89", "Art. 129", "Art. 162", "Art. 291-D"],
     vigencia: "Vigente",
-    fechaRevision: "2026-10-13",
+    fechaRevision: "2026-12-06",
     sourceUrl: OFFICIAL_LFT_URL,
     textKind: "educational-summary"
   },

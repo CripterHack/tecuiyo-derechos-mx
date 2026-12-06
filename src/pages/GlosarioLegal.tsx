@@ -13,9 +13,9 @@ const GlosarioLegal = () => {
     {
       termino: "Aguinaldo",
       categoria: "Prestaciones",
-      definicion: "Prestación anual equivalente a 15 días de salario que debe pagarse antes del 20 de diciembre de cada año.",
+      definicion: "Prestación anual de al menos 15 días de salario que debe pagarse antes del 20 de diciembre de cada año.",
       articulo: "Artículo 87 LFT",
-      ejemplo: "Un trabajador con salario de $300 diarios tiene derecho a $4,500 pesos de aguinaldo."
+      ejemplo: "Ejemplo hipotético: un año completo, salario diario fijo de $300 y prestación mínima corresponden a $4,500 antes de deducciones."
     },
     {
       termino: "Antigüedad",
@@ -29,7 +29,7 @@ const GlosarioLegal = () => {
       categoria: "Derechos",
       definicion: "Derecho del trabajador a recibir formación para el desempeño de sus funciones y desarrollo profesional.",
       articulo: "Artículo 153-A LFT",
-      ejemplo: "La empresa debe proporcionar cursos de seguridad industrial a todos los trabajadores."
+      ejemplo: "La capacitación se organiza conforme a los planes aplicables y las condiciones del trabajo."
     },
     {
       termino: "Contrato Colectivo",
@@ -43,14 +43,14 @@ const GlosarioLegal = () => {
       categoria: "Terminación",
       definicion: "Acto unilateral del patrón por el que da por terminada la relación de trabajo.",
       articulo: "Artículo 47 LFT",
-      ejemplo: "El despido debe estar justificado en alguna de las causas previstas por la ley."
+      ejemplo: "El artículo 47 enumera causas de rescisión imputables al trabajador; el artículo 48 regula opciones ante despido injustificado."
     },
     {
       termino: "Finiquito",
       categoria: "Terminación",
       definicion: "Documento que contiene el cálculo de las prestaciones que corresponden al trabajador al término de la relación laboral.",
       articulo: "Artículo 33 LFT",
-      ejemplo: "El finiquito debe incluir salarios, vacaciones, aguinaldo proporcional y prima vacacional."
+      ejemplo: "Por ejemplo, revisa salarios devengados, vacaciones, aguinaldo proporcional y prima vacacional pendientes; el artículo 33 regula la renuncia de derechos y los convenios."
     },
     {
       termino: "Horas Extras",
@@ -77,8 +77,8 @@ const GlosarioLegal = () => {
       termino: "Jornada de Trabajo",
       categoria: "Jornada",
       definicion: "Tiempo durante el cual el trabajador está a disposición del patrón para prestar su trabajo.",
-      articulo: "Artículo 58 LFT",
-      ejemplo: "La jornada diurna máxima es de 8 horas, la nocturna de 7 horas y la mixta de 7.5 horas."
+      articulo: "Artículos 58 a 61 LFT y decreto de jornada 2026",
+      ejemplo: "Los máximos diarios son 8 horas diurnas, 7 nocturnas y 7.5 mixtas; los máximos semanales cambian gradualmente de 2026 a 2030."
     },
     {
       termino: "Liquidación",
@@ -92,14 +92,14 @@ const GlosarioLegal = () => {
       categoria: "Protección Especial",
       definicion: "Protección especial que la ley otorga a las trabajadoras durante el embarazo, parto y lactancia.",
       articulo: "Artículo 170 LFT",
-      ejemplo: "La trabajadora embarazada tiene derecho a 6 semanas de descanso antes y después del parto."
+      ejemplo: "La regla general es seis semanas antes y seis después del parto; el artículo 170 contempla posibles ajustes y prórrogas."
     },
     {
       termino: "Participación de Utilidades",
       categoria: "Prestaciones",
       definicion: "Derecho de los trabajadores a recibir parte de las ganancias anuales de la empresa.",
-      articulo: "Artículo 117 LFT",
-      ejemplo: "Los trabajadores tienen derecho al 10% de la renta gravable de la empresa."
+      articulo: "Artículos 117 a 131 LFT",
+      ejemplo: "En 2026, se distribuye un 10% de la renta gravable entre las personas con derecho al reparto, no a cada individuo. El artículo 127 contempla excepciones y límites; el tope general individual es el monto más favorable entre tres meses de salario y el promedio de los últimos tres años de PTU recibida."
     },
     {
       termino: "Prima de Antigüedad",
@@ -113,14 +113,14 @@ const GlosarioLegal = () => {
       categoria: "Prestaciones",
       definicion: "Prestación equivalente a por lo menos el 25% del salario correspondiente al período de vacaciones.",
       articulo: "Artículo 80 LFT",
-      ejemplo: "Si las vacaciones son de $3,000 pesos, la prima vacacional será de $750 pesos."
+      ejemplo: "Ejemplo hipotético: salario de vacaciones de $3,000 implica una prima mínima de $750."
     },
     {
       termino: "Rescisión",
       categoria: "Terminación",
       definicion: "Terminación de la relación de trabajo por causa justificada, sin responsabilidad para quien la invoca.",
       articulo: "Artículos 47 y 51 LFT",
-      ejemplo: "El patrón puede rescindir el contrato por faltas injustificadas del trabajador."
+      ejemplo: "El artículo 47 contempla más de tres faltas injustificadas en 30 días sin permiso, con requisitos propios. La rescisión debe revisarse conforme a sus condiciones legales."
     },
     {
       termino: "Riesgo de Trabajo",
@@ -140,8 +140,8 @@ const GlosarioLegal = () => {
       termino: "Sindicato",
       categoria: "Sindical",
       definicion: "Asociación de trabajadores o patrones constituida para el estudio, mejoramiento y defensa de sus respectivos intereses.",
-      articulo: "Artículo 356 LFT",
-      ejemplo: "Los trabajadores pueden formar un sindicato con mínimo 20 trabajadores en servicio activo."
+      articulo: "Artículos 356 y 364 LFT",
+      ejemplo: "El artículo 364 establece al menos 20 trabajadores o tres empleadores, y una regla específica para miembros separados en los 60 días previos cuando exista controversia sobre la constitución."
     },
     {
       termino: "Subcontratación",
@@ -154,8 +154,8 @@ const GlosarioLegal = () => {
       termino: "Terminación",
       categoria: "Terminación",
       definicion: "Fin de la relación de trabajo por mutuo consentimiento o causas ajenas a la voluntad de las partes.",
-      articulo: "Artículo 53 LFT",
-      ejemplo: "La terminación por mutuo consentimiento no genera indemnización."
+      articulo: "Artículos 33 y 53 LFT",
+      ejemplo: "El mutuo consentimiento es una causa de terminación del artículo 53; deben considerarse derechos devengados y requisitos de los convenios, sin asumir un monto ni renuncia válidos."
     },
     {
       termino: "Vacaciones",
@@ -203,7 +203,7 @@ const GlosarioLegal = () => {
           </p>
         </div>
 
-        <p className="mb-6 text-sm text-center text-muted-foreground">Fuentes oficiales para contrastar los términos: <a className="underline" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">LFT</a>, <a className="underline" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf">LSS</a>, <a className="underline" href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537">decreto de jornada 2026</a> y <a className="underline" href="https://www.imss.gob.mx/tramites/imss03008">calificación de riesgo de trabajo</a>. Información educativa, no asesoría individual.</p>
+        <p className="mb-6 text-sm text-center text-muted-foreground">Fuentes oficiales para contrastar los términos: <a className="underline" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf">LFT</a>, <a className="underline" href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf">LSS</a>, <a className="underline" href="https://dof.gob.mx/nota_detalle_popup.php?codigo=5786537">decreto de jornada 2026</a> y <a className="underline" href="https://www.imss.gob.mx/tramites/imss03008">calificación de riesgo de trabajo</a>, así como <a className="underline" href="https://www.sat.gob.mx/minisitio/RepartodeUtilidades/personas.html">reparto de utilidades 2026 (SAT)</a>. Información educativa, no asesoría individual.</p>
 
         {/* Search and Stats */}
         <div className="mb-8">
