@@ -25,7 +25,7 @@ const Biblioteca = () => {
       titulo: "Constitución Política - Artículo 123",
       descripcion: "Fundamentos constitucionales del derecho laboral mexicano",
       tipo: "Constitucional",
-      fecha: "2023",
+      fecha: "Fuente oficial",
       enlace: "https://www.diputados.gob.mx/LeyesBiblio/pdf/CPEUM.pdf"
     },
     {

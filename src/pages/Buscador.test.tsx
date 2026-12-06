@@ -84,9 +84,35 @@ it("separa el certificado y el subsidio de enfermedad general sin prometer salar
   expect(screen.getByText(/certificado no garantiza el pago/i)).toBeInTheDocument();
   expect(screen.getByText(/riesgo de trabajo.*100%.*primer día/i)).toBeInTheDocument();
   expect(screen.getByText(/4 semanas.*6 semanas/i)).toBeInTheDocument();
-  expect(screen.getByText("Art. 42")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /^Art\. 42(?: \(fuente oficial\))?$/ })).toBeInTheDocument();
   expect(screen.queryByText(/patrón paga 100%|despido nulo|Art\. 478|3-6 meses/i)).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: /Ley del Seguro Social/i })).toHaveAttribute("href", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LSS.pdf");
   expect(screen.getByRole("link", { name: /Pago de incapacidades/i })).toHaveAttribute("href", "https://www.imss.gob.mx/derechoH/pago-incapacidades");
   expect(screen.getByRole("link", { name: "Buscar Abogado" })).toHaveAttribute("href", "/directorio");
+});
+
+it.each(Array.from({ length: 12 }, (_, i) => i + 1))("atribuye las fuentes y evita estimaciones no acreditadas de cuánto tardará el caso %s", id => {
+  renderPage(`/buscador/${id}`);
+  expect(screen.getByRole("link", { name: "Consultar LFT oficial (texto completo)" })).toHaveAttribute("href", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf");
+  expect(screen.queryByText("Tiempo de resolución")).not.toBeInTheDocument();
+});
+
+it("corrige condiciones y prueba de la relación laboral sin contrato escrito", () => {
+  renderPage("/buscador/7");
+  expect(screen.getByText(/artículo 26.*no priva/i)).toBeInTheDocument();
+  expect(screen.getByText(/artículo 35.*tiempo indeterminado/i)).toBeInTheDocument();
+  expect(screen.getByText(/artículo 784.*no supone/i)).toBeInTheDocument();
+  expect(screen.queryByText(/primeros 30 días|Art\. 28|250 a 5000/i)).not.toBeInTheDocument();
+});
+
+it("identifica excepciones de conciliación por embarazo y evita presumir discriminación automáticamente", () => {
+  renderPage("/buscador/10");
+  expect(screen.getByText(/no toda terminación durante el embarazo demuestra/i)).toBeInTheDocument();
+  expect(screen.getByText(/artículo 685 Ter.*especializada/i)).toBeInTheDocument();
+});
+
+it("limita la responsabilidad solidaria al supuesto legal y enlaza el padrón oficial", () => {
+  renderPage("/buscador/12");
+  expect(screen.getByText(/si el contratista incumple obligaciones laborales/i)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: /Registro de Prestadoras/i })).toHaveAttribute("href", "https://repse.stps.gob.mx/");
 });
