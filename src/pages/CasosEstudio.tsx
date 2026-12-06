@@ -7,150 +7,148 @@ import { Link } from "react-router-dom";
 const CasosEstudio = () => {
   const casos = [
     {
-      id: 1,
-      titulo: "Despido Injustificado: Caso María González vs. Empresa Textil ABC",
-      categoria: "Despido",
-      duracion: "15 min lectura",
-      nivel: "Intermedio",
-      resumen: "Trabajadora despedida sin causa justificada después de 5 años de servicio. Análisis del proceso legal y resolución favorable.",
-      puntosClave: [
-        "Falta de procedimiento disciplinario",
-        "Cálculo de indemnización constitucional",
-        "Salarios vencidos y prestaciones",
-        "Proceso ante la Junta de Conciliación"
+      "id": 1,
+      "titulo": "Despido sin causa acreditada",
+      "categoria": "Despido",
+      "duracion": "15 min lectura",
+      "nivel": "Intermedio",
+      "resumen": "Una persona pierde su empleo después de varios años de servicio y desea conocer qué elementos son relevantes para revisar su separación.",
+      "puntosClave": [
+        "Motivo y aviso de rescisión",
+        "Pruebas de relación y separación",
+        "Prestaciones pendientes y base salarial",
+        "Autoridad y vía aplicables"
       ],
-      resultado: "Indemnización de $180,000 pesos más salarios vencidos",
-      leccion: "La importancia de documentar adecuadamente las causas de despido"
+      "resultado": "La solución depende de los hechos, documentos y resolución que corresponda; no se presume un monto ni una sentencia.",
+      "leccion": "Conservar documentos y acudir a orientación competente."
     },
     {
-      id: 2,
-      titulo: "Accidente Laboral: Construcción y Responsabilidad Patronal",
-      categoria: "Riesgos de Trabajo",
-      duracion: "12 min lectura",
-      nivel: "Avanzado",
-      resumen: "Trabajador de construcción sufre lesiones graves por falta de medidas de seguridad. Caso exitoso de responsabilidad patronal.",
-      puntosClave: [
-        "Incumplimiento de medidas de seguridad",
-        "Responsabilidad objetiva del patrón",
-        "Dictamen médico de incapacidad",
-        "Indemnización por riesgo de trabajo"
+      "id": 2,
+      "titulo": "Accidente laboral en construcción",
+      "categoria": "Riesgos de Trabajo",
+      "duracion": "12 min lectura",
+      "nivel": "Avanzado",
+      "resumen": "Una persona sufre una lesión durante su jornada y necesita comprender qué información debe presentar.",
+      "puntosClave": [
+        "Circunstancias del accidente",
+        "Atención médica y documentación",
+        "Valoración del riesgo de trabajo",
+        "Institución competente"
       ],
-      resultado: "Incapacidad permanente parcial del 45% e indemnización completa",
-      leccion: "Las medidas de seguridad son obligatorias y su omisión genera responsabilidad"
+      "resultado": "No se presupone grado de incapacidad ni indemnización; se requiere valoración individual.",
+      "leccion": "Registrar hechos y solicitar orientación médica y laboral."
     },
     {
-      id: 3,
-      titulo: "Discriminación por Embarazo: Protección de Derechos Reproductivos",
-      categoria: "Discriminación",
-      duracion: "10 min lectura",
-      nivel: "Básico",
-      resumen: "Empleada despedida tras comunicar su embarazo. Caso de discriminación por género y estado reproductivo.",
-      puntosClave: [
-        "Estabilidad en el empleo durante embarazo",
-        "Presunción de despido discriminatorio",
-        "Derechos de maternidad",
-        "Indemnización agravada"
+      "id": 3,
+      "titulo": "Discriminación por embarazo",
+      "categoria": "Discriminación",
+      "duracion": "10 min lectura",
+      "nivel": "Básico",
+      "resumen": "Una persona reporta que fue separada de su empleo después de informar su embarazo.",
+      "puntosClave": [
+        "Cronología de los hechos",
+        "Comunicaciones y documentos",
+        "Protección contra discriminación",
+        "Orientación sobre opciones"
       ],
-      resultado: "Reinstalación en el empleo y pago de salarios caídos",
-      leccion: "El embarazo está protegido constitucionalmente contra discriminación laboral"
+      "resultado": "La conclusión y los remedios dependen de las pruebas y de la autoridad competente.",
+      "leccion": "No asumir que toda separación tiene idénticas consecuencias."
     },
     {
-      id: 4,
-      titulo: "Horas Extras No Pagadas: Industria Manufacturera",
-      categoria: "Jornada Laboral",
-      duracion: "8 min lectura",
-      nivel: "Básico",
-      resumen: "Trabajadores de maquiladora reclaman pago de horas extras sistemáticamente no compensadas durante 2 años.",
-      puntosClave: [
-        "Registro de asistencia como prueba",
-        "Cálculo de horas extras dobles y triples",
-        "Prescripción de la acción laboral",
-        "Demanda colectiva de trabajadores"
+      "id": 4,
+      "titulo": "Horas extra no pagadas",
+      "categoria": "Jornada Laboral",
+      "duracion": "8 min lectura",
+      "nivel": "Básico",
+      "resumen": "Un grupo de personas identifica diferencias entre su jornada efectiva y sus recibos.",
+      "puntosClave": [
+        "Registro de asistencia",
+        "Año y umbral semanal aplicable",
+        "Salario y remuneración extraordinaria",
+        "Plazos y orientación"
       ],
-      resultado: "Pago de $85,000 pesos por trabajador en horas extras",
-      leccion: "La jornada extraordinaria debe ser pagada conforme a la ley"
+      "resultado": "El monto depende de las horas acreditadas, salario y reglas aplicables; no hay pago predeterminado.",
+      "leccion": "Consultar la guía de horas extra y las fuentes oficiales."
     },
     {
-      id: 5,
-      titulo: "Acoso Laboral y Hostigamiento: Ambiente de Trabajo Tóxico",
-      categoria: "Acoso Laboral",
-      duracion: "14 min lectura",
-      nivel: "Intermedio",
-      resumen: "Empleada de oficina documenta sistemático acoso por parte de su supervisor y logra resolución favorable.",
-      puntosClave: [
-        "Documentación del acoso laboral",
-        "Testigos y evidencias",
-        "Rescisión de contrato por causa imputable al patrón",
-        "Daño moral y psicológico"
+      "id": 5,
+      "titulo": "Acoso y hostigamiento en el trabajo",
+      "categoria": "Acoso Laboral",
+      "duracion": "14 min lectura",
+      "nivel": "Intermedio",
+      "resumen": "Una persona describe conductas reiteradas que afectan su entorno de trabajo.",
+      "puntosClave": [
+        "Descripción concreta de conductas",
+        "Documentación disponible",
+        "Canales de apoyo",
+        "Evaluación jurídica individual"
       ],
-      resultado: "Indemnización por despido indirecto y daño moral",
-      leccion: "El acoso laboral es causa justificada para dar por terminada la relación de trabajo"
+      "resultado": "No se afirma responsabilidad ni reparación sin investigar el caso concreto.",
+      "leccion": "Priorizar la seguridad y consultar a una persona competente."
     },
     {
-      id: 6,
-      titulo: "Subcontratación Ilegal: Tercerización de Actividades Especializadas",
-      categoria: "Subcontratación",
-      duracion: "16 min lectura",
-      nivel: "Avanzado",
-      resumen: "Empresa utilizaba subcontratación para actividades especializadas de su objeto social principal.",
-      puntosClave: [
-        "Reforma en materia de subcontratación 2021",
-        "Actividades especializadas vs. objeto principal",
-        "Responsabilidad solidaria",
-        "Regularización de relaciones laborales"
+      "id": 6,
+      "titulo": "Subcontratación de servicios especializados",
+      "categoria": "Subcontratación",
+      "duracion": "16 min lectura",
+      "nivel": "Avanzado",
+      "resumen": "Una empresa utiliza servicios de otra organización y surge una duda sobre su relación laboral.",
+      "puntosClave": [
+        "Objeto social y actividad económica",
+        "Naturaleza del servicio",
+        "Documentos y relación efectiva",
+        "Reforma y requisitos aplicables"
       ],
-      resultado: "Reconocimiento de relación laboral directa y pago de diferencias",
-      leccion: "La subcontratación solo es válida para servicios especializados no relacionados con el objeto principal"
-    }
-,
-    {
-      id: 7,
-      titulo: "Despido injustificado y acusación infundada de extorsión tras solicitar liquidación",
-      categoria: "Despido Injustificado",
-      duracion: "11 min lectura",
-      nivel: "Intermedio",
-      resumen: "Trabajador solicita por correo el pago de su liquidación; el patrón responde con terminación y acusa 'extorsión'. Sin denuncia ni aviso de rescisión con causa, el tribunal determina despido injustificado.",
-      puntosClave: [
-        "Solicitud en buena fe por correo, con lenguaje respetuoso y sin amenazas",
-        "Falta de aviso por escrito de rescisión con causa (LFT art. 47, último párrafo)",
-        "Carga de la prueba recae en el patrón para acreditar la causa (LFT art. 784)",
-        "Indemnización constitucional: 3 meses, salarios vencidos hasta 12 meses e intereses posteriores (LFT arts. 48 y 50)",
-        "Conciliación prejudicial agotada ante el CFCRL (LFT arts. 684-A a 684-E)"
-      ],
-      resultado: "Condena al pago de 3 meses de salario, prima de antigüedad, partes proporcionales, salarios vencidos por 12 meses e intereses posteriores al 12º; se descarta extorsión al tratarse de una reclamación de buena fe.",
-      leccion: "Solicitar por escrito, con pruebas y lenguaje objetivo. El patrón no puede encubrir un despido injustificado alegando 'extorsión' sin pruebas ni cumplir el art. 47 LFT."
+      "resultado": "La calificación depende de los elementos y requisitos del caso; no se garantiza reconocimiento ni pago.",
+      "leccion": "Consultar los artículos 12 a 15 de la LFT y orientación competente."
     },
     {
-      id: 8,
-      titulo: "Denuncia penal archivada y efectos en el juicio laboral por despido",
-      categoria: "Despido Injustificado",
-      duracion: "9 min lectura",
-      nivel: "Intermedio",
-      resumen: "La empresa presenta denuncia por extorsión tras la solicitud de liquidación. La fiscalía archiva por inexistencia de delito. El tribunal laboral analiza la relación de trabajo y la falta de aviso de rescisión.",
-      puntosClave: [
-        "La denuncia penal no suple el aviso de rescisión con causa (LFT art. 47)",
-        "Principio de independencia de materias: lo penal no determina por sí mismo lo laboral",
-        "Patrón no acredita causa; trabajador sí acredita relación y despido (LFT art. 784)",
-        "Procede indemnización constitucional y prestaciones (LFT arts. 48 y 50)"
+      "id": 7,
+      "titulo": "Solicitud de liquidación y acusación de extorsión",
+      "categoria": "Despido Injustificado",
+      "duracion": "11 min lectura",
+      "nivel": "Intermedio",
+      "resumen": "Una persona solicita por correo prestaciones pendientes y la empresa responde con una acusación.",
+      "puntosClave": [
+        "Contenido y contexto de comunicaciones",
+        "Aviso de rescisión y documentos",
+        "Evaluación de hechos y pruebas",
+        "Orientación laboral y, si corresponde, penal"
       ],
-      resultado: "Se declara el despido injustificado y se condena el pago de indemnización, prestaciones y salarios caídos; la denuncia penal archivada no tiene efecto exculpatorio en lo laboral.",
-      leccion: "Aun con denuncia, el patrón debe cumplir el procedimiento del art. 47 y probar la causa. El trabajador debe mantener su reclamación por vías formales."
+      "resultado": "No se presume un delito, despido injustificado ni indemnización; ambas materias requieren valoración competente.",
+      "leccion": "Conservar comunicaciones y evitar conclusiones sobre el resultado."
     },
     {
-      id: 9,
-      titulo: "Mensajes insistentes vs. acoso: umbral de conducta y buena fe",
-      categoria: "Despido Injustificado",
-      duracion: "8 min lectura",
-      nivel: "Básico",
-      resumen: "El trabajador envió recordatorios por WhatsApp para pagar la liquidación. La empresa alegó 'acoso'. El contenido fue respetuoso y limitado a horarios laborales.",
-      puntosClave: [
-        "Documentación de mensajes con tono neutral y objetivo",
-        "No existen amenazas ni condicionamientos: no hay acoso ni extorsión",
-        "Patrón omite aviso de rescisión y no acredita causa (LFT art. 47 y 784)",
-        "Conciliación previa solicitada en tiempo; constancia anexada a la demanda (LFT arts. 684-A a 684-E)"
+      "id": 8,
+      "titulo": "Denuncia penal y conflicto laboral",
+      "categoria": "Despido Injustificado",
+      "duracion": "9 min lectura",
+      "nivel": "Intermedio",
+      "resumen": "Una denuncia y un conflicto por separación laboral se presentan de forma simultánea.",
+      "puntosClave": [
+        "Hechos y documentos de cada procedimiento",
+        "Motivo de separación",
+        "Autoridades competentes",
+        "Asesoría en ambas materias"
       ],
-      resultado: "Despido injustificado; pago de indemnización constitucional, prestaciones y salarios vencidos. Se exhorta a canalizar gestiones por correo y conciliación.",
-      leccion: "Evita el lenguaje que pueda interpretarse como presión indebida. La persistencia razonable y respetuosa para exigir derechos no configura acoso."
+      "resultado": "Un procedimiento no acredita automáticamente las conclusiones del otro. No se anticipan resoluciones.",
+      "leccion": "Solicitar evaluación individual antes de actuar."
+    },
+    {
+      "id": 9,
+      "titulo": "Recordatorios de pago y alegación de acoso",
+      "categoria": "Despido Injustificado",
+      "duracion": "8 min lectura",
+      "nivel": "Básico",
+      "resumen": "Una persona envía recordatorios de pago y recibe una queja de la empresa por sus mensajes.",
+      "puntosClave": [
+        "Contenido, frecuencia y contexto",
+        "Registro de comunicaciones",
+        "Motivo y aviso de separación",
+        "Orientación competente"
+      ],
+      "resultado": "No se determina la existencia o inexistencia de acoso, delito o despido injustificado a partir del ejemplo.",
+      "leccion": "La valoración depende de los hechos y la normativa aplicable."
     }
   ];
 
@@ -174,14 +172,16 @@ const CasosEstudio = () => {
           <div className="flex items-center justify-center gap-2 mb-4">
             <Scale className="h-8 w-8 text-primary" />
             <h1 className="text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Casos de Estudio
+              Escenarios educativos
             </h1>
           </div>
           <p className="text-lg text-muted-foreground max-w-3xl mx-auto">
             Escenarios educativos del derecho laboral mexicano, sin expedientes verificables publicados.
-            Los nombres, montos y resultados son ilustrativos; no representan casos atendidos por Tecuiyo.
+            Los escenarios son ficticios. No representan expedientes, sentencias, beneficiarios ni resultados obtenidos por Tecuiyo.
           </p>
         </div>
+
+        <p className="mb-8 text-center text-sm text-muted-foreground">Consulta la <a href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf" className="underline text-primary" target="_blank" rel="noopener noreferrer">Ley Federal del Trabajo oficial</a>. Los ejemplos no sustituyen la asesoría individual.</p>
 
         {/* Stats */}
         <div className="grid md:grid-cols-3 gap-6 mb-12">
@@ -234,7 +234,7 @@ const CasosEstudio = () => {
                 <div className="space-y-6">
                   {/* Puntos Clave */}
                   <div>
-                    <h4 className="font-semibold mb-3">Puntos Clave del Caso:</h4>
+                    <h4 className="font-semibold mb-3">Elementos que conviene revisar:</h4>
                     <ul className="grid md:grid-cols-2 gap-2">
                       {caso.puntosClave.map((punto, index) => (
                         <li key={index} className="flex items-start gap-2 text-sm">
@@ -248,7 +248,7 @@ const CasosEstudio = () => {
                   {/* Resultado */}
                   <div className="bg-green-50 dark:bg-green-950/20 p-4 rounded-lg border border-green-200 dark:border-green-800">
                     <h4 className="font-semibold text-green-800 dark:text-green-300 mb-2">
-                      Resultado Obtenido:
+                      Aspectos que requieren valoración:
                     </h4>
                     <p className="text-green-700 dark:text-green-400 text-sm">{caso.resultado}</p>
                   </div>
@@ -256,7 +256,7 @@ const CasosEstudio = () => {
                   {/* Lección */}
                   <div className="bg-blue-50 dark:bg-blue-950/20 p-4 rounded-lg border border-blue-200 dark:border-blue-800">
                     <h4 className="font-semibold text-blue-800 dark:text-blue-300 mb-2">
-                      Lección Aprendida:
+                      Orientación educativa:
                     </h4>
                     <p className="text-blue-700 dark:text-blue-400 text-sm">{caso.leccion}</p>
                   </div>
