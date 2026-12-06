@@ -112,3 +112,12 @@ describe("carga de páginas", () => {
     }
   });
 });
+
+it("presenta los recursos y cobertura reales de la plataforma sin anunciar formatos oficiales inexistentes", async () => {
+  render(<App />);
+  await screen.findByRole("heading", { level: 1, name: "Tecuiyo" });
+  expect(screen.getByText(/Plantillas educativas y recursos de orientación; no son formatos oficiales/i)).toBeInTheDocument();
+  expect(screen.getByText(/otros recursos aún están en preparación/i)).toBeInTheDocument();
+  expect(screen.getByText(/Enlaces oficiales para confirmar competencia, sedes y horarios/i)).toBeInTheDocument();
+  expect(screen.queryByText(/Descarga formatos de renuncia, demanda laboral/i)).not.toBeInTheDocument();
+});
