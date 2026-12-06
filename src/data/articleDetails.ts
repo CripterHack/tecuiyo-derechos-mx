@@ -262,7 +262,9 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
     `,
     relacionados: ["Art. 79", "Art. 80", "Art. 81"],
     vigencia: "Vigente",
-    fechaRevision: "2026-10-13"
+    fechaRevision: "2026-10-13",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
   },
   {
     id: "art79",
@@ -290,7 +292,9 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
     `,
     relacionados: ["Art. 76", "Art. 80", "Art. 78"],
     vigencia: "Vigente",
-    fechaRevision: "2026-10-13"
+    fechaRevision: "2026-10-13",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
   },
   {
     id: "art80",
@@ -318,7 +322,9 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
     `,
     relacionados: ["Art. 76", "Art. 79", "Art. 81"],
     vigencia: "Vigente",
-    fechaRevision: "2026-10-13"
+    fechaRevision: "2026-10-13",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
   },
   // Aguinaldo
   {
@@ -387,15 +393,14 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
         <li><strong>Cálculo:</strong> Solicita orientación para identificar la base salarial y las prestaciones aplicables</li>
       </ul>
 
-      <h3>Proceso recomendado</h3>
-      <p>1. Solicitar asesoría sobre la autoridad competente y la conciliación prejudicial, cuando corresponda</p>
-      <p>2. Elegir entre reinstalación o indemnización</p>
-      <p>3. Solicitar salarios vencidos</p>
-      <p>4. Aportar pruebas de la relación laboral</p>
+      <h3>Consulta individual</h3>
+      <p>La autoridad, vía, plazos, prestaciones y pruebas dependen del caso. Busca orientación competente antes de decidir una reclamación.</p>
     `,
     relacionados: ["Art. 47", "Art. 50", "Art. 870"],
     vigencia: "Vigente",
-    fechaRevision: "2026-10-13"
+    fechaRevision: "2026-10-13",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
   },
   {
     id: "art50",
@@ -414,7 +419,9 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
     `,
     relacionados: ["Art. 48", "Art. 47", "Art. 162"],
     vigencia: "Vigente",
-    fechaRevision: "2026-10-13"
+    fechaRevision: "2026-10-13",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
   },
   // Artículos adicionales importantes
   {
@@ -478,7 +485,219 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
     `,
     relacionados: ["Art. 76", "Art. 79", "Art. 80"],
     vigencia: "Vigente",
-    fechaRevision: "2026-10-13"
+    fechaRevision: "2026-10-13",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art12",
+    numero: "12",
+    titulo: "Prohibición de subcontratar personal",
+    categoria: "Relaciones Individuales",
+    listing: { groupId: "relacion-laboral", preview: "No se permite poner trabajadores propios a disposición de otra persona como subcontratación de personal. La intermediación de reclutamiento tiene un tratamiento distinto.", keywords: ["Prohibición de subcontratar personal"] },
+    contenido: `<p>No se permite poner trabajadores propios a disposición de otra persona como subcontratación de personal. La intermediación de reclutamiento tiene un tratamiento distinto.</p>`,
+    explicacion: `<p>Consulta los artículos 13 a 15 para la excepción de servicios especializados.</p>`,
+    relacionados: ["Art. 13","Art. 14","Art. 15"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art13",
+    numero: "13",
+    titulo: "Servicios y obras especializados",
+    categoria: "Relaciones Individuales",
+    listing: { groupId: "relacion-laboral", preview: "La excepción requiere que el servicio especializado esté fuera del objeto social y actividad económica preponderante de quien lo recibe, y que el contratista tenga registro.", keywords: ["Servicios y obras especializados"] },
+    contenido: `<p>La excepción requiere que el servicio especializado esté fuera del objeto social y actividad económica preponderante de quien lo recibe, y que el contratista tenga registro.</p>`,
+    explicacion: `<p>La pertenencia a un grupo empresarial no elimina esos requisitos.</p>`,
+    relacionados: ["Art. 12","Art. 14","Art. 15"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art14",
+    numero: "14",
+    titulo: "Contrato de servicios especializados",
+    categoria: "Relaciones Individuales",
+    listing: { groupId: "relacion-laboral", preview: "El contrato debe ser escrito e identificar el servicio y número aproximado de trabajadores. Quien contrata puede responder solidariamente si el contratista incumple obligaciones laborales respecto de esas personas.", keywords: ["Contrato de servicios especializados"] },
+    contenido: `<p>El contrato debe ser escrito e identificar el servicio y número aproximado de trabajadores. Quien contrata puede responder solidariamente si el contratista incumple obligaciones laborales respecto de esas personas.</p>`,
+    explicacion: `<p>No se determina responsabilidad concreta sin revisar hechos y contrato.</p>`,
+    relacionados: ["Art. 12","Art. 13","Art. 15"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art15",
+    numero: "15",
+    titulo: "Registro de servicios especializados",
+    categoria: "Relaciones Individuales",
+    listing: { groupId: "relacion-laboral", preview: "El proveedor debe registrarse ante STPS, acreditar cumplimiento fiscal y de seguridad social y renovar el registro cada tres años.", keywords: ["Registro de servicios especializados"] },
+    contenido: `<p>El proveedor debe registrarse ante STPS, acreditar cumplimiento fiscal y de seguridad social y renovar el registro cada tres años.</p>`,
+    explicacion: `<p>Los artículos 15-A a 15-D fueron derogados en 2021; consulta la normativa vigente y el padrón oficial.</p>`,
+    relacionados: ["Art. 12","Art. 13","Art. 14"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art26",
+    numero: "26",
+    titulo: "Derechos sin contrato escrito",
+    categoria: "Relaciones Individuales",
+    listing: { groupId: "relacion-laboral", preview: "La falta de la formalidad escrita de los artículos 24 y 25 es imputable al empleador y no elimina los derechos laborales derivados de la prestación de servicios.", keywords: ["Derechos sin contrato escrito"] },
+    contenido: `<p>La falta de la formalidad escrita de los artículos 24 y 25 es imputable al empleador y no elimina los derechos laborales derivados de la prestación de servicios.</p>`,
+    explicacion: `<p>La existencia de una relación y sus condiciones se valoran con los hechos y las pruebas.</p>`,
+    relacionados: ["Art. 20","Art. 24","Art. 25"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art59",
+    numero: "59",
+    titulo: "Reducción gradual de jornada ordinaria",
+    categoria: "Jornada de Trabajo",
+    listing: { groupId: "jornada", preview: "El máximo semanal ordinario llega a 40 horas en 2030: 48 en 2026, 46 en 2027, 44 en 2028 y 42 en 2029.", keywords: ["Reducción gradual de jornada ordinaria"] },
+    contenido: `<p>El máximo semanal ordinario llega a 40 horas en 2030: 48 en 2026, 46 en 2027, 44 en 2028 y 42 en 2029.</p>`,
+    explicacion: `<p>La transición inicia cada 1 de enero del año correspondiente; consulta el decreto y las reglas de jornada diaria.</p>`,
+    relacionados: ["Art. 58","Art. 60","Art. 61","Art. 66"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: WORKING_HOURS_DECREE_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art60",
+    numero: "60",
+    titulo: "Clasificación de la jornada",
+    categoria: "Jornada de Trabajo",
+    listing: { groupId: "jornada", preview: "El horario diurno abarca de 6:00 a 20:00; el nocturno, de 20:00 a 6:00. Una jornada mixta que alcanza 3.5 horas nocturnas se considera nocturna.", keywords: ["Clasificación de la jornada"] },
+    contenido: `<p>El horario diurno abarca de 6:00 a 20:00; el nocturno, de 20:00 a 6:00. Una jornada mixta que alcanza 3.5 horas nocturnas se considera nocturna.</p>`,
+    explicacion: `<p>Los máximos diarios se regulan por separado en el artículo 61.</p>`,
+    relacionados: ["Art. 59","Art. 61"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art70",
+    numero: "70",
+    titulo: "Descanso semanal en labores continuas",
+    categoria: "Jornada de Trabajo",
+    listing: { groupId: "jornada", preview: "En actividades que requieren continuidad, la distribución del descanso semanal se acuerda entre empleador y trabajadores.", keywords: ["Descanso semanal en labores continuas"] },
+    contenido: `<p>En actividades que requieren continuidad, la distribución del descanso semanal se acuerda entre empleador y trabajadores.</p>`,
+    explicacion: `<p>Consulta los artículos 69 y 71 para el descanso y la prima dominical.</p>`,
+    relacionados: ["Art. 69","Art. 71"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art71",
+    numero: "71",
+    titulo: "Descanso dominical y prima",
+    categoria: "Jornada de Trabajo",
+    listing: { groupId: "jornada", preview: "La ley favorece el domingo como descanso y establece una prima mínima del 25% del salario ordinario diario para quien trabaja ese día.", keywords: ["Descanso dominical y prima"] },
+    contenido: `<p>La ley favorece el domingo como descanso y establece una prima mínima del 25% del salario ordinario diario para quien trabaja ese día.</p>`,
+    explicacion: `<p>No se confunde esta prima con el pago por trabajar en un descanso obligatorio.</p>`,
+    relacionados: ["Art. 69","Art. 70","Art. 73"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art83",
+    numero: "83",
+    titulo: "Formas de fijar el salario",
+    categoria: "Salarios",
+    listing: { groupId: "salarios", preview: "El salario puede establecerse por tiempo, obra, comisión u otra modalidad. El pago por hora debe respetar los límites de jornada y derechos laborales y de seguridad social.", keywords: ["Formas de fijar el salario"] },
+    contenido: `<p>El salario puede establecerse por tiempo, obra, comisión u otra modalidad. El pago por hora debe respetar los límites de jornada y derechos laborales y de seguridad social.</p>`,
+    explicacion: `<p>La modalidad por tiempo no autoriza un ingreso inferior al de una jornada diaria; consulta los requisitos de la ley.</p>`,
+    relacionados: ["Art. 82","Art. 84","Art. 85"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art84",
+    numero: "84",
+    titulo: "Integración del salario",
+    categoria: "Salarios",
+    listing: { groupId: "salarios", preview: "El salario comprende remuneración diaria y otras percepciones entregadas por el trabajo, como gratificaciones, comisiones, primas y prestaciones en especie.", keywords: ["Integración del salario"] },
+    contenido: `<p>El salario comprende remuneración diaria y otras percepciones entregadas por el trabajo, como gratificaciones, comisiones, primas y prestaciones en especie.</p>`,
+    explicacion: `<p>Para indemnizaciones consulta también las reglas específicas del artículo 89.</p>`,
+    relacionados: ["Art. 82","Art. 83","Art. 85","Art. 89"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art86",
+    numero: "86",
+    titulo: "Igualdad salarial",
+    categoria: "Salarios",
+    listing: { groupId: "salarios", preview: "A funciones iguales, en condiciones comparables de puesto, jornada y eficiencia, corresponde igual remuneración. La ley contempla medidas contra la brecha salarial de género.", keywords: ["Igualdad salarial"] },
+    contenido: `<p>A funciones iguales, en condiciones comparables de puesto, jornada y eficiencia, corresponde igual remuneración. La ley contempla medidas contra la brecha salarial de género.</p>`,
+    explicacion: `<p>La comparación requiere examinar las condiciones del trabajo.</p>`,
+    relacionados: ["Art. 82","Art. 85"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art162",
+    numero: "162",
+    titulo: "Prima de antigüedad",
+    categoria: "Despido",
+    listing: { groupId: "terminacion", preview: "Para trabajadores de planta, la prima equivale a 12 días de salario por año. En retiro voluntario se exige al menos 15 años; no es ese el requisito para separación justificada por el trabajador o despido.", keywords: ["Prima de antigüedad"] },
+    contenido: `<p>Para trabajadores de planta, la prima equivale a 12 días de salario por año. En retiro voluntario se exige al menos 15 años; no es ese el requisito para separación justificada por el trabajador o despido.</p>`,
+    explicacion: `<p>La base se rige por los artículos 485 y 486, y existen reglas específicas de retiro y fallecimiento.</p>`,
+    relacionados: ["Art. 48","Art. 50","Art. 485","Art. 486"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art485",
+    numero: "485",
+    titulo: "Límite inferior de base salarial",
+    categoria: "Despido",
+    listing: { groupId: "terminacion", preview: "En las indemnizaciones del título de riesgos de trabajo la base no puede ser inferior al salario mínimo; el artículo 162 remite a esta regla para prima de antigüedad.", keywords: ["Límite inferior de base salarial"] },
+    contenido: `<p>En las indemnizaciones del título de riesgos de trabajo la base no puede ser inferior al salario mínimo; el artículo 162 remite a esta regla para prima de antigüedad.</p>`,
+    explicacion: `<p>No aplica automáticamente como fórmula universal a toda indemnización.</p>`,
+    relacionados: ["Art. 162","Art. 486"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
+  },
+  {
+    id: "art486",
+    numero: "486",
+    titulo: "Límite superior de base salarial",
+    categoria: "Despido",
+    listing: { groupId: "terminacion", preview: "En el ámbito de riesgos de trabajo el máximo de la base es el doble del salario mínimo del área aplicable, con una regla para distintas áreas. El artículo 162 remite a esta disposición.", keywords: ["Límite superior de base salarial"] },
+    contenido: `<p>En el ámbito de riesgos de trabajo el máximo de la base es el doble del salario mínimo del área aplicable, con una regla para distintas áreas. El artículo 162 remite a esta disposición.</p>`,
+    explicacion: `<p>Distinguir la base de la prima de antigüedad del cálculo de otros conceptos.</p>`,
+    relacionados: ["Art. 162","Art. 485"],
+    vigencia: "Vigente",
+    fechaRevision: "2026-12-06",
+    sourceUrl: OFFICIAL_LFT_URL,
+    textKind: "educational-summary"
   }
 ];
 
