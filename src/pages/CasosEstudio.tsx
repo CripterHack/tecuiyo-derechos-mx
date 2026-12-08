@@ -153,16 +153,14 @@ const CasosEstudio = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-secondary/20">
+    <main className="min-h-screen bg-gradient-to-br from-background to-secondary/20">
       {/* Header */}
       <header className="bg-background/80 backdrop-blur-sm border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/">
-            <Button variant="ghost" size="sm" className="gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              Volver al inicio
+          <Button asChild variant="ghost" size="sm" className="gap-2">
+              <Link to="/"><ArrowLeft className="h-4 w-4" />
+              Volver al inicio</Link>
             </Button>
-          </Link>
         </div>
       </header>
 
@@ -275,17 +273,17 @@ const CasosEstudio = () => {
               utiliza nuestras herramientas para conocer tus derechos y opciones legales.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link to="/buscador">
-                <Button size="lg">Buscar mi Situación</Button>
-              </Link>
-              <Link to="/calculadora">
-                <Button variant="outline" size="lg">Calcular Liquidación</Button>
-              </Link>
+              <Button asChild size="lg">
+              <Link to="/buscador">Buscar mi Situación</Link>
+            </Button>
+              <Button asChild variant="outline" size="lg">
+              <Link to="/calculadora">Estimar prestaciones proporcionales</Link>
+            </Button>
             </div>
           </Card>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

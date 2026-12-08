@@ -55,7 +55,7 @@ const Calculadora = () => {
   ] : [];
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <header className="bg-primary text-primary-foreground py-8 px-4">
         <div className="container mx-auto max-w-4xl">
           <Link to="/" className="inline-flex items-center mb-4 hover:text-accent transition-colors">
@@ -235,7 +235,7 @@ const Calculadora = () => {
           </Card>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 

@@ -13,3 +13,11 @@ it("distingue nueve escenarios ficticios de expedientes o resultados reales", ()
   expect(screen.queryByText(/\$180,000|\$85,000|45%/)).not.toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Ley Federal del Trabajo oficial" })).toHaveAttribute("href", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf");
 });
+
+it("enlaza la estimación parcial sin prometer una liquidación completa ni anidar botones", () => {
+  render(<MemoryRouter><CasosEstudio /></MemoryRouter>);
+  const calculator = screen.getByRole("link", { name: "Estimar prestaciones proporcionales" });
+  expect(calculator).toHaveAttribute("href", "/calculadora");
+  expect(screen.queryByText("Calcular Liquidación")).not.toBeInTheDocument();
+  for (const link of screen.getAllByRole("link")) expect(link.querySelector("button")).toBeNull();
+});

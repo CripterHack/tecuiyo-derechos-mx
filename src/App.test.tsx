@@ -75,6 +75,29 @@ describe("carga de páginas", () => {
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
   });
 
+  it.each([
+    ["/calculadora", "Calculadora de prestaciones proporcionales"],
+    ["/biblioteca", "Biblioteca Legal"],
+    ["/biblioteca/art76", /Artículo 76.*vacaciones/i],
+    ["/biblioteca/no-existe", "Resumen no disponible"],
+    ["/buscador", "Buscador por Situación"],
+    ["/buscador/1", "Me despidieron sin justificación"],
+    ["/buscador/no-existe", "Situación no encontrada"],
+    ["/directorio", "Directorio de Autoridades Laborales"],
+    ["/guias", "Guías Paso a Paso"],
+    ["/casos-estudio", "Escenarios educativos"],
+    ["/glosario-legal", "Glosario Legal"],
+    ["/contacto", "Contacto"],
+    ["/ruta-inexistente", "404"],
+  ])("ofrece un landmark principal y título de primer nivel en %s", async (path, title) => {
+    window.history.replaceState({}, "", path as string);
+    render(<App />);
+    const heading = await screen.findByRole("heading", { level: 1, name: title });
+    const main = screen.getByRole("main");
+    expect(main).toContainElement(heading);
+    expect(main).not.toContainElement(screen.getByRole("contentinfo"));
+  });
+
   it("offers recovery and independent official links when a page chunk rejects", async () => {
     vi.spyOn(console, "error").mockImplementation(() => undefined);
     const pageLoadError = new Error("Failed to fetch dynamically imported module");

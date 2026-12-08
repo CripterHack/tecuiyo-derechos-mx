@@ -70,7 +70,7 @@ const Biblioteca = () => {
   const resultCount = Object.values(articulosFiltrados).reduce((total, group) => total + group.articulos.length, 0);
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <Navigation />
       
       {/* Breadcrumbs */}
@@ -292,7 +292,7 @@ const Biblioteca = () => {
           </Button>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 

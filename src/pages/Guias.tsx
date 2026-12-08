@@ -26,7 +26,7 @@ const Guias = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <Navigation />
       
       {/* Breadcrumbs */}
@@ -264,7 +264,7 @@ const Guias = () => {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 
