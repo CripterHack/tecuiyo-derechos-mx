@@ -37,7 +37,7 @@ export const guiasPrincipales: Guia[] = [
     pasos: 8,
     dificultad: "Básico",
     categoria: "Despido",
-    articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 89", "Art. 518", "Art. 521"],
+    articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 89", "Art. 518", "Art. 521", "Art. 684-D", "Art. 684-E", "Art. 685 Ter"],
     completado: false,
     contenido: [
       "Identifica si tu despido fue justificado",
@@ -45,8 +45,8 @@ export const guiasPrincipales: Guia[] = [
       "Revisa prestaciones y bases del cálculo",
       "Reúne la documentación necesaria",
       "Solicita asesoría y revisa los plazos",
-      "Proceso de conciliación",
-      "Juicio laboral si es necesario",
+      "Proceso de conciliación, cuando corresponda",
+      "Juicio laboral, incluida la vía sin conciliación previa cuando corresponda",
       "Ejecución de la sentencia o convenio"
     ],
     contenidoCompleto: `
@@ -121,16 +121,16 @@ export const guiasPrincipales: Guia[] = [
       },
       {
         numero: 6,
-        titulo: "Participa en el proceso de conciliación",
-        descripcion: "Asiste a la audiencia de conciliación para intentar llegar a un acuerdo",
-        tiempo: "2-3 horas",
-        tips: ["Lleva un representante si es necesario", "Considera ofertas razonables"]
+        titulo: "Participa en el proceso de conciliación cuando corresponda",
+        descripcion: "Si tu caso requiere conciliación previa, acude a la audiencia que te indique la autoridad.",
+        tiempo: "Variable",
+        tips: ["Como persona trabajadora solicitante, debes acudir personalmente; puedes recibir acompañamiento de alguien de confianza o asistencia jurídica (artículo 684-E). Si existe riesgo de revictimización por violencia, informa a la autoridad para que aplique las medidas del artículo 684-E, fracción XII.", "El artículo 684-D establece un máximo de 45 días naturales para el procedimiento de conciliación, no para el juicio.", "Si no puedes acudir, consulta de inmediato al Centro: una ausencia sin justificación puede ocasionar el archivo del expediente.", "Considera las propuestas con orientación jurídica antes de firmar; solicita copia del convenio o de la constancia que corresponda."]
       },
       {
         numero: 7,
         titulo: "Sigue el juicio laboral si es necesario",
-        descripcion: "Si no hay acuerdo en conciliación, continúa con el proceso judicial",
-        tiempo: "Varios meses",
+        descripcion: "Consulta la vía judicial si no se alcanza un acuerdo o si tu caso está exento de la conciliación previa conforme al artículo 685 Ter.",
+        tiempo: "Variable",
         tips: ["Mantén comunicación con tu abogado", "Asiste a todas las audiencias"]
       },
       {
