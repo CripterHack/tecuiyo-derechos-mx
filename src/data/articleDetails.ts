@@ -355,11 +355,12 @@ const ARTICLE_DETAILS: ArticleDetail[] = [
     listing: { groupId: "terminacion", preview: "Causas y requisitos de rescisión; aviso escrito y efectos de su ausencia.", keywords: ["rescisión", "causas justificadas", "patrón"] },
     contenido: `
       <p>El artículo 47 contempla causales de rescisión sin responsabilidad para la persona empleadora, con requisitos y excepciones propios de cada supuesto. Entre ellas figuran conductas graves de violencia, daños materiales intencionales y más de tres ausencias sin permiso ni justificación en un período de treinta días. Consulta la lista completa y sus condiciones en la fuente oficial.</p>
+      <p>El artículo 185 recoge una regla especial para el personal de confianza: puede existir un motivo razonable de pérdida de confianza que no encaje en el artículo 47. La categoría depende de las funciones desempeñadas (artículo 9), no del nombre del puesto. La persona conserva sus vías de defensa.</p>
     `,
     explicacion: `
       <p>La persona empleadora debe indicar por escrito las conductas y fechas que motivan la rescisión. La ley prevé entrega personal al momento del despido o comunicación al Tribunal competente dentro de los cinco días hábiles posteriores, para su notificación. La falta de aviso genera una presunción de despido injustificado, salvo prueba en contrario. Esto no determina por sí solo el resultado de un caso; consulta asesoría laboral sobre plazos y prestaciones pendientes.</p>
     `,
-    relacionados: ["Art. 46", "Art. 48", "Art. 50"],
+    relacionados: ["Art. 46", "Art. 48", "Art. 50", "Art. 9", "Art. 185"],
     vigencia: "Vigente",
     fechaRevision: "2026-11-27",
     sourceUrl: OFFICIAL_LFT_URL,

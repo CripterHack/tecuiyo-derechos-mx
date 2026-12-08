@@ -19,8 +19,8 @@ const Buscador = () => {
       titulo: "Me despidieron sin justificación",
       categoria: "despido",
       descripcion: "Información sobre despido injustificado y tus derechos según el Art. 47 y 48 de la LFT",
-      articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 518", "Art. 521"],
-      tags: ["despido", "indemnización", "reinstalación"],
+      articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 9", "Art. 185", "Art. 518", "Art. 521"],
+      tags: ["despido", "indemnización", "reinstalación", "personal de confianza"],
       contenido: "Conoce las opciones de reinstalación e indemnización y sus límites; consulta los plazos aplicables."
     },
     {

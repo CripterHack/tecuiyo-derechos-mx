@@ -21,7 +21,8 @@ const SituacionDetalle = () => {
       descripcion: "Terminación de la relación laboral sin causa justificada por parte del empleador.",
       contenidoCompleto: `
         <h3>¿Qué es el despido injustificado?</h3>
-        <p>El despido injustificado ocurre cuando el empleador termina la relación laboral sin invocar alguna de las causas establecidas en el artículo 47 de la Ley Federal del Trabajo, o cuando las causas invocadas no están debidamente comprobadas.</p>
+        <p>El despido injustificado ocurre cuando se termina la relación laboral sin una causa legal aplicable o la causa no se acredita cuando corresponde. El artículo 47 contiene las causas generales de rescisión. La falta de aviso genera una presunción de separación injustificada que admite prueba en contrario.</p>
+        <p>Para el personal de confianza, el artículo 185 contempla un motivo razonable de pérdida de confianza que no necesariamente coincide con las causas del artículo 47. Conforme al artículo 9, importa la función efectiva y no el nombre del puesto. Esta regla no impide ejercer acciones laborales; busca orientación para valorar si aplica.</p>
         
         <h3>Derechos del trabajador según Art. 48 LFT</h3>
         <p>El trabajador despedido injustificadamente tiene derecho a elegir entre:</p>
@@ -45,7 +46,7 @@ const SituacionDetalle = () => {
           <li>Consultar sin demora prescripción y sus efectos (artículos 518 y 521).</li>
         </ol>
       `,
-      articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 518", "Art. 521"],
+      articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 9", "Art. 185", "Art. 518", "Art. 521"],
       complejidad: "Media",
       tags: ["despido", "indemnización", "salarios", "demanda"]
     },

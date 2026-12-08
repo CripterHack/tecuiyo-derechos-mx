@@ -124,3 +124,10 @@ it.each(guiasPrincipales)("muestra fecha, alcance y fuentes de la revisión edit
   }
   expect(review.getByText(/no acredita una revisión jurídica profesional/i)).toBeInTheDocument();
 });
+
+it("no trata el artículo 47 como una lista exhaustiva para el personal de confianza", () => {
+  renderGuide();
+  expect(screen.getByText(/artículo 185 permite rescindir por un motivo razonable de pérdida de confianza/)).toBeInTheDocument();
+  expect(screen.getByText(/funciones efectivas, no por el nombre del puesto/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Art. 185 (fuente oficial)" })).toHaveAttribute("href", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf");
+});

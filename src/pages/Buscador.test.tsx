@@ -140,3 +140,12 @@ it("admite texto sin tildes y referencia de artículo con nombres accesibles", (
   expect(screen.getByText("Despido por embarazo")).toBeInTheDocument();
   expect(screen.queryByText("Acoso laboral o mobbing")).not.toBeInTheDocument();
 });
+
+it("localiza la situación de despido por artículo 185 y explica la pérdida razonable de confianza sin automatismos", () => {
+  renderPage();
+  fireEvent.change(screen.getByRole("searchbox"), { target: { value: "Art. 185" } });
+  fireEvent.click(screen.getByRole("link", { name: "Leer más" }));
+  expect(screen.getByText(/artículo 185 contempla un motivo razonable de pérdida de confianza/)).toBeInTheDocument();
+  expect(screen.getByText(/función efectiva y no el nombre del puesto/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Art. 185 (fuente oficial)" })).toHaveAttribute("href", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf");
+});
