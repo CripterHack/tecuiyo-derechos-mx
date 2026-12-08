@@ -20,6 +20,16 @@ afterEach(() => {
 });
 
 describe("Lectura completa de las guías", () => {
+  it("distingue la presunción por falta de aviso de una determinación definitiva", () => {
+    renderGuide();
+    expect(screen.getByText(/la ausencia del aviso no demuestra por sí sola/)).toBeInTheDocument();
+    expect(screen.getByText(/el artículo 47 presume que la separación fue injustificada, salvo que se demuestre lo contrario/)).toBeInTheDocument();
+    const step = screen.getByRole("article", { name: "Identifica si tu despido fue justificado" });
+    expect(within(step).getByText(/La falta de aviso genera presunción de separación injustificada, salvo prueba en contrario/)).toBeInTheDocument();
+    expect(within(step).getByText(/Tribunal competente dentro de los cinco días hábiles siguientes/)).toBeInTheDocument();
+    expect(screen.queryByText("No se siguió el procedimiento legal correcto")).not.toBeInTheDocument();
+  });
+
   it("hace visible la advertencia urgente sobre el plazo y la conciliación", () => {
     renderGuide();
     expect(screen.getByText(/El artículo 518 establece un plazo general de 2 meses/)).toBeInTheDocument();
