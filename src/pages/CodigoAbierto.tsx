@@ -40,16 +40,14 @@ const CodigoAbierto = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-secondary/20">
+    <main className="min-h-screen bg-gradient-to-br from-background to-secondary/20">
       {/* Header */}
       <header className="bg-white/80 backdrop-blur-sm border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/">
-            <Button variant="ghost" size="sm" className="gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              Volver al inicio
+          <Button asChild variant="ghost" size="sm" className="gap-2">
+              <Link to="/"><ArrowLeft className="h-4 w-4" />
+              Volver al inicio</Link>
             </Button>
-          </Link>
         </div>
       </header>
 
@@ -275,7 +273,7 @@ const CodigoAbierto = () => {
           </Card>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

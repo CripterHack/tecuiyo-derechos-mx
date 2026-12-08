@@ -416,7 +416,7 @@ const SituacionDetalle = () => {
 
   if (!situacion) {
     return (
-      <div className="min-h-screen bg-background p-4">
+      <main className="min-h-screen bg-background p-4">
         <div className="max-w-4xl mx-auto">
           <Link to="/buscador" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-6">
             <ArrowLeft className="h-4 w-4" />
@@ -424,12 +424,12 @@ const SituacionDetalle = () => {
           </Link>
           <Card>
             <CardContent className="p-8 text-center">
-              <h2 className="text-xl font-semibold mb-2">Situación no encontrada</h2>
+              <h1 className="text-xl font-semibold mb-2">Situación no encontrada</h1>
               <p className="text-muted-foreground">La situación laboral solicitada no existe.</p>
             </CardContent>
           </Card>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -443,7 +443,7 @@ const SituacionDetalle = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       <div className="max-w-6xl mx-auto p-4">
         <Link 
           to="/buscador" 
@@ -460,7 +460,7 @@ const SituacionDetalle = () => {
               <CardHeader>
                 <div className="flex items-start justify-between">
                   <div className="space-y-2">
-                    <CardTitle className="text-2xl">{situacion.titulo}</CardTitle>
+                    <h1 className="text-2xl font-semibold leading-none tracking-tight">{situacion.titulo}</h1>
                     <CardDescription className="text-base">
                       {situacion.descripcion}
                     </CardDescription>
@@ -568,7 +568,7 @@ const SituacionDetalle = () => {
           </div>
         </div>
       </div>
-    </div>
+    </main>
   );
 };
 

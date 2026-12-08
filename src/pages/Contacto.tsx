@@ -26,7 +26,7 @@ const Contacto = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background to-secondary/20">
+    <main className="min-h-screen bg-gradient-to-br from-background to-secondary/20">
       {/* Header */}
       <header className="bg-background/80 backdrop-blur-sm border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
@@ -187,7 +187,7 @@ const Contacto = () => {
           <Link to="/apoyar" className="text-primary underline underline-offset-4">Apoyar Tecuiyo</Link>.
         </p>
       </div>
-    </div>
+    </main>
   );
 };
 

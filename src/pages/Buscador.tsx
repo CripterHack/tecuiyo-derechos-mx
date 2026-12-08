@@ -144,7 +144,7 @@ const Buscador = () => {
   });
 
   return (
-    <div className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background">
       {/* Header */}
       <header className="bg-primary text-primary-foreground py-8 px-4">
         <div className="container mx-auto max-w-6xl">
@@ -320,7 +320,7 @@ const Buscador = () => {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 };
 
