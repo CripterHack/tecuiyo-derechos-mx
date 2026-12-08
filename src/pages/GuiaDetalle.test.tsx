@@ -30,6 +30,17 @@ describe("Lectura completa de las guías", () => {
     expect(screen.queryByText("No se siguió el procedimiento legal correcto")).not.toBeInTheDocument();
   });
 
+  it("distingue la asistencia a conciliación, su plazo legal y sus excepciones", () => {
+    renderGuide();
+    const step = screen.getByRole("article", { name: "Participa en el proceso de conciliación cuando corresponda" });
+    expect(within(step).getByText(/debes acudir personalmente; puedes recibir acompañamiento/)).toBeInTheDocument();
+    expect(within(step).getByText(/máximo de 45 días naturales para el procedimiento de conciliación, no para el juicio/)).toBeInTheDocument();
+    const trial = screen.getByRole("article", { name: "Sigue el juicio laboral si es necesario" });
+    expect(within(trial).getByText(/exento de la conciliación previa conforme al artículo 685 Ter/)).toBeInTheDocument();
+    expect(within(trial).getByText("Tiempo orientativo: Variable")).toBeInTheDocument();
+    expect(screen.queryByText("Lleva un representante si es necesario")).not.toBeInTheDocument();
+  });
+
   it("hace visible la advertencia urgente sobre el plazo y la conciliación", () => {
     renderGuide();
     expect(screen.getByText(/El artículo 518 establece un plazo general de 2 meses/)).toBeInTheDocument();
