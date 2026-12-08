@@ -1,5 +1,5 @@
 import { ArrowLeft, BookOpen, FileText, Search } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -12,6 +12,7 @@ import { categoriasFormularios, EDUCATIONAL_NOTICE, formularios } from "@/data/f
 
 const Formularios = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [selectedCategory, setSelectedCategory] = useState("all");
   const filteredResources = formularios.filter(resource => {
     const matchesSearch = searchMatches(searchTerm, [resource.titulo, resource.descripcion, resource.etiquetaCategoria]);
@@ -49,7 +50,7 @@ const Formularios = () => {
             <Label htmlFor="resource-search">Buscar recursos</Label>
             <div className="relative">
               <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <Input id="resource-search" type="search" placeholder="Buscar por nombre o tema..." value={searchTerm} onChange={event => setSearchTerm(event.target.value)} className="pl-10" />
+              <Input ref={searchInputRef} id="resource-search" type="search" placeholder="Buscar por nombre o tema..." value={searchTerm} onChange={event => setSearchTerm(event.target.value)} className="pl-10" />
             </div>
           </div>
           <div className="space-y-2 lg:w-64">
@@ -90,7 +91,7 @@ const Formularios = () => {
             <div className="text-center py-12">
               <h3 className="text-xl font-semibold mb-2">No se encontraron recursos</h3>
               <p className="text-muted-foreground mb-4">Prueba con otro término o consulta todos los temas.</p>
-              <Button onClick={() => { setSearchTerm(""); setSelectedCategory("all"); }}>Ver todos los recursos</Button>
+              <Button onClick={() => { setSearchTerm(""); setSelectedCategory("all"); searchInputRef.current?.focus(); }}>Ver todos los recursos</Button>
             </div>
           )}
         </section>
