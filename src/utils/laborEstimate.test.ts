@@ -109,3 +109,27 @@ describe("estimación acotada de prestaciones", () => {
     expect(result.subtotal).toBe(31.21);
   });
 });
+
+describe("redondeo decimal exacto de centavos", () => {
+  it("redondea correctamente un empate exacto de aguinaldo en año bisiesto", () => {
+    const result = calculate({ dailySalary: "300.01", startDate: "2024-11-01", endDate: "2024-12-31", separation: "other" });
+    expect(result.aguinaldoDays).toBe(61);
+    expect(result.calendarYearDays).toBe(366);
+    expect(result.aguinaldo).toBe(750.03);
+    expect(result.vacationPay).toBe(591.80);
+    expect(result.vacationPremium).toBe(147.95);
+    expect(result.subtotal).toBe(1489.78);
+  });
+  it("la prima usa la fracción sin redondear y resuelve un empate hacia arriba", () => {
+    const result = calculate({ dailySalary: "365.13", startDate: "2023-01-01", endDate: "2024-05-02" });
+    expect(result.annualVacationDays).toBe(14);
+    expect(result.vacationDaysElapsed).toBe(122);
+    expect(result.vacationCycleDays).toBe(366);
+    expect(result.vacationPremium).toBe(425.99);
+  });
+  it("no pierde precisión con entradas que exceden la resolución de centavos", () => {
+    expect(estimateLaborBenefits({ ...input, dailySalary: "99999999999999999.99" })).toMatchObject({ ok: false, field: "dailySalary" });
+    expect(estimateLaborBenefits({ ...input, dailySalary: "45035996273704.95", startDate: "2025-01-01", endDate: "2025-12-31" })).toMatchObject({ ok: false, field: "dailySalary" });
+    expect(calculate({ dailySalary: "000365,50" }).dailySalary).toBe(365.5);
+  });
+});
