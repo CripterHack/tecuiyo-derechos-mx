@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { matchesSearch } from "@/utils/searchText";
 import { laborAuthorities } from "@/data/laborDirectory";
 
 const Directorio = () => {
@@ -21,9 +22,8 @@ const Directorio = () => {
   const [filtroTipo, setFiltroTipo] = useState("all");
 
   const autoridadesFiltradas = laborAuthorities.filter(autoridad => {
-    const query = searchLocation.trim().toLowerCase();
     const locations = [autoridad.estado, autoridad.direccion ?? "", ...(autoridad.sedes ?? [])];
-    const matchesLocation = locations.some(location => location.toLowerCase().includes(query));
+    const matchesLocation = matchesSearch(searchLocation, locations);
     const matchesType = filtroTipo === "all" || autoridad.tipo === filtroTipo;
     return matchesLocation && matchesType;
   });

@@ -5,9 +5,11 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Search, BookOpen, Scale } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { matchesSearch } from "@/utils/searchText";
 
 const GlosarioLegal = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const [category, setCategory] = useState<string | null>(null);
 
   const terminos = [
     {
@@ -167,9 +169,8 @@ const GlosarioLegal = () => {
   ];
 
   const filteredTerminos = terminos.filter(termino =>
-    termino.termino.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    termino.definicion.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    termino.categoria.toLowerCase().includes(searchTerm.toLowerCase())
+    (category === null || termino.categoria === category) &&
+    matchesSearch(searchTerm, [termino.termino, termino.definicion, termino.categoria, termino.articulo])
   );
 
   const categorias = [...new Set(terminos.map(t => t.categoria))];
@@ -177,14 +178,11 @@ const GlosarioLegal = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-background to-secondary/20">
       {/* Header */}
-      <header className="bg-white/80 backdrop-blur-sm border-b border-border/50 sticky top-0 z-50">
+      <header className="bg-background/80 backdrop-blur-sm border-b border-border/50 sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <Link to="/">
-            <Button variant="ghost" size="sm" className="gap-2">
-              <ArrowLeft className="h-4 w-4" />
-              Volver al inicio
-            </Button>
-          </Link>
+          <Button asChild variant="ghost" size="sm" className="gap-2">
+            <Link to="/"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Volver al inicio</Link>
+          </Button>
         </div>
       </header>
 
@@ -210,7 +208,7 @@ const GlosarioLegal = () => {
           <div className="relative max-w-md mx-auto mb-6">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
             <Input
-              placeholder="Buscar término legal..."
+              type="search" aria-label="Buscar término legal" placeholder="Buscar término legal..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10"
@@ -220,26 +218,25 @@ const GlosarioLegal = () => {
           <div className="text-center mb-6">
             <div className="flex items-center justify-center gap-2 text-muted-foreground">
               <Scale className="h-4 w-4" />
-              <span className="text-sm">
+              <span className="text-sm" role="status">
                 {filteredTerminos.length} de {terminos.length} términos
               </span>
             </div>
           </div>
 
           {/* Categories */}
-          <div className="flex flex-wrap gap-2 justify-center mb-8">
+          <div className="flex flex-wrap gap-2 justify-center mb-8" role="group" aria-label="Filtrar términos por categoría">
+            <Button variant={category === null ? "default" : "outline"} size="sm" aria-pressed={category === null} onClick={() => setCategory(null)}>Todas las categorías</Button>
             {categorias.map((categoria) => (
-              <Badge key={categoria} variant="outline" className="cursor-pointer hover:bg-primary hover:text-primary-foreground">
-                {categoria}
-              </Badge>
+              <Button key={categoria} variant={category === categoria ? "default" : "outline"} size="sm" aria-pressed={category === categoria} onClick={() => setCategory(categoria)}>{categoria}</Button>
             ))}
           </div>
         </div>
 
         {/* Terms Grid */}
         <div className="grid gap-6">
-          {filteredTerminos.map((termino, index) => (
-            <Card key={index} className="hover:shadow-lg transition-shadow">
+          {filteredTerminos.map((termino) => (
+            <Card key={termino.termino} className="hover:shadow-lg transition-shadow">
               <CardHeader>
                 <div className="flex items-start justify-between gap-4">
                   <div>
@@ -279,8 +276,9 @@ const GlosarioLegal = () => {
             <BookOpen className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">No se encontraron términos</h3>
             <p className="text-muted-foreground">
-              Intenta con una búsqueda diferente o revisa la ortografía.
+              Intenta con una búsqueda diferente o revisa la categoría seleccionada.
             </p>
+            <Button variant="outline" onClick={() => { setSearchTerm(""); setCategory(null); }}>Restablecer búsqueda y categoría</Button>
           </div>
         )}
 
@@ -293,12 +291,8 @@ const GlosarioLegal = () => {
               sobre tu situación laboral o consulta nuestra biblioteca legal.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Link to="/biblioteca">
-                <Button size="lg">Biblioteca Legal</Button>
-              </Link>
-              <Link to="/buscador">
-                <Button variant="outline" size="lg">Buscador de Situaciones</Button>
-              </Link>
+              <Button asChild size="lg"><Link to="/biblioteca">Biblioteca Legal</Link></Button>
+              <Button asChild variant="outline" size="lg"><Link to="/buscador">Buscador de Situaciones</Link></Button>
             </div>
           </Card>
         </div>

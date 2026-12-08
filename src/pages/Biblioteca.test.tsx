@@ -101,3 +101,10 @@ it.each(["art33", "art49", "art78", "art89", "art685-ter"])("publica el resumen 
   expect(screen.getByText("2026-12-06")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Fuente oficial consultada para este resumen" })).toHaveAttribute("href", OFFICIAL_LFT_URL);
 });
+
+it("encuentra artículos sin tildes y anuncia la cantidad de resultados", () => {
+  renderPage();
+  fireEvent.change(screen.getByRole("searchbox", { name: "Buscar resúmenes de la LFT" }), { target: { value: "  subordinacion  " } });
+  expect(screen.getByRole("status")).toHaveTextContent("1 resumen encontrado");
+  expect(screen.getByRole("link", { name: "Leer resumen" })).toHaveAttribute("href", "/biblioteca/art20");
+});

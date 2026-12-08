@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Scale, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -96,13 +96,21 @@ export function Navigation() {
 
   const isActiveLink = (href: string) => {
     if (href === "/") return location.pathname === "/";
-    return location.pathname.startsWith(href);
+    return location.pathname === href || location.pathname.startsWith(`${href}/`);
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent, action: () => void) => {
-    if (event.key === "Enter" || event.key === " ") {
+  const handleEscape = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key !== "Escape") return;
+    const mobile = (event.target as HTMLElement).closest("#mobile-menu, #mobile-menu-trigger");
+    if (openDropdown) {
       event.preventDefault();
-      action();
+      const trigger = event.currentTarget.querySelector<HTMLElement>(`#${mobile ? "mobile" : "desktop"}-${openDropdown}-trigger`);
+      setOpenDropdown(null);
+      trigger?.focus();
+    } else if (isOpen) {
+      event.preventDefault();
+      setIsOpen(false);
+      event.currentTarget.querySelector<HTMLElement>("#mobile-menu-trigger")?.focus();
     }
   };
 
@@ -111,6 +119,7 @@ export function Navigation() {
       className="glass-effect border-b border-border/30 sticky top-0 z-50 shadow-lg shadow-primary/5"
       role="navigation"
       aria-label="Navegación principal"
+      onKeyDown={handleEscape}
     >
       <div className="container mx-auto max-w-6xl px-4 relative">
         <div className="flex items-center justify-between h-16">
@@ -140,14 +149,13 @@ export function Navigation() {
                         openDropdown === item.label && "bg-accent text-accent-foreground"
                       )}
                       aria-expanded={openDropdown === item.label}
-                      aria-haspopup="true"
+                      type="button"
+                      id={`desktop-${item.label}-trigger`}
+                      aria-controls={`desktop-${item.label}-links`}
                       aria-describedby={`${item.label}-desc`}
                       onClick={() => {
                         setOpenDropdown(openDropdown === item.label ? null : item.label);
                       }}
-                      onKeyDown={(e) => handleKeyDown(e, () => {
-                        setOpenDropdown(openDropdown === item.label ? null : item.label);
-                      })}
                     >
                       {item.label}
                       <ChevronDown 
@@ -163,11 +171,10 @@ export function Navigation() {
                     </span>
 
                     {/* Dropdown Menu */}
-                    {openDropdown === item.label && (
-                      <div 
+                    {
+                      <div id={`desktop-${item.label}-links`} hidden={openDropdown !== item.label} 
                         className="absolute top-full left-0 mt-1 w-72 rounded-xl shadow-2xl shadow-primary/10 z-50 animate-fade-in border border-border/20 bg-popover text-popover-foreground"
-                        role="menu"
-                        aria-label={`Menú de ${item.label}`}
+                        role="group" aria-label={`Enlaces de ${item.label}`}
                       >
                         <div className="p-2">
                           {item.children.map((child) => (
@@ -180,7 +187,7 @@ export function Navigation() {
                                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                                 isActiveLink(child.href) && "bg-accent text-accent-foreground font-medium"
                               )}
-                              role="menuitem"
+                              aria-current={location.pathname === child.href ? "page" : undefined}
                               onClick={() => setOpenDropdown(null)}
                             >
                               <div className="font-medium">{child.label}</div>
@@ -193,7 +200,7 @@ export function Navigation() {
                           ))}
                         </div>
                       </div>
-                    )}
+                    }
                   </div>
                 ) : (
                   <Link
@@ -204,6 +211,7 @@ export function Navigation() {
                       "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       isActiveLink(item.href) && "bg-accent text-accent-foreground"
                     )}
+                    aria-current={location.pathname === item.href ? "page" : undefined}
                     aria-describedby={`${item.label}-desc`}
                   >
                     {item.label}
@@ -220,6 +228,7 @@ export function Navigation() {
           <div className="flex items-center gap-2">
             <ThemeToggle />
             <Button
+            id="mobile-menu-trigger"
             variant="ghost"
             size="icon"
             className="lg:hidden"
@@ -238,12 +247,12 @@ export function Navigation() {
         </div>
 
         {/* Mobile Navigation */}
-        {isOpen && (
+        {
           <div 
             id="mobile-menu"
+            hidden={!isOpen}
             className="lg:hidden border-t border-border/50 py-4 animate-fade-in"
-            role="menu"
-            aria-label="Navegación móvil"
+            role="group" aria-label="Navegación móvil"
           >
             <div className="space-y-2">
               {navigationItems.map((item) => (
@@ -257,6 +266,7 @@ export function Navigation() {
                           "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           openDropdown === item.label && "bg-accent text-accent-foreground"
                         )}
+                        type="button" id={`mobile-${item.label}-trigger`} aria-controls={`mobile-${item.label}-links`}
                         onClick={() => setOpenDropdown(openDropdown === item.label ? null : item.label)}
                         aria-expanded={openDropdown === item.label}
                         aria-describedby={`mobile-${item.label}-desc`}
@@ -274,8 +284,8 @@ export function Navigation() {
                         {item.description}
                       </span>
 
-                      {openDropdown === item.label && (
-                        <div className="ml-4 mt-2 space-y-1">
+                      {
+                        <div id={`mobile-${item.label}-links`} hidden={openDropdown !== item.label} role="group" aria-label={`Enlaces móviles de ${item.label}`} className="ml-4 mt-2 space-y-1">
                           {item.children.map((child) => (
                             <Link
                               key={child.href}
@@ -286,7 +296,7 @@ export function Navigation() {
                                 "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                                 isActiveLink(child.href) && "bg-accent text-accent-foreground font-medium"
                               )}
-                              role="menuitem"
+                              aria-current={location.pathname === child.href ? "page" : undefined}
                               onClick={() => {
                                 setIsOpen(false);
                                 setOpenDropdown(null);
@@ -301,7 +311,7 @@ export function Navigation() {
                             </Link>
                           ))}
                         </div>
-                      )}
+                      }
                     </div>
                   ) : (
                     <Link
@@ -312,8 +322,8 @@ export function Navigation() {
                         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         isActiveLink(item.href) && "bg-accent text-accent-foreground"
                       )}
-                      role="menuitem"
-                      onClick={() => setIsOpen(false)}
+                      aria-current={location.pathname === item.href ? "page" : undefined}
+                      onClick={() => { setIsOpen(false); setOpenDropdown(null); }}
                       aria-describedby={`mobile-${item.label}-desc`}
                     >
                       {item.label}
@@ -326,7 +336,7 @@ export function Navigation() {
               ))}
             </div>
           </div>
-        )}
+        }
       </div>
     </nav>
   );
