@@ -55,9 +55,12 @@ describe("Investigación RSS", () => {
 
     await import("../../scripts/research-updates.js");
 
-    const dataWrite = mocks.writeFileSync.mock.calls.find(([path]) => path.endsWith("/public/data/news.json"));
+    const dataWrite = mocks.writeFileSync.mock.calls.find(([path]) => path === "updates-candidates.json");
     expect(dataWrite).toBeDefined();
-    const news = JSON.parse(dataWrite![1]) as NewsItem[];
+    const report = JSON.parse(dataWrite![1]) as { status: string; candidates: NewsItem[] };
+    expect(report.status).toBe("unverified-discovery");
+    const news = report.candidates;
+    expect(mocks.writeFileSync.mock.calls.map(([path]) => path)).toEqual(["updates-candidates.json"]);
     expect(news.map(({ link }) => link)).toEqual(["https://example.com/antes", "https://example.com/despues"]);
     expect(news.map(({ date }) => date)).toEqual(["2026-10-12", "2026-10-13"]);
     expect(exit).not.toHaveBeenCalled();

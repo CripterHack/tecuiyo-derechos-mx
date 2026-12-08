@@ -16,6 +16,8 @@ describe("NewsFeed Component", () => {
       summary: "Resumen de la reforma",
       link: "https://example.com/1",
       source: "Diario Oficial",
+      reviewedAt: "2025-01-02",
+      status: "norma-con-transicion",
     },
     {
       id: "2",
@@ -24,6 +26,8 @@ describe("NewsFeed Component", () => {
       summary: "Nuevos salarios mínimos",
       link: "https://example.com/2",
       source: "STPS",
+      reviewedAt: "2025-02-02",
+      status: "anuncio",
     },
   ];
 
@@ -55,5 +59,10 @@ describe("NewsFeed Component", () => {
     render(<NewsFeed />);
     expect(screen.getByText("Reforma Laboral 2025")).toBeInTheDocument();
     expect(screen.getByText("Aumento Salarial")).toBeInTheDocument();
+    expect(screen.getByText("Anuncio oficial")).toBeInTheDocument();
+    expect(screen.getByText("Norma con transición")).toBeInTheDocument();
+    expect(screen.getByText("2025-01-02")).toBeInTheDocument();
+    expect(screen.getByText("2025-02-02")).toBeInTheDocument();
+    expect(screen.getByText("Reforma Laboral 2025").closest(".group")).not.toBeNull();
   });
 });

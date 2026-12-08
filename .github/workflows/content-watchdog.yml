@@ -11,8 +11,7 @@ jobs:
     name: Weekly Content Research
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
 
     steps:
       - name: Checkout repository
@@ -30,32 +29,12 @@ jobs:
         run: npm ci
 
       - name: Run Research Script
-        id: research
-        run: |
-          rm -f updates-report.md
-          node scripts/research-updates.js
-          if [ -f updates-report.md ]; then
-            echo "has_updates=true" >> $GITHUB_OUTPUT
-            echo "week_info=$(date +'%V of %Y')" >> $GITHUB_OUTPUT
-          else
-            echo "has_updates=false" >> $GITHUB_OUTPUT
-          fi
+        run: node scripts/research-updates.js
 
-      - name: Create Pull Request
-        if: steps.research.outputs.has_updates == 'true'
-        uses: peter-evans/create-pull-request@v6
+      - name: Archive unverified discovery candidates
+        uses: actions/upload-artifact@v4
         with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          commit-message: "feat(content): update news with weekly research findings"
-          title: "📰 Novedades Laborales - Semana ${{ steps.research.outputs.week_info }}"
-          body-path: updates-report.md
-          add-paths: |
-            public/data/news.json
-            public/data/news-archive.json
-          branch: content-updates/weekly-report
-          base: main
-          labels: |
-            content-update
-            automated-research
-            needs-review
-          delete-branch: true
+          name: candidate-news-review
+          path: updates-candidates.json
+          if-no-files-found: error
+          retention-days: 14

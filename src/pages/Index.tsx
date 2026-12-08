@@ -294,10 +294,10 @@ const Index = () => {
         <div className="container mx-auto relative z-10">
           <div className="text-center mb-10">
             <h2 id="noticias-title" className="text-3xl md:text-4xl font-bold mb-4 text-foreground">
-              Novedades y Actualizaciones
+              Actualizaciones y orientación oficial
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Entérate de los últimos cambios en la legislación laboral y noticias relevantes
+              Selección de fuentes oficiales contrastadas, con fecha de publicación, estado y alcance informativo
             </p>
           </div>
           <NewsFeed />

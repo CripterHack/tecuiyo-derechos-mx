@@ -2,10 +2,14 @@ import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/componen
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, ChevronLeft, ChevronRight, Newspaper, AlertCircle, Loader2 } from "lucide-react";
-import { useNewsData, NewsItem } from "@/hooks/useNewsData";
+import { useNewsData, type NewsItem } from "@/hooks/useNewsData";
 import { useState } from "react";
 
 const ITEMS_PER_PAGE = 5;
+const statusLabels: Record<NewsItem["status"], string> = {
+  anuncio: "Anuncio oficial", orientacion: "Orientación oficial", "norma-con-transicion": "Norma con transición", norma: "Norma oficial",
+};
+const dateFormatter = new Intl.DateTimeFormat("es-MX", { year: "numeric", month: "short", day: "numeric", timeZone: "UTC" });
 
 export const NewsFeed = () => {
   const [currentPage, setCurrentPage] = useState(1);
@@ -43,15 +47,16 @@ export const NewsFeed = () => {
   }
 
   const totalPages = Math.ceil(validNews.length / ITEMS_PER_PAGE);
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const displayedPage = Math.min(currentPage, totalPages);
+  const startIndex = (displayedPage - 1) * ITEMS_PER_PAGE;
   const currentNews = validNews.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
   const handleNext = () => {
-    if (currentPage < totalPages) setCurrentPage(p => p + 1);
+    if (displayedPage < totalPages) setCurrentPage(displayedPage + 1);
   };
 
   const handlePrev = () => {
-    if (currentPage > 1) setCurrentPage(p => p - 1);
+    if (displayedPage > 1) setCurrentPage(displayedPage - 1);
   };
 
   return (
@@ -61,48 +66,30 @@ export const NewsFeed = () => {
       <div className="space-y-4">
         {currentNews.map((item) => (
           <Card key={item.id} className="hover:shadow-md transition-shadow duration-200 border-l-4 border-l-primary/50 group">
-            <script type="application/ld+json">
-              {JSON.stringify({
-                "@context": "https://schema.org",
-                "@type": "NewsArticle",
-                "headline": item.title,
-                "datePublished": item.date,
-                "description": item.summary,
-                "url": item.link,
-                "author": {
-                  "@type": "Organization",
-                  "name": item.source
-                }
-              })}
-            </script>
             <CardHeader className="pb-2">
-              <div className="flex justify-between items-start gap-4">
+              <div className="flex flex-wrap justify-between items-start gap-4">
                 <div className="space-y-1">
                   <Badge variant="outline" className="mb-2 bg-background/50 backdrop-blur-sm group-hover:bg-primary/5 transition-colors">
                     {item.source}
                   </Badge>
+                  <Badge variant="secondary" className="mb-2 ml-2">{statusLabels[item.status]}</Badge>
                   <CardTitle className="text-lg leading-tight">
                     <a href={item.link} target="_blank" rel="noopener noreferrer" className="hover:text-primary hover:underline decoration-2 underline-offset-2 transition-colors">
                       {item.title}
                     </a>
                   </CardTitle>
                 </div>
-                <span className="text-xs text-muted-foreground whitespace-nowrap font-medium px-2 py-1 bg-muted rounded-md">
-                  {new Date(item.date).toLocaleDateString("es-MX", { 
-                    year: 'numeric', 
-                    month: 'short', 
-                    day: 'numeric' 
-                  })}
-                </span>
+                <time dateTime={item.date} className="text-xs text-muted-foreground whitespace-nowrap font-medium px-2 py-1 bg-muted rounded-md">{dateFormatter.format(new Date(`${item.date}T00:00:00Z`))}</time>
               </div>
             </CardHeader>
             <CardContent>
-              <p className="text-sm text-muted-foreground line-clamp-3 md:line-clamp-2 leading-relaxed">
+              <p className="text-sm text-muted-foreground leading-relaxed">
                 {item.summary}
               </p>
+              <p className="mt-2 text-xs text-muted-foreground">Fuente contrastada el <time dateTime={item.reviewedAt}>{item.reviewedAt}</time>. No es asesoría jurídica.</p>
             </CardContent>
             <CardFooter className="pt-0 flex justify-end">
-              <Button variant="ghost" size="sm" asChild className="group/btn text-primary font-medium" aria-label={`Leer nota completa: ${item.title}`}>
+              <Button variant="ghost" size="sm" asChild className="group/btn text-primary font-medium" aria-label={`Consultar fuente oficial: ${item.title}`}>
                 <a href={item.link} target="_blank" rel="noopener noreferrer">
                   Leer nota completa
                   <ExternalLink className="ml-2 w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
@@ -119,7 +106,7 @@ export const NewsFeed = () => {
             variant="outline"
             size="sm"
             onClick={handlePrev}
-            disabled={currentPage === 1}
+            disabled={displayedPage === 1}
             className="w-24 hover:bg-primary/5 hover:text-primary transition-colors"
             aria-label="Ir a la página anterior"
           >
@@ -127,13 +114,13 @@ export const NewsFeed = () => {
             Anterior
           </Button>
           <span className="text-sm font-medium text-muted-foreground" aria-live="polite">
-            Página <span className="text-foreground">{currentPage}</span> de {totalPages}
+            Página <span className="text-foreground">{displayedPage}</span> de {totalPages}
           </span>
           <Button
             variant="outline"
             size="sm"
             onClick={handleNext}
-            disabled={currentPage === totalPages}
+            disabled={displayedPage === totalPages}
             className="w-24 hover:bg-primary/5 hover:text-primary transition-colors"
             aria-label="Ir a la página siguiente"
           >
