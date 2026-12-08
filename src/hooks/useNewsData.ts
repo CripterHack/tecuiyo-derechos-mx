@@ -1,11 +1,11 @@
 
 import { useState, useEffect } from 'react';
 import { z } from 'zod';
-import { NewsItemSchema } from '@/data/news-schema.js';
+import { NewsItemSchema, PublishedNewsItemSchema } from '@/data/news-schema.js';
 
 export { NewsItemSchema };
 
-export type NewsItem = z.infer<typeof NewsItemSchema>;
+export type NewsItem = z.infer<typeof PublishedNewsItemSchema>;
 
 interface UseNewsDataResult {
   news: NewsItem[];
@@ -29,7 +29,7 @@ export const useNewsData = (): UseNewsDataResult => {
         const jsonData = await response.json();
         
         // Validate with Zod
-        const parsed = z.array(NewsItemSchema).safeParse(jsonData);
+        const parsed = z.array(PublishedNewsItemSchema).safeParse(jsonData);
         
         if (!parsed.success) {
           console.error("News Data Validation Error:", parsed.error);

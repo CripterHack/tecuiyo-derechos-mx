@@ -3,14 +3,15 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { z } from 'zod';
-import { NewsItemSchema } from '../src/data/news-schema.js';
+import { NewsItemSchema, PublishedNewsItemSchema } from '../src/data/news-schema.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const DATA_FILE = path.join(__dirname, '../public/data/news.json');
 
-const NewsArraySchema = z.array(NewsItemSchema);
+const NewsArraySchema = z.array(PublishedNewsItemSchema);
+const ARCHIVE_FILE = path.join(__dirname, '../public/data/news-archive.json');
 
 function validate() {
   console.log(`🔍 Validating data file: ${DATA_FILE}`);
@@ -34,7 +35,11 @@ function validate() {
       process.exit(1);
     }
 
-    console.log(`✅ Validation Successful! Found ${json.length} valid news items.`);
+    const ids = new Set(json.map(item => item.id));
+    if (ids.size !== json.length) throw new Error("Las fichas publicadas no pueden duplicar IDs.");
+    // El histórico conserva material de descubrimiento; no se usa como datos publicados.
+    const archive = z.array(NewsItemSchema).parse(JSON.parse(fs.readFileSync(ARCHIVE_FILE, 'utf-8')));
+    console.log(`✅ Validation Successful! Found ${json.length} verified-source news items and ${archive.length} historical records.`);
     process.exit(0);
 
   } catch (err) {

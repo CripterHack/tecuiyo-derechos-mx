@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NewsItemSchema } from "@/hooks/useNewsData";
+import { NewsItemSchema, PublishedNewsItemSchema } from "./news-schema.js";
 
 const newsItem = {
   id: "nota-1",
@@ -41,5 +41,21 @@ describe("Validación de noticias externas", () => {
 
   it.each(["id", "title", "summary", "source"])("rechaza %s vacío", (field) => {
     expect(NewsItemSchema.safeParse({ ...newsItem, [field]: " " }).success).toBe(false);
+  });
+});
+
+describe("Filtro editorial de noticias publicadas", () => {
+  const reviewed = { ...newsItem, link: "https://www.gob.mx/stps/documentos/nota", reviewedAt: "2026-10-14", status: "orientacion" };
+  it("no admite candidatos RSS ni fechas de revisión anteriores a la fuente", () => {
+    expect(PublishedNewsItemSchema.safeParse(newsItem).success).toBe(false);
+    expect(PublishedNewsItemSchema.safeParse({ ...reviewed, reviewedAt: "2026-10-12" }).success).toBe(false);
+  });
+  it.each(["https://news.google.com/rss/nota", "https://gob.mx.example.com/nota", "http://gob.mx/nota", "not-a-url"])("rechaza enlaces no oficiales directos: %s", link => {
+    expect(PublishedNewsItemSchema.safeParse({ ...reviewed, link }).success).toBe(false);
+  });
+  it("distingue anuncio y orientación de norma publicada", () => {
+    expect(PublishedNewsItemSchema.safeParse(reviewed).success).toBe(true);
+    expect(PublishedNewsItemSchema.safeParse({ ...reviewed, status: "anuncio" }).success).toBe(true);
+    expect(PublishedNewsItemSchema.safeParse({ ...reviewed, status: "vigente sin comprobar" }).success).toBe(false);
   });
 });
