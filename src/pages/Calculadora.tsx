@@ -6,18 +6,19 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { estimateLaborBenefits, type LaborEstimate, type LaborEstimateInput, type SeparationType } from "@/utils/laborEstimate";
+import { estimateLaborBenefits, type LaborEstimate, type LaborEstimateInput, type LaborEstimateResult, type SeparationType } from "@/utils/laborEstimate";
 
 const currency = new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" });
 const calendarDate = new Intl.DateTimeFormat("es-MX", { dateStyle: "long", timeZone: "UTC" });
 const formatDate = (value: string) => calendarDate.format(new Date(`${value}T00:00:00Z`));
+const fieldIds: Record<keyof LaborEstimateInput, string> = { dailySalary: "daily-salary", startDate: "employment-start", endDate: "employment-end", separation: "separation" };
 
 const Calculadora = () => {
   const [input, setInput] = useState<LaborEstimateInput>({
     dailySalary: "", startDate: "", endDate: "", separation: "other",
   });
   const [result, setResult] = useState<LaborEstimate | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<Extract<LaborEstimateResult, { ok: false }> | null>(null);
 
   const updateInput = (changes: Partial<LaborEstimateInput>) => {
     setInput((previous) => ({ ...previous, ...changes }));
@@ -30,7 +31,8 @@ const Calculadora = () => {
     setResult(null);
     const calculation = estimateLaborBenefits(input);
     if (calculation.ok === false) {
-      setError(calculation.message);
+      setError(calculation);
+      event.currentTarget.querySelector<HTMLElement>(`#${fieldIds[calculation.field]}`)?.focus();
       return;
     }
     setError(null);
@@ -96,7 +98,7 @@ const Calculadora = () => {
                   <Input
                     id="daily-salary" type="text" inputMode="decimal" placeholder="250.00"
                     value={input.dailySalary} onChange={(event) => updateInput({ dailySalary: event.target.value })}
-                    aria-describedby="salary-hint" className="h-12 text-lg"
+                    required aria-invalid={error?.field === "dailySalary"} aria-describedby={`salary-hint${error?.field === "dailySalary" ? " estimate-error" : ""}`} className="h-12 text-lg"
                   />
                   <p id="salary-hint" className="text-xs text-muted-foreground">
                     Salario diario fijo de contrato o recibo, sin separadores de miles. Acepta punto o coma decimal.
@@ -108,14 +110,14 @@ const Calculadora = () => {
                   <div className="space-y-2">
                     <Label htmlFor="employment-start">Fecha de ingreso</Label>
                     <Input
-                      id="employment-start" type="date" min="1900-01-01" value={input.startDate}
+                      id="employment-start" type="date" min="1900-01-01" required aria-invalid={error?.field === "startDate"} aria-describedby={error?.field === "startDate" ? "estimate-error" : undefined} value={input.startDate}
                       onChange={(event) => updateInput({ startDate: event.target.value })} className="h-12"
                     />
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="employment-end">Fecha de salida</Label>
                     <Input
-                      id="employment-end" type="date" min="1900-01-01" value={input.endDate}
+                      id="employment-end" type="date" min="1900-01-01" required aria-invalid={error?.field === "endDate"} aria-describedby={error?.field === "endDate" ? "estimate-error" : undefined} value={input.endDate}
                       onChange={(event) => updateInput({ endDate: event.target.value })} className="h-12"
                     />
                   </div>
@@ -124,17 +126,17 @@ const Calculadora = () => {
                 <div className="space-y-2">
                   <Label htmlFor="separation">Forma de separación laboral</Label>
                   <Select value={input.separation} onValueChange={(value) => updateInput({ separation: value as SeparationType })}>
-                    <SelectTrigger id="separation" className="h-12"><SelectValue /></SelectTrigger>
+                    <SelectTrigger id="separation" aria-invalid={error?.field === "separation"} aria-describedby={error?.field === "separation" ? "separation-hint estimate-error" : "separation-hint"} className="h-12"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="other">Otra forma de separación o aún no sé</SelectItem>
                       <SelectItem value="resignation">Renuncia voluntaria</SelectItem>
                       <SelectItem value="dismissal">Despido</SelectItem>
                     </SelectContent>
                   </Select>
-                  <p className="text-xs text-muted-foreground">Esta selección ajusta los avisos sobre conceptos adicionales; no califica jurídicamente un despido.</p>
+                  <p id="separation-hint" className="text-xs text-muted-foreground">Esta selección ajusta los avisos sobre conceptos adicionales; no califica jurídicamente un despido.</p>
                 </div>
 
-                {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+                {error && <p id="estimate-error" role="alert" className="text-sm text-destructive">{error.message}</p>}
                 <Button type="submit" className="w-full h-12 text-lg">
                   <Calculator className="mr-2 h-5 w-5" aria-hidden="true" /> Calcular estimación parcial
                 </Button>

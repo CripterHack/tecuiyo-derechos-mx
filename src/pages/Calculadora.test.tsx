@@ -85,3 +85,22 @@ describe("Calculadora de prestaciones proporcionales", () => {
     expect(print).toHaveBeenCalledOnce();
   });
 });
+
+it("marca y enfoca el campo inválido asociando el mensaje de error", () => {
+  fillDatesAndSalary();
+  const salary = screen.getByLabelText("Salario diario (pesos mexicanos)");
+  fireEvent.change(salary, { target: { value: "-1" } });
+  fireEvent.click(screen.getByRole("button", { name: "Calcular estimación parcial" }));
+  expect(salary).toHaveFocus();
+  expect(salary).toHaveAttribute("aria-invalid", "true");
+  expect(salary).toHaveAccessibleDescription(/salario diario positivo/);
+  fireEvent.change(salary, { target: { value: "365" } });
+  expect(salary).toHaveAttribute("aria-invalid", "false");
+  expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  const end = screen.getByLabelText("Fecha de salida");
+  fireEvent.change(end, { target: { value: "2025-12-29" } });
+  fireEvent.click(screen.getByRole("button", { name: "Calcular estimación parcial" }));
+  expect(end).toHaveFocus();
+  expect(end).toHaveAttribute("aria-invalid", "true");
+  expect(end).toHaveAccessibleDescription(/no puede ser anterior/);
+});
