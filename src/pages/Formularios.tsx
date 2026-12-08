@@ -7,14 +7,14 @@ import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { matchesSearch as searchMatches } from "@/utils/searchText";
 import { categoriasFormularios, EDUCATIONAL_NOTICE, formularios } from "@/data/formularios";
 
 const Formularios = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
   const filteredResources = formularios.filter(resource => {
-    const query = searchTerm.trim().toLocaleLowerCase("es-MX");
-    const matchesSearch = `${resource.titulo} ${resource.descripcion}`.toLocaleLowerCase("es-MX").includes(query);
+    const matchesSearch = searchMatches(searchTerm, [resource.titulo, resource.descripcion, resource.etiquetaCategoria]);
     return matchesSearch && (selectedCategory === "all" || resource.categoria === selectedCategory);
   });
 

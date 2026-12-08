@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { matchesSearch } from "@/utils/searchText";
 import { ARTICLE_CATALOG, type ArticleCatalogGroup, findArticleByReference, OFFICIAL_LFT_URL } from "@/data/articleDetails";
 
 const Biblioteca = () => {
@@ -51,10 +52,7 @@ const Biblioteca = () => {
     
     Object.entries(ARTICLE_CATALOG).forEach(([key, categoria]) => {
       const articulosFiltrados = categoria.articulos.filter(articulo =>
-        articulo.numero.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        articulo.titulo.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        articulo.contenido.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        articulo.temas.some(tema => tema.toLowerCase().includes(searchTerm.toLowerCase()))
+        matchesSearch(searchTerm, [articulo.numero, articulo.titulo, articulo.contenido, ...articulo.temas])
       );
       
       if (articulosFiltrados.length > 0) {
@@ -69,6 +67,7 @@ const Biblioteca = () => {
   };
 
   const articulosFiltrados = filtrarArticulos(searchTerm);
+  const resultCount = Object.values(articulosFiltrados).reduce((total, group) => total + group.articulos.length, 0);
 
   return (
     <div className="min-h-screen bg-background">
@@ -107,8 +106,8 @@ const Biblioteca = () => {
           <div className="relative max-w-2xl mx-auto">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
             <Input
-              type="search"
-              placeholder="Buscar artículos, temas o palabras clave..."
+              type="search" aria-label="Buscar resúmenes de la LFT"
+              placeholder="Buscar resúmenes de la LFT por artículo o tema..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10 text-lg h-12"
@@ -142,6 +141,7 @@ const Biblioteca = () => {
             </TabsList>
 
             <TabsContent value="lft" className="mt-8">
+              <p role="status" className="mb-4 text-sm text-muted-foreground">{resultCount} {resultCount === 1 ? "resumen encontrado" : "resúmenes encontrados"}</p>
               <div className="space-y-8">
                 {Object.entries(articulosFiltrados).map(([key, categoria]) => (
                   <div key={key}>

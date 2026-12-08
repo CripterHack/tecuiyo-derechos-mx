@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { hasProportionalEstimate } from "@/data/situationActions";
+import { matchesSearch as searchMatches } from "@/utils/searchText";
 
 const Buscador = () => {
   const [searchTerm, setSearchTerm] = useState("");
@@ -135,9 +136,7 @@ const Buscador = () => {
   ];
 
   const filteredSituaciones = situacionesLaborales.filter(situacion => {
-    const matchesSearch = situacion.titulo.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         situacion.descripcion.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         situacion.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
+    const matchesSearch = searchMatches(searchTerm, [situacion.titulo, situacion.descripcion, situacion.contenido, ...situacion.articulosLFT, ...situacion.tags]);
     
     const matchesCategory = selectedCategory === "all" || situacion.categoria === selectedCategory;
     
@@ -171,7 +170,7 @@ const Buscador = () => {
               <div className="relative">
                 <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
                 <Input
-                  type="search"
+                  type="search" aria-label="Buscar situación laboral"
                   placeholder="Describe tu situación: 'me despidieron', 'no me pagan horas extra', etc."
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
@@ -180,7 +179,7 @@ const Buscador = () => {
               </div>
             </div>
             <div className="lg:w-64">
-              <select
+              <select aria-label="Categoría de situación laboral"
                 value={selectedCategory}
                 onChange={(e) => setSelectedCategory(e.target.value)}
                 className="w-full h-12 px-3 rounded-md border border-input bg-background text-sm"
@@ -215,8 +214,8 @@ const Buscador = () => {
       <section className="py-12 px-4">
         <div className="container mx-auto max-w-6xl">
           <div className="mb-6 flex items-center justify-between">
-            <h2 className="text-2xl font-bold">
-              {filteredSituaciones.length} situaciones encontradas
+            <h2 className="text-2xl font-bold" aria-live="polite">
+              {filteredSituaciones.length} {filteredSituaciones.length === 1 ? "situación encontrada" : "situaciones encontradas"}
             </h2>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <Filter className="h-4 w-4" />

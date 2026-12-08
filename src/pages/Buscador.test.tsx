@@ -128,3 +128,15 @@ it.each(Object.entries(SITUATION_REVIEWS))("muestra trazabilidad de las fuentes 
   }
   expect(review.getByText(/no acredita una revisión jurídica profesional/i)).toBeInTheDocument();
 });
+
+it("admite texto sin tildes y referencia de artículo con nombres accesibles", () => {
+  renderPage();
+  const search = screen.getByRole("searchbox", { name: "Buscar situación laboral" });
+  fireEvent.change(search, { target: { value: "  ACOSO  " } });
+  expect(screen.getByText("Acoso laboral o mobbing")).toBeInTheDocument();
+  fireEvent.change(search, { target: { value: "Art. 685 Ter" } });
+  expect(screen.getByText("Despido por embarazo")).toBeInTheDocument();
+  fireEvent.change(screen.getByRole("combobox", { name: "Categoría de situación laboral" }), { target: { value: "discriminacion" } });
+  expect(screen.getByText("Despido por embarazo")).toBeInTheDocument();
+  expect(screen.queryByText("Acoso laboral o mobbing")).not.toBeInTheDocument();
+});
