@@ -4,11 +4,12 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { ArrowLeft, Search, BookOpen, Scale } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { matchesSearch } from "@/utils/searchText";
 
 const GlosarioLegal = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [category, setCategory] = useState<string | null>(null);
 
   const terminos = [
@@ -207,7 +208,7 @@ const GlosarioLegal = () => {
         <div className="mb-8">
           <div className="relative max-w-md mx-auto mb-6">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
-            <Input
+            <Input ref={searchInputRef}
               type="search" aria-label="Buscar término legal" placeholder="Buscar término legal..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -278,7 +279,7 @@ const GlosarioLegal = () => {
             <p className="text-muted-foreground">
               Intenta con una búsqueda diferente o revisa la categoría seleccionada.
             </p>
-            <Button variant="outline" onClick={() => { setSearchTerm(""); setCategory(null); }}>Restablecer búsqueda y categoría</Button>
+            <Button variant="outline" onClick={() => { setSearchTerm(""); setCategory(null); searchInputRef.current?.focus(); }}>Restablecer búsqueda y categoría</Button>
           </div>
         )}
 

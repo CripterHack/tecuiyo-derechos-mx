@@ -3,13 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { matchesSearch } from "@/utils/searchText";
 import { laborAuthorities } from "@/data/laborDirectory";
 
 const Directorio = () => {
   const [searchLocation, setSearchLocation] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const tiposAutoridad = [
     { value: "all", label: "Todas las autoridades", color: "bg-primary/10 text-primary" },
@@ -54,7 +55,7 @@ const Directorio = () => {
             <div className="flex-1">
               <div className="relative">
                 <MapPin className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                <Input
+                <Input ref={searchInputRef}
                   type="search"
                   placeholder="Buscar por estado o ciudad..."
                   aria-label="Buscar por estado o ciudad"
@@ -209,7 +210,7 @@ const Directorio = () => {
               <p className="text-muted-foreground mb-4">
                 Intenta buscar por otro estado o explora todas las autoridades
               </p>
-              <Button onClick={() => { setSearchLocation(""); setFiltroTipo("all"); }}>
+              <Button onClick={() => { setSearchLocation(""); setFiltroTipo("all"); searchInputRef.current?.focus(); }}>
                 Ver todas las autoridades
               </Button>
             </div>

@@ -3,13 +3,14 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { hasProportionalEstimate } from "@/data/situationActions";
 import { matchesSearch as searchMatches } from "@/utils/searchText";
 
 const Buscador = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
   const [selectedCategory, setSelectedCategory] = useState("all");
 
   // Base de datos de situaciones laborales comunes
@@ -169,7 +170,7 @@ const Buscador = () => {
             <div className="flex-1">
               <div className="relative">
                 <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                <Input
+                <Input ref={searchInputRef}
                   type="search" aria-label="Buscar situación laboral"
                   placeholder="Describe tu situación: 'me despidieron', 'no me pagan horas extra', etc."
                   value={searchTerm}
@@ -289,7 +290,7 @@ const Buscador = () => {
               <p className="text-muted-foreground mb-4">
                 Intenta con otros términos de búsqueda o explora todas las categorías
               </p>
-              <Button onClick={() => { setSearchTerm(""); setSelectedCategory("all"); }}>
+              <Button onClick={() => { setSearchTerm(""); setSelectedCategory("all"); searchInputRef.current?.focus(); }}>
                 Ver todas las situaciones
               </Button>
             </div>

@@ -4,7 +4,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Navigation } from "@/components/Navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
@@ -13,6 +13,7 @@ import { ARTICLE_CATALOG, type ArticleCatalogGroup, findArticleByReference, OFFI
 
 const Biblioteca = () => {
   const [searchTerm, setSearchTerm] = useState("");
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   const documentosComplementarios = [
     {
@@ -105,7 +106,7 @@ const Biblioteca = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="relative max-w-2xl mx-auto">
             <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-            <Input
+            <Input ref={searchInputRef}
               type="search" aria-label="Buscar resúmenes de la LFT"
               placeholder="Buscar resúmenes de la LFT por artículo o tema..."
               value={searchTerm}
@@ -225,7 +226,7 @@ const Biblioteca = () => {
                     <p className="text-muted-foreground mb-4">
                       Intenta con otros términos de búsqueda
                     </p>
-                    <Button onClick={() => setSearchTerm("")}>
+                    <Button onClick={() => { setSearchTerm(""); searchInputRef.current?.focus(); }}>
                       Ver todos los artículos
                     </Button>
                   </div>
