@@ -37,7 +37,7 @@ export const guiasPrincipales: Guia[] = [
     pasos: 8,
     dificultad: "Básico",
     categoria: "Despido",
-    articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 89", "Art. 518", "Art. 521", "Art. 684-D", "Art. 684-E", "Art. 685 Ter"],
+    articulosLFT: ["Art. 47", "Art. 48", "Art. 49", "Art. 50", "Art. 89", "Art. 9", "Art. 185", "Art. 518", "Art. 521", "Art. 684-D", "Art. 684-E", "Art. 685 Ter"],
     completado: false,
     contenido: [
       "Identifica si tu despido fue justificado",
@@ -56,11 +56,13 @@ export const guiasPrincipales: Guia[] = [
       <h2>¿Qué constituye un despido injustificado?</h2>
       <p>Entre los indicios de un despido injustificado se encuentran:</p>
       <ul>
-        <li>No se invoca ninguna causa del artículo 47 de la LFT</li>
+        <li>No se identifica una causa legal aplicable; el artículo 47 recoge las causas generales</li>
         <li>Las causas invocadas no están comprobadas</li>
         <li>Falta de aviso de rescisión: el artículo 47 presume que la separación fue injustificada, salvo que se demuestre lo contrario.</li>
         <li>Se realizó por motivos discriminatorios</li>
       </ul>
+      
+      <p>Hay reglas especiales: para el personal de confianza, el artículo 185 permite rescindir por un motivo razonable de pérdida de confianza que no necesariamente coincide con el artículo 47. El artículo 9 determina esa categoría por las funciones efectivas, no por el nombre del puesto. Esto no elimina el derecho a ejercer acciones laborales ni convierte cualquier alegación de pérdida de confianza en causa justificada.</p>
       
       <h2>Tus derechos en caso de despido injustificado</h2>
       <p>La ley te otorga dos opciones principales:</p>
@@ -82,7 +84,7 @@ export const guiasPrincipales: Guia[] = [
       {
         numero: 1,
         titulo: "Identifica si tu despido fue justificado",
-        descripcion: "Verifica si el motivo del despido está contemplado en el artículo 47 de la LFT",
+        descripcion: "Revisa si el motivo tiene fundamento en el artículo 47 de la LFT o en una regla especial aplicable",
         tiempo: "5 min",
         documentos: ["Carta de despido", "Reglamento interno"],
         tips: ["La falta de aviso genera presunción de separación injustificada, salvo prueba en contrario", "El aviso escrito debe entregarse personalmente al despedirte o comunicarse al Tribunal competente dentro de los cinco días hábiles siguientes, para que te notifique"]
