@@ -51,14 +51,14 @@ export const guiasPrincipales: Guia[] = [
     ],
     contenidoCompleto: `
       <h2>Introducción</h2>
-      <p>El despido injustificado es la terminación de la relación laboral sin causa justificada o sin seguir el procedimiento legal correspondiente. Cuando esto sucede, tienes derechos específicos que la ley te protege.</p>
+      <p>El despido injustificado es la terminación de la relación laboral sin causa legal justificada. Incumplir el deber de notificar el despido tiene consecuencias jurídicas, pero la ausencia del aviso no demuestra por sí sola que el despido fue injustificado.</p>
       
       <h2>¿Qué constituye un despido injustificado?</h2>
-      <p>Un despido es injustificado cuando:</p>
+      <p>Entre los indicios de un despido injustificado se encuentran:</p>
       <ul>
         <li>No se invoca ninguna causa del artículo 47 de la LFT</li>
         <li>Las causas invocadas no están comprobadas</li>
-        <li>No se siguió el procedimiento legal correcto</li>
+        <li>Falta de aviso de rescisión: el artículo 47 presume que la separación fue injustificada, salvo que se demuestre lo contrario.</li>
         <li>Se realizó por motivos discriminatorios</li>
       </ul>
       
@@ -85,7 +85,7 @@ export const guiasPrincipales: Guia[] = [
         descripcion: "Verifica si el motivo del despido está contemplado en el artículo 47 de la LFT",
         tiempo: "5 min",
         documentos: ["Carta de despido", "Reglamento interno"],
-        tips: ["La falta de aviso genera presunción de separación injustificada, salvo prueba en contrario", "Revisa si siguieron el procedimiento correcto"]
+        tips: ["La falta de aviso genera presunción de separación injustificada, salvo prueba en contrario", "El aviso escrito debe entregarse personalmente al despedirte o comunicarse al Tribunal competente dentro de los cinco días hábiles siguientes, para que te notifique"]
       },
       {
         numero: 2,
