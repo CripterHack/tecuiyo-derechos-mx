@@ -37,3 +37,9 @@ it("filtra por categoría real, combina búsqueda sin acentos y ofrece restablec
   expect(screen.getByRole("heading", { name: "Aguinaldo" })).toBeInTheDocument();
   expect(container.querySelector("a button")).toBeNull();
 });
+
+
+it("describe el finiquito como un pago, no como un mero documento", () => {
+  render(<MemoryRouter><GlosarioLegal /></MemoryRouter>);
+  expect(screen.getByText(/Pago de salarios y prestaciones pendientes al terminar la relación laboral/)).toBeInTheDocument();
+});

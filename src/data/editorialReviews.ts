@@ -20,8 +20,8 @@ export const GUIDE_REVIEWS = {
   },
   "3": {
     reviewedAt: "2026-12-06",
-    scope: "Prestaciones y requisitos de convenios, prima de antigüedad y sus bases; sin cálculo individual.",
-    sources: [{ label: "LFT, arts. 33, 76, 79, 80, 87, 162, 485 y 486", url: OFFICIAL_LFT_URL }],
+    scope: "Prestaciones y requisitos de convenios, prima de antigüedad y sus bases (06-12-2026); definición de finiquito como pago contrastada con PROFEDET el 10-12-2026; sin cálculo individual.",
+    sources: [{ label: "LFT, arts. 33, 76, 79, 80, 87, 162, 485 y 486", url: OFFICIAL_LFT_URL }, { label: "PROFEDET, renuncia voluntaria", url: "https://www.profedet.gob.mx/micrositio/index.php/renuncia-voluntaria" }],
   },
   "4": {
     reviewedAt: "2026-12-06",

@@ -51,8 +51,8 @@ const GlosarioLegal = () => {
     {
       termino: "Finiquito",
       categoria: "Terminación",
-      definicion: "Documento que contiene el cálculo de las prestaciones que corresponden al trabajador al término de la relación laboral.",
-      articulo: "Artículo 33 LFT",
+      definicion: "Pago de salarios y prestaciones pendientes al terminar la relación laboral. El documento de finiquito desglosa esos conceptos; no sustituye el pago.",
+      articulo: "Artículos 33, 79, 80 y 87 LFT",
       ejemplo: "Por ejemplo, revisa salarios devengados, vacaciones, aguinaldo proporcional y prima vacacional pendientes; el artículo 33 regula la renuncia de derechos y los convenios."
     },
     {

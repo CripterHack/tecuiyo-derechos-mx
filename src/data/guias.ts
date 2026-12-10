@@ -260,7 +260,7 @@ export const guiasPrincipales: Guia[] = [
     ],
     contenidoCompleto: `
       <h2>¿Qué es el finiquito?</h2>
-      <p>El finiquito es el documento que contiene el cálculo de las prestaciones que te corresponden al terminar la relación laboral, ya sea por renuncia, despido o vencimiento de contrato.</p>
+      <p>El finiquito es el pago de salarios y prestaciones pendientes al terminar la relación laboral, ya sea por renuncia, despido o vencimiento de contrato. El documento de finiquito desglosa los conceptos e importes; no sustituye el pago que corresponda.</p>
       
       <h2>Conceptos que debe incluir</h2>
       <p>Tu finiquito debe incluir:</p>

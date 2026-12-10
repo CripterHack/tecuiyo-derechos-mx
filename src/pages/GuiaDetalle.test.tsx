@@ -131,3 +131,11 @@ it("no trata el artículo 47 como una lista exhaustiva para el personal de confi
   expect(screen.getByText(/funciones efectivas, no por el nombre del puesto/)).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Art. 185 (fuente oficial)" })).toHaveAttribute("href", "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf");
 });
+
+
+it("distingue el pago de finiquito del documento que lo desglosa", () => {
+  renderGuide("3");
+  expect(screen.getByText(/El finiquito es el pago de salarios y prestaciones pendientes/)).toBeInTheDocument();
+  expect(screen.getByText(/El documento de finiquito desglosa los conceptos/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "PROFEDET, renuncia voluntaria" })).toHaveAttribute("href", "https://www.profedet.gob.mx/micrositio/index.php/renuncia-voluntaria");
+});
