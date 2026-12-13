@@ -32,7 +32,8 @@ describe("carga de páginas", () => {
     render(<App />);
 
     expect(screen.getByRole("status")).toHaveTextContent("Cargando página…");
-    expect(screen.getByRole("main")).toHaveAttribute("aria-busy", "true");
+    expect(within(screen.getByRole("main")).getByRole("link", { name: "consultar a PROFEDET" }))
+      .toHaveAttribute("href", "https://www.gob.mx/profedet");
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
     expect(await screen.findByRole("heading", { level: 1, name: "Tecuiyo" })).toBeInTheDocument();
     expect(screen.queryByText("Cargando página…")).not.toBeInTheDocument();
