@@ -88,8 +88,10 @@ const PageRoutes = () => {
     // Una ruta fallida no debe impedir navegar a otra página disponible.
     <PageLoadBoundary key={location.pathname}>
       <Suspense fallback={
-        <main className="container mx-auto max-w-3xl px-4 py-12" aria-busy="true">
+        <main className="container mx-auto max-w-3xl px-4 py-12 space-y-3">
+          <p className="text-xl font-semibold">Tecuiyo</p>
           <p role="status" aria-live="polite" className="text-muted-foreground">Cargando página…</p>
+          <p>Mientras tanto, puedes <a className="text-primary underline" href="https://www.gob.mx/profedet">consultar a PROFEDET</a>.</p>
         </main>
       }>
         <Routes>

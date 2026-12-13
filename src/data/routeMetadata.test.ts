@@ -17,6 +17,20 @@ const template = `<!DOCTYPE html><html lang="es-MX"><head>
 </head><body><div id="root"></div></body></html>`;
 
 describe("páginas y metadatos estáticos", () => {
+  it("muestra orientación útil aun si no se ejecuta el JavaScript inicial", async () => {
+    const source = await readFile(path.join(projectRoot, "index.html"), "utf8");
+    const routes = await collectRouteMetadata(projectRoot);
+    for (const route of routes.filter(({ path }) => path === "/" || path === "/guias")) {
+      const { document } = new JSDOM(renderRouteHtml(source, route)).window;
+      const fallback = document.querySelector("#root > main");
+      expect(fallback?.id).toBe("main-content");
+      expect(fallback?.querySelector("h1")?.textContent).toBe("Tecuiyo");
+      expect(fallback?.querySelector('a[href="https://www.gob.mx/profedet"]')).not.toBeNull();
+      expect(fallback?.querySelector('a[href="https://www.diputados.gob.mx/LeyesBiblio/pdf/LFT.pdf"]')).not.toBeNull();
+      expect(document.querySelector('a[href="#main-content"]')).not.toBeNull();
+    }
+  });
+
   it("keeps the client manifest aligned with every real article, guide, resource and situation", async () => {
     const collected = await collectRouteMetadata(projectRoot);
     expect(ROUTE_METADATA).toEqual(collected);
