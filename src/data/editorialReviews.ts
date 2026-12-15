@@ -1,10 +1,23 @@
 import { OFFICIAL_LFT_URL, WORKING_HOURS_DECREE_URL } from "./articleDetails";
 
-export interface EditorialReview {
+interface EditorialReviewEntry {
   reviewedAt: string;
   scope: string;
   sources: { label: string; url: string }[];
 }
+
+export interface EditorialReview extends EditorialReviewEntry {
+  updates?: EditorialReviewEntry[];
+}
+
+const TRUST_DISMISSAL_REVIEW: EditorialReviewEntry = {
+  reviewedAt: "2026-12-08",
+  scope: "Regla especial para personal de confianza, categoría según las funciones efectivas y conservación de las vías de defensa (#109).",
+  sources: [
+    { label: "LFT, art. 9: personal de confianza", url: `${OFFICIAL_LFT_URL}#page=4` },
+    { label: "LFT, art. 185: pérdida de confianza", url: `${OFFICIAL_LFT_URL}#page=59` },
+  ],
+};
 
 // Fecha y alcance del contraste editorial con las fuentes indicadas, no un dictamen jurídico.
 export const GUIDE_REVIEWS = {
@@ -12,6 +25,7 @@ export const GUIDE_REVIEWS = {
     reviewedAt: "2026-12-06",
     scope: "Opciones de despido, excepciones de reinstalación, indemnizaciones y referencia a prescripción; no se determinan vías ni plazos individuales.",
     sources: [{ label: "LFT, arts. 47–50, 89, 518 y 521", url: OFFICIAL_LFT_URL }],
+    updates: [TRUST_DISMISSAL_REVIEW],
   },
   "2": {
     reviewedAt: "2026-12-06",
@@ -45,6 +59,7 @@ export const SITUATION_REVIEWS = {
     reviewedAt: "2026-12-06",
     scope: "Causas y aviso de despido, reinstalación, indemnizaciones y referencias de prescripción.",
     sources: [{ label: "LFT, arts. 47–50, 518 y 521", url: OFFICIAL_LFT_URL }],
+    updates: [TRUST_DISMISSAL_REVIEW],
   },
   "2": {
     reviewedAt: "2026-12-06",
