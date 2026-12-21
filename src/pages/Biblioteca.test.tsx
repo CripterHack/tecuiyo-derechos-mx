@@ -108,3 +108,17 @@ it("encuentra artículos sin tildes y anuncia la cantidad de resultados", () => 
   expect(screen.getByRole("status")).toHaveTextContent("1 resumen encontrado");
   expect(screen.getByRole("link", { name: "Leer resumen" })).toHaveAttribute("href", "/biblioteca/art20");
 });
+
+it("distingue los periodos de los salarios mínimos y enlaza ambas resoluciones del DOF", () => {
+  renderPage();
+  fireEvent.mouseDown(screen.getByRole("tab", { name: "Documentos Complementarios" }), {
+    button: 0,
+    ctrlKey: false,
+  });
+  expect(screen.getByText(/aplicables del 1 de enero al 31 de diciembre de 2026/)).toBeInTheDocument();
+  expect(screen.getByText(/aplicables a partir del 1 de enero de 2027/)).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "Ver online: Salarios mínimos de 2026 (DOF)" }))
+    .toHaveAttribute("href", "https://dof.gob.mx/nota_detalle.php?codigo=5775534&fecha=09%2F12%2F2025");
+  expect(screen.getByRole("link", { name: "Ver online: Salarios mínimos de 2027 (DOF)" }))
+    .toHaveAttribute("href", "https://dof.gob.mx/nota_detalle.php?codigo=5808309&fecha=21%2F12%2F2026");
+});
