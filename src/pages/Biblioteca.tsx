@@ -38,6 +38,20 @@ const Biblioteca = () => {
       enlace: "https://www.dof.gob.mx/"
     },
     {
+      titulo: "Salarios mínimos de 2026 (DOF)",
+      descripcion: "Tablas generales y profesionales aplicables del 1 de enero al 31 de diciembre de 2026. Para consultar un importe, identifica la zona y la ocupación.",
+      tipo: "Resolución",
+      fecha: "9 de diciembre de 2025",
+      enlace: "https://dof.gob.mx/nota_detalle.php?codigo=5775534&fecha=09%2F12%2F2025"
+    },
+    {
+      titulo: "Salarios mínimos de 2027 (DOF)",
+      descripcion: "Tablas generales y profesionales aplicables a partir del 1 de enero de 2027. Para consultar un importe, identifica la zona y la ocupación.",
+      tipo: "Resolución",
+      fecha: "21 de diciembre de 2026",
+      enlace: "https://dof.gob.mx/nota_detalle.php?codigo=5808309&fecha=21%2F12%2F2026"
+    },
+    {
       titulo: "Comisión Nacional de los Salarios Mínimos",
       descripcion: "Consulta las resoluciones y salarios mínimos aplicables en el portal de CONASAMI",
       tipo: "Tabla",
@@ -261,7 +275,7 @@ const Biblioteca = () => {
                         </span>
                         <div className="flex gap-2">
                           <Button variant="outline" size="sm" asChild>
-                            <a href={doc.enlace} target="_blank" rel="noopener noreferrer">
+                            <a href={doc.enlace} target="_blank" rel="noopener noreferrer" aria-label={`Ver online: ${doc.titulo}`}>
                               <ExternalLink className="mr-2 h-3 w-3" />
                               Ver online
                             </a>
