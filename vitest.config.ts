@@ -12,6 +12,9 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "jsdom",
+    // Bound resource contention during repeated DOM rendering on CI.
+    // Test isolation, timeouts, and assertions remain unchanged.
+    maxWorkers: 2,
     setupFiles: "./src/setupTests.ts",
     css: false,
   },
