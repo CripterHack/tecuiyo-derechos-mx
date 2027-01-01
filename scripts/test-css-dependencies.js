@@ -18,8 +18,8 @@ function assertPatchedVersion(version, context) {
   const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
   assert.ok(match, `${context}: se requiere una versión estable, recibida ${version}`);
   const [major, minor, patch] = match.slice(1).map(Number);
-  const patched = major > 7 || (major === 7 && (minor > 1 || (minor === 1 && patch >= 6)));
-  assert.ok(patched, `${context}: ${version} debe ser >=7.1.6 por GHSA-rj75-hqrm-r3gf`);
+  const patched = major > 7 || (major === 7 && (minor > 1 || (minor === 1 && patch >= 8)));
+  assert.ok(patched, `${context}: ${version} debe ser >=7.1.8 por GHSA-rj75-hqrm-r3gf y GHSA-67xj-gfww-g738`);
 }
 
 test("El lockfile no contiene copias vulnerables de postcss-selector-parser", () => {
